@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appeal | YRA India - Modernized</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ==================================== */
+        /* === 1. GLOBAL & BASE STYLES (MODERNIZED) === */
+        /* ==================================== */
+        
+        /* ADDED: CSS variables were missing */
+        :root {
+            --primary-red: #e5351e;
+            --hover-red: #d42a12; /* A slightly darker red for hover */
+            --active-red: #b0210e; /* A darker red for active */
+            --bg-dark: #222222;
+            --bg-darker: #1a1a1a;
+            --bg-dark-secondary: #292424;
+            --shadow-lift: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            color: black;
+            font-family: 'Roboto', Arial, sans-serif; /* MODIFIED: Using imported Roboto font */
+            text-align: justify;
+        }
+
+        .red-btn {
+            background-color: var(--primary-red);
+            color: white;
+            font-weight: 600;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .red-btn:hover {
+            background-color: var(--hover-red); /* MODIFIED: Added hover color */
+            transform: translateY(-2px);
+        }
+
+        .red-btn:active {
+            background-color: var(--active-red); /* MODIFIED: Added active color */
+            transform: translateY(0);
+        }
+
+
+        /* HEADER */
+        header {
+            background-color: white;
+            padding: 20px 35px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-info {
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .social-buttons a {
+            text-decoration: none;
+            color: white;
+            /* MODIFIED: Use width/height and flex for perfect circles */
+            width: 32px; 
+            height: 32px;
+            padding: 0;
+            border-radius: 50%;
+            margin-left: 5px;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .social-buttons a:hover {
+            transform: translateY(-3px);
+        }
+
+        .insta {
+            background: linear-gradient(45deg, #feda75, #d62976, #962fbf, #4f5bd5);
+        }
+
+        .fb {
+            background-color: #1877f2;
+        }
+
+        .twitter {
+            background-color: #1da1f2;
+        }
+
+        .linkedin {
+            background-color: #0077b5;
+        }
+
+        .youtube {
+            background-color: #e70707;
+        }
+
+
+        /* SECOND HEADER SECTION */
+        .logo-header {
+            background-color: white;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .logo-header img {
+            height: 80px;
+        }
+
+        .logo-header b {
+            font-size: 28px;
+            color: black;
+            text-align: center; /* Added for better wrapping */
+        }
+
+
+        /* NAVBAR */
+        .topnav {
+            background-color: var(--primary-red); /* MODIFIED: Use variable */
+            overflow: visible;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            padding-left: 20px;
+        }
+
+        .topnav a,
+        .dropbtn {
+            color: white;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+            font-size: 17px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .topnav a:hover,
+        .dropbtn:hover {
+            background-color: black;
+        }
+
+
+        /* Main dropdown */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropbtn {
+            background-color: var(--primary-red); /* MODIFIED: Use variable */
+            color: white;
+            padding: 14px 16px; /* MODIFIED: Matched padding with .topnav a */
+            border: none;
+            cursor: pointer;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #292424;
+            min-width: 220px;
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+            z-index: 100; /* MODIFIED: Ensure dropdown is on top */
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+
+        /* Sub-dropdown */
+        .sub-dropdown {
+            position: relative;
+        }
+
+        .sub-dropdown-content {
+            display: none;
+            position: absolute;
+            left: 100%;
+            top: 0;
+            background-color: #292424;
+            min-width: 200px;
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+            z-index: 101; /* MODIFIED: Ensure sub-dropdown is on top */
+        }
+
+        .sub-dropdown:hover .sub-dropdown-content {
+            display: block;
+        }
+
+
+        /* Styling links */
+        .dropdown-content a,
+        .sub-dropdown-content a {
+            color: white;
+            padding: 10px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left; /* Added for better alignment */
+        }
+
+        .dropdown-content a:hover,
+        .sub-dropdown-content a:hover {
+            background-color: skyblue;
+        }
+
+
+        /* Style the navigation menu */
+        .navbar {
+            width: 100%;
+            background-color: #555;
+            overflow: auto;
+        }
+
+
+        /* Navigation links */
+        .navbar a {
+            float: left;
+            padding: 12px;
+            color: white;
+            text-decoration: none;
+            font-size: 17px;
+            width: 25%;
+            text-align: center;
+        }
+
+
+        /* Add a background color on mouse-over */
+        .navbar a:hover {
+            background-color: #000;
+        }
+
+
+        /* Style the current/active link */
+        .navbar a.active {
+            background-color: #04AA6D;
+        }
+        
+        
+        /* ==================================== */
+        /* === 2. FOOTER STYLES (IMPROVED) === */
+        /* ==================================== */
+        .main-footer-container {
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            padding: 50px 20px 0 20px; 
+            margin-top: 50px;
+        }
+
+        .footer-columns {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-bottom: 1px solid #444;
+            padding-bottom: 40px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 300px; 
+            padding: 0 20px 20px 0; 
+            line-height: 1.6;
+        }
+
+        .footer-column h3 {
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #ffffff;
+            border-bottom: 3px solid var(--primary-red); 
+            display: inline-block;
+            padding-bottom: 5px;
+            letter-spacing: 1px;
+        }
+        
+        .footer-column span {
+            font-weight: 700;
+            color: #fff;
+            display: block; 
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-size: 15px;
+        }
+
+        .footer-column p {
+            margin: 0 0 10px 0; 
+            font-size: 14px;
+            color: #b0b0b0;
+        }
+        
+        .footer-column a {
+            color: #c9c9c9;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-column a:hover {
+            color: var(--primary-red); 
+            text-decoration: underline;
+        }
+
+        .newsletter-form input[type="email"] {
+            width: calc(100% - 24px); /* MODIFIED: account for 12px padding */
+            max-width: 280px;
+            padding: 12px; 
+            border: 1px solid #555;
+            background-color: #383838;
+            color: white;
+            margin-bottom: 10px;
+            border-radius: 6px;
+        }
+
+        .subscribe-btn {
+            background-color: var(--primary-red);
+            color: #fff;
+            padding: 12px 20px; 
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: bold;
+            border-radius: 6px;
+            transition: background-color 0.3s;
+        }
+
+        .subscribe-btn:hover {
+            background-color: var(--hover-red);
+        }
+
+        .quick-links ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 10px;
+        }
+        .quick-links li {
+            margin-bottom: 8px;
+        }
+        .quick-links li a:before {
+            content: "\f105"; /* FontAwesome chevron right */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            margin-right: 5px;
+            color: var(--primary-red);
+        }
+
+        #div3 {
+            padding-right: 0; 
+        }
+
+        .footer-bottom {
+            background-color: var(--bg-darker); /* MODIFIED: Use variable */
+            color: #888;
+            padding: 20px 20px; 
+            font-size: 14px;
+            text-align: center;
+        }
+        .footer-bottom p {
+            margin: 0;
+        }
+
+        /* Language Dropdown Button Styling */
+        .btn-group {
+            position: relative;
+        }
+        .dropdown-toggle {
+            position: relative;
+        }
+        .dropdown-toggle::after {
+            content: "\f0d7"; /* Chevron down */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            margin-left: 8px;
+        }
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            z-index: 10;
+            display: none;
+            background-color: white;
+            min-width: 120px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            border-radius: 6px;
+            margin-top: 5px;
+            padding: 5px 0;
+            list-style: none;
+        }
+        .btn-group:hover .dropdown-menu {
+            display: block;
+        }
+        .dropdown-menu li a {
+            color: #333;
+            padding: 8px 15px;
+            text-decoration: none;
+            display: block;
+            font-size: 14px;
+            transition: background-color 0.2s;
+        }
+        .dropdown-menu li a:hover {
+            background-color: #f0f0f0;
+            color: var(--primary-red);
+        }
+
+
+        /* ==================================== */
+        /* === 3. RESPONSIVE DESIGN (HEADER/FOOTER) === */
+        /* ==================================== */
+        
+        @media (max-width: 900px) {
+            .topnav { padding-left: 10px; justify-content: flex-start;}
+            .dropdown-content { min-width: 200px; }
+            .sub-dropdown-content { min-width: 180px; }
+        }
+
+        @media (max-width: 768px) {
+            /* Footer Column Stacking */
+            .footer-columns { flex-direction: column; align-items: center; }
+            .footer-column {
+                min-width: 90%;
+                max-width: 450px;
+                padding: 20px 0;
+                text-align: center;
+            }
+            .footer-column h3 { margin-left: auto; margin-right: auto; }
+            .newsletter-form input { max-width: 90%; }
+            .footer-column p, .footer-column a, .footer-column span { text-align: center; }
+            .quick-links li { text-align: left; max-width: 200px; margin: 0 auto 8px auto; }
+            
+            /* Header Responsiveness */
+            header:not(.logo-header) { padding: 10px 15px; justify-content: center; gap: 10px; } /* MODIFIED: Added gap */
+            .d-flex.align-items-center { justify-content: center; width: 100%; margin-top: 10px;}
+            
+            /* MODIFIED: Specificity for the top-left group */
+            header:not(.logo-header) .d-flex.align-items-center.gap-3 {
+                width: auto; /* Allow it to shrink */
+                margin-top: 0;
+            }
+
+            .logo-header b { font-size: 24px; text-align: center; }
+            .logo-header img { height: 70px; }
+            
+            .topnav { justify-content: flex-start; padding: 0; overflow-x: auto; flex-wrap: nowrap; }
+            .topnav a, .dropbtn { padding: 12px 10px; font-size: 14px; flex-shrink: 0; }
+        }
+
+        /* ==================================== */
+        /* === 4. PAGE-SPECIFIC STYLES (APPEAL) === */
+        /* ==================================== */
+
+        /* This is the second :root block from your file, required for the <main> content */
+        :root {
+            --color-primary-red: #dc2626;
+            --color-primary-red-hover: #b91c1c;
+            --color-secondary-orange: #f97316;
+            --color-secondary-orange-hover: #ea580c;
+            --color-gray-50: #f9fafb;
+            --color-gray-100: #f3f4f6;
+            --color-gray-200: #e5e7eb;
+            --color-gray-300: #d1d5db;
+            --color-gray-600: #4b5563;
+            --color-gray-700: #374151;
+            --color-gray-800: #1f2937;
+            --color-blue-600: #2563eb;
+            --color-blue-800: #1e40af;
+            --color-green-600: #10b981;
+            --color-yellow-600: #d97706;
+            --color-indigo-600: #4f46e5;
+            --color-purple-600: #9333ea;
+        }
+
+
+        /* Utility Classes */
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .p-4 { padding: 1rem; }
+        .space-y-12 > * + * { margin-top: 3rem; }
+        .space-y-4 > * + * { margin-top: 1rem; }
+        .mb-10 { margin-bottom: 2.5rem; }
+        .mb-6 { margin-bottom: 1.5rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .mb-8 { margin-bottom: 2rem; }
+        .hidden { display: none; }
+        .flex { display: flex; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .text-center { text-align: center; }
+        .font-sans { font-family: 'Inter', sans-serif; }
+        .w-full { width: 100%; }
+        .h-auto { height: auto; }
+        .object-cover { object-fit: cover; }
+        .list-disc { list-style-type: disc; }
+        .list-inside { list-style-position: inside; }
+        .ml-4 { margin-left: 1rem; }
+        .mt-1 { margin-top: 0.25rem; }
+        .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+        .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; } /* Added */
+        .border-b { border-bottom: 1px solid var(--color-gray-200); } /* Added */
+
+        /* Header Styling (for utility-based header, but we're using the old one) */
+        /* header {
+            background-color: #fff;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        */
+
+        .max-w-7xl { max-width: 1280px; }
+        /* .text-2xl { font-size: 1.5rem; } */ /* Conflict with first CSS */
+        .font-extrabold { font-weight: 800; }
+        .text-gray-800 { color: var(--color-gray-800); }
+
+        /* Button Styling */
+        .donate-btn, .download-btn {
+            padding: 0.5rem 1.5rem;
+            font-weight: 700;
+            border-radius: 0.5rem;
+            transition: all 0.15s ease-in-out;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border: none;
+            cursor: pointer;
+        }
+        .donate-btn {
+            background-color: var(--color-primary-red);
+            color: white;
+            transform: scale(1);
+        }
+        .donate-btn:hover {
+            background-color: var(--color-primary-red-hover);
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .download-btn {
+            background-color: var(--color-secondary-orange);
+            color: white;
+        }
+        .download-btn:hover {
+            background-color: var(--color-secondary-orange-hover);
+        }
+
+        /* Card and Section Styling */
+        .card-shadow {
+            background-color: #fff;
+            border-radius: 0.75rem;
+            border: 1px solid var(--color-gray-200);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            padding: 1.5rem;
+        }
+        .card-shadow:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        /* Typography */
+        .text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+        .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+        .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+        .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+        .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+        .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+
+        .font-bold { font-weight: 700; }
+        .font-semibold { font-weight: 600; }
+        
+        .text-primary-red { color: var(--color-primary-red); }
+        .text-secondary-orange { color: var(--color-secondary-orange); }
+        .text-blue-600 { color: var(--color-blue-600); }
+        .text-green-600 { color: var(--color-green-600); }
+        .text-yellow-600 { color: var(--color-yellow-600); }
+        .text-indigo-600 { color: var(--color-indigo-600); }
+        .text-purple-600 { color: var(--color-purple-600); }
+        .text-gray-600 { color: var(--color-gray-600); }
+        .text-gray-700 { color: var(--color-gray-700); }
+        
+        /* Dividers and Borders */
+        .border-b { border-bottom: 1px solid var(--color-gray-200); }
+        .dashed-divider { border-top: 2px dashed #fb923c; /* orange-400 */ }
+        
+        /* Form Styling */
+        .bg-gray-50 { background-color: var(--color-gray-50); }
+        .rounded-lg { border-radius: 0.5rem; }
+        .border-gray-200 { border-color: var(--color-gray-200); }
+
+        .form-input {
+            border: 1px solid var(--color-gray-300);
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            width: 100%;
+            box-sizing: border-box; /* ADDED */
+        }
+
+        .form-radio, .form-checkbox {
+            appearance: none;
+            display: inline-block;
+            width: 1rem;
+            height: 1rem;
+            border: 1px solid var(--color-gray-300);
+            border-radius: 50%; /* circle for radio */
+            vertical-align: middle;
+            margin-right: 0.5rem;
+            position: relative;
+        }
+
+        .form-checkbox {
+            border-radius: 0.25rem; /* square for checkbox */
+        }
+
+        .form-radio:checked, .form-checkbox:checked {
+            border-color: var(--color-primary-red);
+            background-color: var(--color-primary-red);
+        }
+
+        .form-radio:checked::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 0.4rem;
+            height: 0.4rem;
+            border-radius: 50%;
+            background: white;
+        }
+
+        .form-checkbox:checked::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 0.6rem;
+            line-height: 1;
+        }
+
+        .opacity-50 { opacity: 0.5; }
+        .bg-gray-100 { background-color: var(--color-gray-100); }
+        .max-w-sm { max-width: 24rem; }
+
+        /* Alert Box Styling */
+        #alert-box {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(75, 85, 99, 0.5); /* gray-600 with opacity */
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 50;
+        }
+
+        #alert-box > div {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            max-width: 24rem;
+            width: 100%;
+        }
+
+        /* Responsive Styles (Mobile First) */
+        main {
+            padding: 1rem;
+            max-width: 1280px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Small devices (sm) and larger */
+        @media (min-width: 640px) {
+            main {
+                padding: 1.5rem;
+            }
+            .grid-sm-cols-2 { /* Added */
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            }
+        }
+
+        /* Medium devices (md) and larger */
+        @media (min-width: 768px) {
+            /* header > div {
+                padding: 1rem 2rem;
+            }
+            */
+            main {
+                padding: 2rem;
+            }
+            .grid-md-cols-2 {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 1.5rem;
+            }
+            .grid-md-cols-3 {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 1rem;
+            }
+            .md-col-span-1 { grid-column: span 1 / span 1; }
+            .md-col-span-2 { grid-column: span 2 / span 2; }
+
+            /* Grid for Initiative Cards */
+            .initiative-grid {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 1.5rem;
+                align-items: center;
+            }
+            .md-order-1 { order: 1; }
+            .md-order-2 { order: 2; }
+            .sm-flex-row { flex-direction: row; }
+            .sm-mb-0 { margin-bottom: 0; }
+        }
+
+        /* Large devices (lg) and larger */
+        @media (min-width: 1024px) {
+            main {
+                padding: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="fb-root"></div>
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v19.0"></script>
+    
+     <header>
+            <div class="d-flex align-items-center gap-3 flex-wrap">
+                <div class="btn-group">
+                    <button type="button" class="red-btn dropdown-toggle"
+                        data-bs-toggle="dropdown">Language</button>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#">English</a></li>
+                        <li><a class="dropdown-item" href="#">Marathi</a></li>
+                    </ul>
+                </div>
+
+                <div class="contact-info">
+                    Call: +91 7083328154 | Mail: info@yraindia.org
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center">
+                <div class="social-buttons d-flex align-items-center">
+                    <a href="https://www.instagram.com/aniket__psk25/"
+                        class="insta"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/aniket.chahare.90"
+                        class="fb"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://github.com/AniketChahare47"
+                        class="youtube"><i class="fab fa-youtube"></i></a>
+                    <a href="https://x.com/Aniket__psk25" class="twitter"><i
+                            class="fab fa-twitter"></i></a>
+                    <a
+                        href="https://www.linkedin.com/in/contact-aniket-chahare/"
+                        class="linkedin"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+                <a href="#" style="margin-left: 12px;">
+                    <button type="button" class="red-btn">Contact Us</button>
+                </a>
+            </div>
+        </header>
+
+        <header class="logo-header">
+            <img src="/logo yraindia.webp" alt="YRA India Logo">
+            <b>Helping People... To Help Themselves</b>
+        </header>
+        
+        <div class="topnav">
+            <a class="active" href="/index.html"><i class="fa fa-fw fa-home"></i> HOME</a>
+            
+            <div class="dropdown">
+                <a href="/WHO WE ARE/Who we are.html" class="dropbtn">WHO WE ARE</a>
+                <div class="dropdown-content">
+                    <a class="active" href="/WHO WE ARE/vision and mission.html">Vision and Mission</a>
+                    <a href="/WHO WE ARE/Startgic orientetion.html">Strategic Orientation</a>
+                    <a href="/WHO WE ARE/About Us/About us.html">About Us</a>
+                    <a href="/WHO WE ARE/Governing Council/Governing Council.html">Governing Council</a>
+                    <a href="/WHO WE ARE/Genral Counsil Member/Genral Counsil member.html">General Council Members</a>
+                    <a href="/WHO WE ARE/CEO and founder Member/Ceo and  founder.html">CEO & Founder Member</a>
+                    <a href="WHO WE ARE/Organogram/Oraganogram.html">Organogram</a>
+                    <a href="/WHO WE ARE/Managment Team/Managment Team.html">Management Team</a>
+                    <a href="/WHO WE ARE/Our Team/our team.html">Our Team</a>
+                </div>
+            </div>
+            
+            <div class="dropdown">
+                <a href="/WHAT WE DO/what we do.html" class="dropbtn">WHAT WE DO</a>
+                <div class="dropdown-content">
+                    <div class="sub-dropdown">
+                        <a href="/WHAT WE DO/Thematic Areas.html">Thematic Areas</a>
+                        <div class="sub-dropdown-content">
+                            <a href="/WHAT WE DO/Livelhood/livelhood.html">Livelihood</a>
+                            <a href="/WHAT WE DO/Energy/Energy.html">Energy</a>
+                            <a href="/WHAT WE DO/Climate change biodiversity.html/climate and biodiversity.html">Climate Change and Bio-Diversity</a>
+                            <a href="/WHAT WE DO/WOMEN and CHILD WELFARE/women and child welfare.html">Women and Child Welfare</a>
+                        </div>
+                    </div>
+                    <div class="sub-dropdown">
+                        <a href="/WHAT WE DO/OUR INTERVITATION/our interviation.html">Our Intervention</a>
+                        <div class="sub-dropdown-content">
+                            <a href="/WHAT WE DO/OUR INTERVITATION/SOIL AND WATER.HTML">Soil and Water Conservation </a>
+                            <a href="/WHAT WE DO/Sustiable page/Sustiable.html">Sustainable Agriculture</a>
+                            <a href="/WHAT WE DO/Wash/wash.html">Wash</a>
+                            <a href="/WHAT WE DO/CHILD A CHANGE MAKER/Child change maker.html">Child a Change Maker</a>
+                            <a href="/WHAT WE DO/MORAL VALUE EDUCATION  workshop/Moral value.html">Moral Value Education Workshops</a>
+                            <a href="/WHAT WE DO/Quality Education/Quality education.html">Quality Education</a>
+                        </div>
+                    </div>
+                    <a href="/WHAT WE DO/Farmner Procedure Company/Farmer Procedure company.html">Farmers Producer Company</a>
+                    <a href="/WHAT WE DO/Network and Collabration/Network and collabration.html">Networks & Collaborations</a>
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <a href="/WHAT WE DO/Media/Story change/Media.html" class="dropbtn">MEDIA</a>
+                <div class="dropdown-content">
+                    <a href="/WHAT WE DO/Media/Story change/story change.html">Story of Change</a>
+                    <a href="/WHAT WE DO/Media/Story change/Publication.html">Publication</a>
+                    <a href="/WHAT WE DO/Media/Story change/Photos and videos/photos and video.html">Photos and Videos</a>
+                    <div class="sub-dropdown">
+                        <a href="#">Organizational Documents</a>
+                        <div class="sub-dropdown-content">
+                            <a href="/WHAT WE DO/Media/Story change/E News/E News letter.html">E News Letter</a>
+                            <a href="/WHAT WE DO/Media/Story change/Annual Report/pdf/Annual report.html">Annual Report</a>
+                            <a href="/WHAT WE DO/Media/Story change/Audit/pdf/Audit.html">Audit Report</a>
+                            <a href="/WHAT WE DO/Media/Story change/FCRA/Fcra.html">FCRA Return</a>
+                            <a href="/WHAT WE DO/Media/Story change/Policies/Policies.html">Policies</a>
+                            <a href="/WHAT WE DO/Media/Story change/Satutaroy/Satutatory.html">Statutory Documents</a>
+                        </div>
+                    </div>
+                    <a href="/WHAT WE DO/Media/Story change/News.html">News</a>
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <a href="/Join Us/join us.html" class="dropbtn">JOIN US</a>
+                <div class="dropdown-content">
+                    <a class="active" href="/Join Us/Grow with us.html">Grow With Us</a>
+                    <a href="/Join Us/Vaccinece.html">Vacancies</a>
+                </div>
+            </div>
+            
+            <a href="/Appel/page1.html" class="active"> APPEAL</a>
+            <a href="/Donate/Donate.html" id="header-donate-btn">DONATE</a>
+            <a href="/Blog/Blog.html">BLOG</a>
+        </div>
+
+     <main>
+
+        <section id="home-view" class="space-y-12">
+            <h2 class="text-4xl font-bold text-center text-primary-red mb-10">Our Core Focus Areas</h2>
+
+            <div class="py-6 border-b">
+                <h3 class="text-3xl font-bold text-center text-primary-red mb-6">WOMEN FARMER</h3>
+                <div class="grid-md-cols-2">
+                    <div class="card-shadow">
+                        <p class="font-semibold text-lg text-gray-700 mb-2">Help Widows of Farmers Who've Committed Suicide in Vidarbha for helping her come out of the distressed situation and build a strong family. Creating a support system for woman farmers:</p>
+                        <ul class="list-disc list-inside text-gray-600 space-y-1 mt-4 ml-4">
+                            <li>Providing emotional and financial support.</li>
+                            <li>Skill development training for sustainable income.</li>
+                            <li>Access to government welfare programs.</li>
+                        </ul>
+                    </div>
+                    <div class="card-shadow">
+                        <p class="font-semibold text-lg text-gray-700 mb-2">Your help will create a direct connection between you and the woman-headed family as an extended family and an urban-rural connect.</p>
+                        <ul class="list-disc list-inside text-gray-600 space-y-1 mt-4 ml-4">
+                            <li>Advising, sending goods, or buying their farm products.</li>
+                            <li>Example: US$ 1200 FOR ONE FAMILY.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-shadow initiative-grid">
+                <div class="md-col-span-1">
+                    <img src="/Appel/img/1.webp" onerror="this.onerror=null;this.src='https://placehold.co/400x300/e0f2fe/075985?text=Image+Unavailable';" alt="Children attending class" class="w-full h-auto object-cover rounded-lg">
+                </div>
+                <div class="md-col-span-2 space-y-4">
+                    <h3 class="text-2xl font-extrabold text-blue-600">Children Education</h3>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2 ml-4">
+                        <li>Every child has the right to a safe, formal, quality education and access to lifelong learning.</li>
+                        <li>Promote and Motivate children with access to quality education in an interactive and joyful environment.</li>
+                        <li>Support for School Fees, Books, Uniforms, etc.</li>
+                    </ul>
+                    <button class="donate-btn view-switcher" data-cause="Education">Donate Now</button>
+                </div>
+            </div>
+
+            <div class="card-shadow initiative-grid">
+                <div class="md-col-span-2 space-y-4 md-order-1">
+                    <h3 class="text-2xl font-extrabold text-green-600">Food and Nutrition</h3>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2 ml-4">
+                        <li>Proteins or body-building material.</li>
+                        <li>Fats and starches are used especially for energy.</li>
+                        <li>Minerals & Vitamins.</li>
+                        <li>Fibre & Water.</li>
+                        <li>Essential Nutrition.</li>
+                    </ul>
+                    <button class="donate-btn view-switcher" data-cause="Food & Nutrition">Donate Now</button>
+                </div>
+                <div class="md-col-span-1 md-order-2">
+                    <img src="/Appel/img/2.webp" onerror="this.onerror=null;this.src='https://placehold.co/400x300/d1fae5/065f46?text=Image+Unavailable';" alt="Heart shape of fruits and vegetables" class="w-full h-auto object-cover rounded-lg">
+                </div>
+            </div>
+
+            <div class="card-shadow initiative-grid">
+                <div class="md-col-span-1">
+                    <img src="/Appel/img/3.webp" onerror="this.onerror=null;this.src='https://placehold.co/400x300/fef3c7/92400e?text=Image+Unavailable';" alt="People at an income generation stall" class="w-full h-auto object-cover rounded-lg">
+                </div>
+                <div class="md-col-span-2 space-y-4">
+                    <h3 class="text-2xl font-extrabold text-yellow-600">Livelihood (Household's Income Generation Activities)</h3>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2 ml-4">
+                        <li>Train and provide Agro-based, Agri-allied (a small ruminant-based livelihood) and non-farm income.</li>
+                        <li>Generating Programs on better practices to increase their income and earn more respect within the household.</li>
+                    </ul>
+                    <button class="donate-btn view-switcher" data-cause="Livelihood">Donate Now</button>
+                </div>
+            </div>
+
+            <div class="card-shadow initiative-grid">
+                <div class="md-col-span-2 space-y-4 md-order-1">
+                    <h3 class="text-2xl font-extrabold text-indigo-600">Support to Get Government Schemes and Related Documentation</h3>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2 ml-4">
+                        <li>Create or adapt referral tools, guidelines, and a referral database.</li>
+                        <li>Identify schemes & contact points- to track and provide feedback on schemes.</li>
+                        <li>Create strong linkages between related government schemes and access to support.</li>
+                    </ul>
+                    <button class="donate-btn view-switcher" data-cause="Govt Support">Donate Now</button>
+                </div>
+                <div class="md-col-span-1 md-order-2">
+                    <img src="/Appel/img/4.webp" onerror="this.onerror=null;this.src='https://placehold.co/400x300/c7d2fe/4f46e5?text=Image+Unavailable';" alt="Government schemes banner" class="w-full h-auto object-cover rounded-lg">
+                </div>
+            </div>
+
+            <div class="card-shadow initiative-grid">
+                <div class="md-col-span-1">
+                    <img src="/Appel/img/5.webp" onerror="this.onerror=null;this.src='https://placehold.co/400x300/f3e8ff/7e22ce?text=Image+Unavailable';" alt="People sitting in a field meeting" class="w-full h-auto object-cover rounded-lg">
+                </div>
+                <div class="md-col-span-2 space-y-4">
+                    <h3 class="text-2xl font-extrabold text-purple-600">Organizational Support</h3>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2 ml-4">
+                        <li>Coordination, Implementation, and monitoring of support services.</li>
+                        <li>Hold stakeholders meetings to share and validate the mapping results.</li>
+                        <li>Develop a diagnostic tool to assess household poverty and food security.</li>
+                        <li>Conduct a situation analysis of the family context.</li>
+                    </ul>
+                    <button class="donate-btn view-switcher" data-cause="Org Support">Donate Now</button>
+                </div>
+            </div>
+
+            <div class="card-shadow initiative-grid">
+                <div class="md-col-span-2 space-y-4 md-order-1">
+                    <h3 class="text-2xl font-extrabold text-primary-red">Contingency Support</h3>
+                    <p class="text-gray-700">To assist with activities that may fall outside of standard support or on an as-needed so they could cope with their daily sufferings and fulfil daily needs.</p>
+                    <button class="donate-btn view-switcher" data-cause="Contingency">Donate Now</button>
+                </div>
+                <div class="md-col-span-1 md-order-2">
+                    <img src="/Appel/img/6.webp" onerror="this.onerror=null;this.src='https://placehold.co/400x300/fee2e2/991b1b?text=Image+Unavailable';" alt="People gathered in a distressed area" class="w-full h-auto object-cover rounded-lg">
+                </div>
+            </div>
+
+        </section>
+
+        <section id="donation-view" class="hidden card-shadow">
+            <button id="back-to-home" class="text-blue-600 hover-text-blue-800 font-semibold mb-8 flex items-center" style="border: none; background: none; cursor: pointer;">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" style="height: 1.25rem; width: 1.25rem; margin-right: 0.25rem;" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                Back to Initiatives
+            </button>
+
+            <h2 class="text-3xl font-bold text-gray-800 mb-8">Appeal and Donation</h2>
+            <p class="text-lg text-gray-600 mb-6" id="donation-context">You are donating to support our initiatives.</p>
+
+            <div class="space-y-4 mb-12">
+                <h3 class="text-xl font-bold text-secondary-orange mb-4">Appeal Letters for Download</h3>
+
+                <div class="flex flex-col sm-flex-row justify-between items-center py-3">
+                    <span class="text-gray-700 font-medium mb-2 sm-mb-0">Appeal Letter English</span>
+                    <button class="download-btn" data-doc="Appeal Letter English" data-file="Appeal-Letter-English.pdf">Download Now</button>
+                </div>
+                <div class="dashed-divider"></div>
+
+                <div class="flex flex-col sm-flex-row justify-between items-center py-3">
+                    <span class="text-gray-700 font-medium mb-2 sm-mb-0">Appeal Letter Marathi</span>
+                    <button class="download-btn" data-doc="Appeal Letter Marathi" data-file="Appeal-Letter-Marathi.pdf">Download Now</button>
+                </div>
+                <div class="dashed-divider"></div>
+
+                <div class="flex flex-col sm-flex-row justify-between items-center py-3">
+                    <span class="text-gray-700 font-medium mb-2 sm-mb-0">Appeal Letter Brochure English</span>
+                    <button class="download-btn" data-doc="Appeal Letter Brochure English" data-file="Appeal-Letter-Brochure-English.pdf">Download Now</button>
+                </div>
+                <div class="dashed-divider"></div>
+
+                <div class="flex flex-col sm-flex-row justify-between items-center py-3">
+                    <span class="text-gray-700 font-medium mb-2 sm-mb-0">Appeal Letter Brochure Marathi</span>
+                    <button class="download-btn" data-doc="Appeal Letter Brochure Marathi" data-file="Appeal-Letter-Brochure-Marathi.pdf">Download Now</button>
+                </div>
+            </div>
+
+            <div class="bg-gray-50 p-6 rounded-lg border border-gray-200" style="padding: 1.5rem;">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Donation Form</h3>
+                <p class="text-sm text-gray-600 mb-6">We are working on it. Share us your details below.</p>
+
+                <form id="donation-form" class="space-y-6">
+                    <div>
+                        <p class="font-semibold text-gray-700 mb-2">CHOOSE DONORS TYPE</p>
+                        <div class="flex" style="gap: 1rem;">
+                            <label class="inline-flex items-center">
+                                <input type="radio" name="donor-type" value="Indian" checked class="form-radio" style="color: var(--color-primary-red);">
+                                <span class="ml-2 text-gray-600">Indian</span>
+                            </label>
+                            <label class="inline-flex items-center">
+                                <input type="radio" name="donor-type" value="Foreign" class="form-radio" style="color: var(--color-primary-red);">
+                                <span class="ml-2 text-gray-600">Foreign</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="font-semibold text-gray-700 mb-2">For which cause you want to donate:</p>
+                        <div class="grid-sm-cols-2" style="display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 0.5rem;">
+                            <label class="inline-flex items-center">
+                                <input type="radio" name="donation-cause" value="WASH" checked class="form-radio">
+                                <span class="ml-2 text-gray-600">Water, Sanitation & Hygiene (WASH)</span>
+                            </label>
+                            <label class="inline-flex items-center">
+                                <input type="radio" name="donation-cause" value="Education" class="form-radio">
+                                <span class="ml-2 text-gray-600">Education</span>
+                            </label>
+                            <label class="inline-flex items-center">
+                                <input type="radio" name="donation-cause" value="Livelihood" class="form-radio">
+                                <span class="ml-2 text-gray-600">Livelihood</span>
+                            </label>
+                            <label class="inline-flex items-center">
+                                <input type="radio" name="donation-cause" value="Agriculture" class="form-radio">
+                                <span class="ml-2 text-gray-600">Environment & Sustainable Agriculture</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <p class="font-semibold text-gray-700">PERSONAL INFORMATION</p>
+                        <div class="grid-md-cols-3" style="gap: 1rem;">
+                            <input type="text" name="name" placeholder="Name..." class="form-input" required>
+                            <input type="email" name="email" placeholder="Email..." class="form-input" required>
+                            <input type="tel" name="phone" placeholder="Phone..." class="form-input" required>
+                        </div>
+                        <div class="grid-md-cols-3" style="gap: 1rem;">
+                            <input type="text" name="address" placeholder="Address..." class="form-input">
+                            <input type="text" name="city" placeholder="City..." class="form-input">
+                            <input type="text" name="country" placeholder="Country..." class="form-input">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="inline-flex items-start">
+                            <input type="checkbox" id="waive-tax" class="form-checkbox">
+                            <span class="ml-2 text-gray-600 text-sm" style="margin-top: 0.125rem;">I agree to continue with the donation without availing 80G tax benefits. (For 80G, PAN card is MANDATORY.)</span>
+                        </label>
+                    </div>
+
+                    <div>
+                        <label for="pan-card" class="font-semibold text-gray-700 block mb-2">PAN Card Number:</label>
+                        <input type="text" id="pan-card" name="pan-card" placeholder="PAN Card Number" class="form-input max-w-sm" disabled>
+                    </div>
+
+                    <div class="pt-4" style="padding-top: 1rem;">
+                        <button type="submit" class="donate-btn" style="width: 100%;">Proceed to Payment</button>
+                    </div>
+                </form>
+
+                <div id="alert-box" class="hidden items-center justify-center">
+                    <div class="rounded-lg shadow-2xl" style="background-color: white;">
+                        <h4 class="text-xl font-bold mb-3 text-primary-red" id="alert-title"></h4>
+                        <p id="alert-message" class="text-gray-700 mb-4"></p>
+                        <button onclick="document.getElementById('alert-box').classList.add('hidden')" style="background-color: var(--color-gray-200); color: var(--color-gray-800); padding: 0.5rem 1rem; border-radius: 0.5rem; border: none; cursor: pointer;">Close</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Global utility function for displaying custom alerts
+        function showAlert(title, message) {
+            document.getElementById('alert-title').textContent = title;
+            document.getElementById('alert-message').textContent = message;
+            document.getElementById('alert-box').classList.remove('hidden');
+            document.getElementById('alert-box').classList.add('flex');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const homeView = document.getElementById('home-view');
+            const donationView = document.getElementById('donation-view');
+            const donationContext = document.getElementById('donation-context');
+            const backToHomeBtn = document.getElementById('back-to-home');
+            const headerDonateBtn = document.getElementById('header-donate-btn');
+            
+            // Fix for dynamic button width on mobile
+            const donationFormButton = document.querySelector('#donation-form button[type="submit"]');
+            
+            function handleResize() {
+                if (window.innerWidth < 640) {
+                    if (donationFormButton) donationFormButton.style.width = '100%';
+                } else {
+                    if (donationFormButton) donationFormButton.style.width = 'auto';
+                }
+            }
+            
+            window.addEventListener('resize', handleResize);
+            handleResize(); // Run on load
+
+
+            // --- VIEW SWITCHING LOGIC ---
+            function switchToDonation(cause = 'our various initiatives.') {
+                homeView.classList.add('hidden');
+                donationView.classList.remove('hidden');
+                
+                // Update context based on the button clicked
+                if (cause) {
+                    donationContext.textContent = `Thank you for choosing to support ${cause} through your donation.`;
+                    
+                    // Pre-select the relevant radio button in the form
+                    const formCause = donationView.querySelector(`input[name="donation-cause"][value="${cause}"]`);
+                    if (formCause) {
+                        formCause.checked = true;
+                    } else if (cause === 'Food & Nutrition') { 
+                         // Map Food & Nutrition (from the card) to WASH (the closest option in the form)
+                         const washOption = donationView.querySelector(`input[name="donation-cause"][value="WASH"]`);
+                         if (washOption) {
+                             washOption.checked = true;
+                         }
+                    } else {
+                         // Default to the first option if no direct match (e.g., for Govt Support, Org Support, Contingency)
+                         const firstOption = donationView.querySelector('input[name="donation-cause"]');
+                         if (firstOption) {
+                             firstOption.checked = true;
+                         }
+                    }
+                }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            function switchToHome() {
+                donationView.classList.add('hidden');
+                homeView.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Attach listeners to all 'Donate Now' buttons on the home screen and header
+            document.querySelectorAll('.view-switcher').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const cause = e.currentTarget.getAttribute('data-cause');
+                    switchToDonation(cause);
+                });
+            });
+
+            if(headerDonateBtn) {
+                headerDonateBtn.addEventListener('click', () => switchToDonation());
+            }
+            backToHomeBtn.addEventListener('click', switchToHome);
+
+            // --- APPEAL LETTER DOWNLOAD LOGIC (FOR RELIABLE VIEWING) ---
+            document.querySelectorAll('.download-btn').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const docTitle = e.currentTarget.getAttribute('data-doc');
+                    const fileName = e.currentTarget.getAttribute('data-file'); // Get the actual file name
+
+                    if (fileName) {
+                        const fileUrl = `uploaded:${fileName}`; 
+                        
+                        // Open the file URL in a new window/tab for reliable viewing of uploaded files (PDFs)
+                        window.open(fileUrl, '_blank');
+
+                        showAlert(
+                            "File Opened",
+                            `The document "${docTitle}" is attempting to open in a new browser tab for viewing.`
+                        );
+                        console.log(`File view triggered for: ${docTitle} (${fileName})`);
+                    } else {
+                        showAlert(
+                            "Error",
+                            `File reference is missing for "${docTitle}". The document could not be opened.`
+                        );
+                        console.error(`Missing data-file attribute for: ${docTitle}`);
+                    }
+                });
+            });
+
+            // --- DONATION FORM LOGIC ---
+            const panInput = document.getElementById('pan-card');
+            const waiveTaxCheckbox = document.getElementById('waive-tax');
+
+            // Toggle PAN card input based on the tax waiver checkbox
+            waiveTaxCheckbox.addEventListener('change', (e) => {
+                if (e.target.checked) {
+                    // If waiving tax benefit, PAN is not required/disabled
+                    panInput.value = '';
+                    panInput.disabled = true;
+                    panInput.removeAttribute('required');
+                    panInput.classList.add('opacity-50', 'bg-gray-100');
+                    panInput.classList.remove('bg-white');
+                } else {
+                    // If *not* waiving (meaning requesting 80G benefit), PAN is mandatory
+                    panInput.disabled = false;
+                    panInput.setAttribute('required', 'true'); // Set required attribute
+                    panInput.classList.remove('opacity-50', 'bg-gray-100');
+                    panInput.classList.add('bg-white');
+                }
+            });
+
+            // Handle form submission (Simulate payment gateway interaction)
+            document.getElementById('donation-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                // Gather form data for simulation
+                const form = e.target;
+                const formData = new FormData(form);
+                const data = {};
+                for (let [key, value] of formData.entries()) {
+                    data[key] = value;
+                }
+                
+                // Check if PAN is required but not filled
+                if (!waiveTaxCheckbox.checked && !panInput.value) {
+                     showAlert(
+                        "Validation Error",
+                        "PAN Card Number is mandatory to avail 80G tax benefits. Please enter your PAN or check the box to waive the benefit."
+                    );
+                    panInput.focus();
+                    return; // Stop form submission
+                }
+
+                showAlert(
+                    "Processing Donation",
+                    `Thank you, ${data['name'] || 'Donor'}! Your donation is being processed. This would now connect to a payment gateway.`
+                );
+                console.log("Form Submitted:", data);
+                // form.reset(); // Uncomment to clear the form after submission
+                switchToHome(); // Go back to the main page after a successful (simulated) transaction
+            });
+
+            // Set initial state for PAN input
+            waiveTaxCheckbox.dispatchEvent(new Event('change'));
+        });
+    </script>
+
+    <footer class="main-footer-container">
+        <div class="footer-columns">
+            <div class="footer-column">
+                <h3>Registered Office</h3>
+                <p>Yuva Rural Association</p>
+                <p>Address: Yuva Rural Association, M.I.G.-208, E-7, Arera colony, Dist Hujur, Bhopal-462016</p>
+                
+                <h3>Head Office - Nagpur</h3>
+                <p>
+                    Yuva Rural Association<br>
+                    Plot No. 19, 2nd Floor, New Akash Nagar Near Sant Gajanan Hall<br>
+                    Manewada, Chikhali Road, Nagpur-440034<br>
+                    <i class="fas fa-phone-alt"></i> Phone Number – +91 7083328154<br>
+                    <i class="fas fa-envelope"></i> Email: <a href="mailto:info@yraindia.org">info@yraindia.org</a>
+                </p>
+                
+                <h3>Newsletter</h3>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter Email" required aria-label="Enter your email for the newsletter">
+                    <button type="submit" class="subscribe-btn">Subscribe</button>
+                </form>
+                
+            </div>
+
+            <div class="footer-column">
+                <h3>Branch Office</h3>
+                <p> 
+                    <span>Bhandara Counselling Center</span>
+                    Beside Police Library, Police Headquarter, Bhandara- 441904<br>
+                    Tel No. 9422831083
+                </p>
+                <p>
+                    <span>Washim</span>
+                    YRA-DHARA ( Demonstrative Hub For Agriculture & Renewable Activities)<br>
+                    Village – Kurhad, Near Kamargoan,<br>
+                    Karanja lad, Washim-444105.<br>
+                    Ph. 8087993739
+                </p>
+                <p>
+                    <span>Hingoli</span>
+                    Water Security Project, Sant Namdev Nagar,<br>
+                    Balsond, Hingoli-431513
+                </p>
+                <p>
+                    <span>Gadchiroli - Bhamragad</span>
+                    YRA-BRLF Office Bhamragad<br>
+                    C/o. Janabai Sontakke House Ward No.03 Nearby<br>
+                    Bhagwantrao High School Bhamragad-442710
+                </p>
+                <p>
+                    <span>Latur</span>
+                    Yuva Rural Association, Vivekanand Chowk,<br>
+                    Behind Kolpuke Hospital, Nath Nagar, Latur-413512
+                </p>
+            </div>
+
+            <div class="footer-column" id="div3">
+                <h3>Quick Links</h3>
+                <div class="quick-links">
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Refund</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Appeal</a></li>
+                        <li><a href="#">Donate</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <h3 style="margin-top: 30px;">Follow Us on Facebook</h3>
+                <div class="fb-page" data-href="https://www.facebook.com/yuvaruralassociationnagpur"
+                    data-tabs="timeline" data-width="300" data-height="400" data-small-header="true"
+                    data-adapt-container-width="true" data-hide-cover="false" data-show-facepile="true">
+                    <blockquote cite="https://www.facebook.com/yuvaruralassociationnagpur"
+                        class="fb-xfbml-parse-ignore">
+                        <a href="https://www.facebook.com/yuvaruralassociationnagpur">
+                            Yuvarural Association Nagpur
+                        </a>
+                    </blockquote>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; Copyright 2025 | All Rights Reserved by YRA India | Website Design by Nagpur Web Design</p>
+        </div>
+    </footer>
+    <script>
+    function myFunction() {
+        var dots = document.getElementById("dots");
+        var moreText = document.getElementById("more");
+        var btnText = document.getElementById("myBtn");
+
+        if (moreText.style.display === "inline") {
+            dots.style.display = "inline";
+            btnText.innerHTML = "Read more"; 
+            moreText.style.display = "none";
+        } else {
+            dots.style.display = "none";
+            btnText.innerHTML = "Read less"; 
+            moreText.style.display = "inline";
+        }
+    }
+    </script>
+</body>
+</html>

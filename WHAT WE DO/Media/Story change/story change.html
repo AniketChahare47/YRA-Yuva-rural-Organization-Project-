@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YRA India Clone</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            color: black;
+            font-family: Arial, sans-serif;
+            text-align: justify;
+        }
+
+        .red-btn {
+            background-color: #e5351e;
+            /* bright red */
+            color: white;
+            font-weight: 600;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .red-btn:hover {
+            background-color: #e5351e;
+            /* darker red on hover */
+            transform: translateY(-2px);
+        }
+
+        .red-btn:active {
+            background-color: #e5351e;
+            transform: translateY(0);
+        }
+
+        /* HEADER */
+
+        /* 2. COMBINED HEADERS INTO TWO SECTIONS */
+        .top-bar {
+            background-color: white;
+            padding: 20px 35px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            gap: 15px;
+        }
+
+        .contact-info {
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .social-buttons a {
+            text-decoration: none;
+            color: white;
+            padding: 6px 10px;
+            border-radius: 50%;
+            margin-left: 5px;
+            transition: 0.3s;
+            width: 32px; /* Fixed width for consistency */
+            height: 32px; /* Fixed height for consistency */
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-buttons a:hover {
+            transform: translateY(-3px);
+        }
+
+        .insta {
+            background: linear-gradient(45deg, #feda75, #d62976, #962fbf, #4f5bd5);
+        }
+
+        .fb {
+            background-color: #1877f2;
+        }
+
+        .twitter {
+            background-color: #1da1f2;
+        }
+
+        .linkedin {
+            background-color: #0077b5;
+        }
+
+        .youtube {
+            background-color: #e70707;
+        }
+        
+        /* 3. ADDED GITHUB STYLE */
+        .github {
+            background-color: #333;
+        }
+
+
+        /* SECOND HEADER SECTION */
+        .logo-header {
+            background-color: white;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .logo-header img {
+            height: 80px;
+        }
+
+        /* 4. REPLACED <font> TAG STYLE */
+        .logo-text {
+            font-size: 28px;
+            color: black;
+            font-weight: bold;
+        }
+
+
+        /* NAVBAR */
+        .topnav {
+            background-color: #e5351e;
+            overflow: visible; /* Allows dropdowns to show */
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            padding-left: 20px;
+        }
+
+        .topnav a,
+        .dropbtn {
+            color: white;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+            font-size: 17px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: Arial, sans-serif; /* Ensure font consistency */
+        }
+
+        .topnav a:hover,
+        .dropdown:hover .dropbtn { /* Keep button highlighted on hover */
+            background-color: black;
+        }
+
+        /* Main dropdown */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropbtn {
+            background-color: #e5351e; /* Match topnav background */
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #292424;
+            min-width: 220px;
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+            z-index: 100; /* Ensure it's on top */
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* Sub-dropdown */
+        .sub-dropdown {
+            position: relative;
+        }
+
+        .sub-dropdown-content {
+            display: none;
+            position: absolute;
+            left: 100%;
+            /* moves to the right side */
+            top: 0;
+            background-color: #292424;
+            min-width: 200px;
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .sub-dropdown:hover .sub-dropdown-content {
+            display: block;
+        }
+
+        /* Styling links */
+        .dropdown-content a,
+        .sub-dropdown-content a {
+            color: white;
+            padding: 10px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left; /* Align dropdown text left */
+        }
+
+        .dropdown-content a:hover,
+        .sub-dropdown-content a:hover {
+            background-color: skyblue;
+        }
+
+        /* 5. REMOVED UNUSED .navbar CSS */
+
+
+         /* ==================================== */
+        /* === 2. REMOVED UNUSED STYLES === */
+        /* ==================================== */
+        
+        /* ==================================== */
+        /* === 3. FOOTER STYLES (IMPROVED) === */
+        /* ==================================== */
+        .main-footer-container {
+            background-color: #2c2c2c;
+            color: #ffffff;
+            padding: 50px 20px 0 20px; 
+            margin-top: 50px;
+        }
+
+        .footer-columns {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-bottom: 1px solid #444;
+            padding-bottom: 40px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 300px; 
+            padding: 0 20px 20px 0; 
+            line-height: 1.6;
+        }
+
+        .footer-column h3 {
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #ffffff;
+            border-bottom: 3px solid #e5351e; 
+            display: inline-block;
+            padding-bottom: 5px;
+            letter-spacing: 1px;
+        }
+        
+        .footer-column span {
+            font-weight: 700;
+            color: #fff;
+            display: block; 
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-size: 15px;
+        }
+
+        .footer-column p {
+            margin: 0 0 10px 0; 
+            font-size: 14px;
+            color: #b0b0b0;
+        }
+        
+        .footer-column a {
+            color: #c9c9c9;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-column a:hover {
+            color: #e5351e; 
+            text-decoration: underline;
+        }
+
+        .newsletter-form input[type="email"] {
+            width: calc(100% - 18px); 
+            max-width: 280px;
+            padding: 12px; 
+            border: 1px solid #555;
+            background-color: #383838;
+            color: white;
+            margin-bottom: 10px;
+            border-radius: 6px;
+        }
+
+        .subscribe-btn {
+            background-color: #e5351e;
+            color: #fff;
+            padding: 12px 20px; 
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: bold;
+            border-radius: 6px;
+            transition: background-color 0.3s;
+        }
+
+        .subscribe-btn:hover {
+            background-color: #c42d1a;
+        }
+
+        .quick-links ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 10px;
+        }
+        .quick-links li {
+            margin-bottom: 8px;
+        }
+        .quick-links li a:before {
+            content: "\f105"; /* FontAwesome chevron right */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            margin-right: 5px;
+            color: #e5351e;
+        }
+
+        #div3 {
+            padding-right: 0; 
+        }
+
+        .footer-bottom {
+            background-color: #1a1a1a;
+            color: #888;
+            padding: 20px 20px; 
+            font-size: 14px;
+            text-align: center;
+        }
+        .footer-bottom p {
+            margin: 0;
+        }
+
+        /* Language Dropdown Button Styling */
+        .btn-group {
+            position: relative;
+        }
+        .dropdown-toggle {
+            position: relative;
+        }
+        .dropdown-toggle::after {
+            content: "\f0d7"; /* Chevron down */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            margin-left: 8px;
+        }
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            z-index: 10;
+            display: none;
+            background-color: white;
+            min-width: 120px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            border-radius: 6px;
+            margin-top: 5px;
+            padding: 5px 0;
+            list-style: none;
+        }
+        
+        /* 4. REMOVED hover rule, letting Bootstrap JS handle it */
+        /* .btn-group:hover .dropdown-menu {
+            display: block;
+        } */
+        
+        .dropdown-menu li a {
+            color: #333;
+            padding: 8px 15px;
+            text-decoration: none;
+            display: block;
+            font-size: 14px;
+            transition: background-color 0.2s;
+        }
+        .dropdown-menu li a:hover {
+            background-color: #f0f0f0;
+            color: #e5351e;
+        }
+
+
+        /* ==================================== */
+        /* === 4. RESPONSIVE DESIGN === */
+        /* ==================================== */
+        @media (max-width: 1100px) {
+             .strategic-box { gap: 20px; }
+        }
+        
+        @media (max-width: 900px) {
+            .topnav { padding-left: 10px; justify-content: flex-start;}
+            .dropdown-content { min-width: 200px; }
+            .sub-dropdown-content { min-width: 180px; }
+        }
+
+        @media (max-width: 768px) {
+            /* Main Content Column Stacking */
+            .strategic-box { flex-direction: column; margin: 20px auto; }
+            .strategic-content, .right-content {
+                width: auto;
+                min-width: unset;
+                margin: 10px auto;
+                max-width: 95%;
+                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            }
+            .strategic-content:hover, .right-content:hover { transform: none; }
+
+            /* Footer Column Stacking */
+            .footer-columns { flex-direction: column; align-items: center; }
+            .footer-column {
+                min-width: 90%;
+                max-width: 450px;
+                padding: 20px 0;
+                text-align: center;
+            }
+            .footer-column h3 { margin-left: auto; margin-right: auto; }
+            .newsletter-form input { max-width: 90%; }
+            .footer-column p, .footer-column a, .footer-column span { text-align: center; }
+            .quick-links li { text-align: left; max-width: 200px; margin: 0 auto 8px auto; }
+            
+            /* Header Responsiveness */
+            header:not(.logo-header) { padding: 10px 15px; justify-content: center; }
+            .d-flex.align-items-center { justify-content: center; width: 100%; margin-top: 10px;}
+            .logo-header b { font-size: 24px; text-align: center; }
+            .logo-header img { height: 70px; }
+            
+            .topnav { justify-content: flex-start; padding: 0; overflow-x: auto; flex-wrap: nowrap; }
+            .topnav a, .dropbtn { padding: 12px 10px; font-size: 14px; flex-shrink: 0; }
+        }
+        /* HEADER AND FOOTER CSS */
+
+        /* 4. MERGED Content Styles */
+        .card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+        .card img {
+            width: 100%; /* Make image responsive to card width */
+            height: 180px;
+            object-fit: cover;
+        }
+        .card-body {
+            padding: 1rem;
+            flex-grow: 1;
+        }
+        .card-text {
+            font-size: 0.9rem;
+            color: #4a5568;
+            line-height: 1.4;
+        }
+        .detail-card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border: 2px solid #dc2626; /* Red border for focus */
+        }
+        .cards-container {
+            display: flex; 
+            flex-wrap: wrap; /* Allows cards to wrap to the next row */
+            gap: 20px; 
+            max-width: 1400px; /* Adjust maximum width as needed */
+            margin: 0 auto; /* Centers the container */
+            padding: 20px;
+        }
+
+        /* Overriding .card from Tailwind to match the custom styles */
+        .cards-container .card {
+            flex: 1 1 calc(33.333% - 20px); 
+            min-width: 300px; /* Ensure cards don't get too narrow */
+            background-color: #e6f7e6; /* Light green background */
+            border: 1px solid #c8e6c9; 
+            padding: 15px;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+            display: flex; 
+            flex-direction: column; 
+        }
+
+        /* --- CARD CONTENT STYLES --- */
+        .cards-container .card h3 {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #38761d; 
+            margin-top: 0;
+            margin-bottom: 10px;
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        .cards-container .card p {
+            font-size: 0.95em;
+            color: #333;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        /* Ensure the initial text and button are correctly spaced */
+        .initial-text {
+            flex-grow: 1; /* Allows initial text to take up space */
+        }
+
+        /* --- READ MORE FUNCTIONALITY STYLES --- */
+        .additional-content {
+            display: none; 
+            margin-top: 10px;
+        }
+
+        .additional-content.show {
+            display: block; 
+        }
+
+        .read-more-btn {
+            align-self: flex-end; 
+            background-color: white;
+            border: 1px solid #ccc;
+            padding: 5px 15px;
+            font-size: 0.9em;
+            cursor: pointer;
+            margin-top: auto; /* Pushes the button to the bottom */
+            margin-left: auto; /* Aligns to the right */
+            text-decoration: none; /* Removes default link underline */
+            color: #333;
+        }
+
+        /* --- MEDIA QUERY for smaller screens (e.g., mobile) --- */
+        @media (max-width: 900px) {
+            .cards-container {
+                flex-direction: column; /* Stack cards vertically */
+                padding: 10px;
+            }
+            .cards-container .card {
+                flex: 1 1 100%; /* Make each card take full width */
+                margin-bottom: 20px;
+            }
+        }
+    
+/* Grid container styling */
+#story-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr); /* Default: 1 column */
+  gap: 1.5rem; /* (Tailwind gap-6) */
+  margin-bottom: 2rem; /* (Tailwind mb-8) */
+}
+
+/* Card styling */
+.card {
+  border: 1px solid #e2e8f0; /* Light gray border */
+  border-radius: 0.5rem; /* Rounded corners */
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); /* Shadow */
+  overflow: hidden; /* Keeps image corners rounded */
+  display: flex;
+  flex-direction: column; /* Stacks image on top of text */
+}
+
+/* Card image styling */
+.card img {
+  width: 100%;
+  aspect-ratio: 16 / 9; /* Ensures all images have the same shape */
+  object-fit: cover; /* Prevents images from stretching */
+  display: block;
+}
+
+/* Card text/body styling */
+.card-body {
+  padding: 1rem;
+  flex-grow: 1; /* Allows cards to have same height in a row */
+}
+
+.card-text {
+  margin: 0; /* Removes default paragraph margin */
+  font-size: 0.9rem;
+  color: #333;
+}
+
+/* --- Responsive Breakpoints --- */
+
+/* Small screens (Tailwind sm: 640px) */
+@media (min-width: 640px) {
+  #story-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 columns */
+  }
+}
+
+/* Large screens (Tailwind lg: 1024px) */
+@media (min-width: 1024px) {
+  #story-grid {
+    grid-template-columns: repeat(4, 1fr); /* 4 columns */
+  }
+}
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="top-bar">
+            <div class="container-fluid">
+                <div class="d-flex justify-content-between align-items-center flex-wrap">
+                    
+                    <div class="d-flex align-items-center gap-3 flex-wrap">
+                        <div class="btn-group">
+                            <button type="button" class="red-btn">Language</button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">English</a></li>
+                                <li><a class="dropdown-item" href="#">Marathi</a></li>
+                            </ul>
+                        </div>
+                        <div class="contact-info">
+                            Call: +91 7083328154 | Mail: info@yraindia.org
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="social-buttons d-flex align-items-center">
+                            <a href="https://www.instagram.com/aniket__psk25/" class="insta">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="https://www.facebook.com/aniket.chahare.90" class="fb">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="https://github.com/AniketChahare47" class="github">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="https://x.com/Aniket__psk25" class="twitter">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/in/contact-aniket-chahare/" class="linkedin">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                        </div>
+                        <a href="#" class="ms-3 d-none d-md-block"> <button type="button" class="red-btn">Contact Us</button>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="logo-header">
+            <img src="/logo yraindia.webp" alt="YRA India Logo"> <span class="logo-text">Helping People... To Help Themselves</span>
+        </div>
+    </header>
+
+    <div class="topnav">
+        <a class="active" href="/index.html"><i class="fa fa-fw fa-home"></i> HOME</a>
+        
+        <div class="dropdown">
+            <button class="dropbtn">WHO WE ARE</button>
+            <div class="dropdown-content">
+                <a href="/WHO WE ARE/Who we are.html">Who we are</a>
+                <a class="active" href="/WHO WE ARE/vision and mission.html">Vision and Mission</a>
+                <a href="/WHO WE ARE/Startgic orientetion.html">Strategic Orientation</a>
+                <a href="/WHO WE ARE/About Us/About us.html">About Us</a>
+                <a href="/WHO WE ARE/Governing Council/Governing Council.html">Governing Council</a>
+                <a href="/WHO WE ARE/Genral Counsil Member/Genral Counsil member.html">General Council Members</a>
+                <a href="/WHO WE ARE/CEO and founder Member/Ceo and  founder.html">CEO & Founder Member</a>
+                <a href="WHO WE ARE/Organogram/Oraganogram.html">Organogram</a>
+                <a href="/WHO WE ARE/Managment Team/Managment Team.html">Management Team</a>
+                <a href="/WHO WE ARE/Our Team/our team.html">Our Team</a>
+            </div>
+        </div>
+        
+        <div class="dropdown">
+            <button class="dropbtn">WHAT WE DO </button>
+            <div class="dropdown-content">
+                <div class="sub-dropdown">
+                    <a href="/WHAT WE DO/Thematic Areas.html">Thematic Areas &nbsp;&rsaquo;</a>
+                    <div class="sub-dropdown-content">
+                        <a href="/WHAT WE DO/Livelhood/livelhood.html">Livelihood</a>
+                        <a href="/WHAT WE DO/Energy/Energy.html">Energy</a>
+                        <a href="/WHAT WE DO/Climate change biodiversity.html/climate and biodiversity.html">Climate Change and Bio-Diversity</a>
+                        <a href="/WHAT WE DO/WOMEN and CHILD WELFARE/women and child welfare.html">Women and Child Welfare</a>
+                    </div>
+                </div>
+                <div class="sub-dropdown">
+                    <a href="/WHAT WE DO/OUR INTERVITATION/our interviation.html">Our Intervention &nbsp;&rsaquo;</a>
+                    <div class="sub-dropdown-content">
+                        <a href="/WHAT WE DO/OUR INTERVITATION/SOIL AND WATER.HTML">Soil and Water Conservation </a>
+                        <a href="/WHAT WE DO/Sustiable page/Sustiable.html">Sustainable Agriculture</a>
+                        <a href="/WHAT WE DO/Wash/wash.html">Wash</a>
+                        <a href="/WHAT WE DO/CHILD A CHANGE MAKER/Child change maker.html">Child a Change Maker</a>
+                        <a href="/WHAT WE DO/MORAL VALUE EDUCATION  workshop/Moral value.html">Moral Value Education Workshops</a>
+                        <a href="/WHAT WE DO/Quality Education/Quality education.html">Quality Education</a>
+                    </div>
+                </div>
+                <a href="/WHAT WE DO/Farmner Procedure Company/Farmer Procedure company.html">Farmers Producer Company</a>
+                <a href="/WHAT WE DO/Network and Collabration/Network and collabration.html">Networks & Collaborations</a>
+            </div>
+        </div>
+
+        <div class="dropdown">
+            <button class="dropbtn">MEDIA </button>
+            <div class="dropdown-content">
+                <a href="/WHAT WE DO/Media/Story change/story change.html">Story of Change</a>
+                <a href="/WHAT WE DO/Media/Story change/Publication.html">Publication</a>
+                <a href="/WHAT WE DO/Media/Story change/Photos and videos/photos and video.html">Photos and Videos</a>
+                <div class="sub-dropdown">
+                    <a href="#">Organizational Documents &nbsp;&rsaquo;</a>
+                    <div class="sub-dropdown-content">
+                        <a href="/WHAT WE DO/Media/Story change/E News/E News letter.html">E News Letter</a>
+                        <a href="/WHAT WE ARE/Media/Story change/Annual Report/pdf/Annual report.html">Annual Report</a>
+                        <a href="/WHAT WE DO/Media/Story change/Audit/pdf/Audit.html">Audit Report</a>
+                        <a href="/WHAT WE DO/Media/Story change/FCRA/Fcra.html">FCRA Return</a>
+                        <a href="/WHAT WE DO/Media/Story change/Policies/Policies.html">Policies</a>
+                        <a href="/WHAT WE DO/Media/Story change/Satutaroy/Satutatory.html">Statutory Documents</a>
+                    </div>
+                </div>
+                <a href="/WHAT WE DO/Media/Story change/News.html">News</a>
+            </div>
+        </div>
+
+        <div class="dropdown">
+            <button class="dropbtn">JOIN US</button>
+            <div class="dropdown-content">
+                <a class="active" href="/Join Us/Grow with us.html">Grow With Us</a>
+                <a href="/Join Us/Vaccinece.html">Vacancies</a>
+            </div>
+        </div>
+
+        <a class="active" href="/Appel/page1.html"> APPEAL</a>
+        <a class="active" href="/Donate/Donate.html">DONATE</a>
+        <a class="active" href="/Blog/Blog.html">BLOG</a>
+        
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Header Code -->
+
+
+    <div class="max-w-6xl mx-auto p-4 md:p-8">
+        <h1 class="text-2xl md:text-3xl font-bold text-gray-800 mb-8">Success / Case stories</h1>
+
+        <!-- Card Grid (Images and Short Descriptions Only) -->
+        <div id="story-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            
+            <!-- Story 1: SIDDHESHWARI GOND BASTI -->
+            <div class="card" data-story-id="1">
+                <img src="/WHAT WE DO/Media/Story change/img/1.webp" alt="SIDDHESHWARI GOND BASTI">
+                <div class="card-body">
+                    <p class="card-text">
+                        SIDDHESHWARI GOND BASTI, CHIKHALI ROAD, NAGPUR, DIST -NAGPUR
+                    </p>
+                </div>
+            </div>
+
+            <!-- Story 2: Rural Electrification -->
+            <div class="card" data-story-id="2">
+                <img src="/WHAT WE DO/Media/Story change/img/2.webp" alt="Solar Panels for Rural Electrification">
+                <div class="card-body">
+                    <p class="card-text">
+                        An Emerging Option for Rural Electrification Village transformation with Renewable Energy.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Story 3: Diversion-based irrigation -->
+            <div class="card" data-story-id="3">
+                <img src="/WHAT WE DO/Media/Story change/img/3.webp" alt="Diversion-based irrigation">
+                <div class="card-body">
+                    <p class="card-text">
+                        Enhancing Livelihood through Diversion based irrigation in Ramtek Taluka of Dist-Nagpur, the eastern part of Vidarbha in Maharashtra State, India
+                    </p>
+                </div>
+            </div>
+
+            <!-- Story 4: Vision changed the livelihood -->
+            <div class="card" data-story-id="4">
+                <img src="/WHAT WE DO/Media/Story change/img/4.webp" alt="Vision changed the livelihood">
+                <div class="card-body">
+                    <p class="card-text">
+                        Vision changed the livelihood
+                    </p>
+                </div>
+            </div>
+
+            <!-- Story 5: Water Purification System -->
+            <div class="card" data-story-id="5">
+                <img src="/WHAT WE DO/Media/Story change/img/5.webp" alt="Water Purification System">
+                <div class="card-body">
+                    <p class="card-text">
+                        Solar Based Drinking water Purification System Panchayat manages its own safe water supply Success story of Water Purification Plant in Hiwara Lahe Village, Dist-Washim
+                    </p>
+                </div>
+            </div>
+
+            <!-- Story 6: Pusu Gheba Pungati Agricultural Practices -->
+            <div class="card" data-story-id="6">
+                <img src="/WHAT WE DO/Media/Story change/img/6.jpg" alt="Pusu Gheba Pungati Agricultural Practices">
+                <div class="card-body">
+                    <p class="card-text">
+                        Transformation of Pusu Gheba Pungati Agricultural Practices
+                    </p>
+                </div>
+            </div>
+
+            <!-- Story 7: Suklal Mara Kunjami’s Agricultural Practices -->
+            <div class="card" data-story-id="7">
+                <img src="/WHAT WE DO/Media/Story change/img/7.jpg" alt="Suklal Mara Kunjami’s Agricultural Practices">
+                <div class="card-body">
+                    <p class="card-text">
+                        Transformation of Suklal Mara Kunjami’s Agricultural Practices
+                    </p>
+                </div>
+            </div>
+        </div>
+
+         <!-- Card 1 to 14 -->
+    <div class="cards-container">
+
+      <div class="card card-1">
+        <h3>Card 1 Heading - Manisha Ghanshyam Indore</h3>
+        <p class="initial-text">
+          Manisha begins her day at 10:30AM Kamtha ZP Primary School by cleaning
+          the premises of the school, classrooms, preparing Mid Day Meal, and
+          finishes by 2:30 PM after serving the warm mid-day meal to children.
+          She has been committed to this service for the past 4 years.
+          Her roots are fromAmravati city 30 km away from Kamtha. She was
+          married to her husband Ghansham Indore. She mentions her expression of
+          how she misses city glamour but has adjusted herself to village life
+          and is happy that she is now working in a school as a helper, .she is,
+          even more, happier that.
+        </p>
+        <div class="additional-content" id="content-1">
+          <p>
+            because of her work in school she is able to spend more time with
+            her three daughters as they study in the same school. Her family had
+            been ever supporting to herand has never complained because of
+            non-availability at home. She says “We want to support my daughters
+            to the fullest of our capacity to provide children with a good
+            education, I have seen poverty and it makes an individual vulnerable
+            and weak in the society. I don’t want my children to face any such
+            situation, they need to be educated where they can empower
+            themselves and provide for themselves”.
+            Manisha is responsible for the mid day meal to the children of
+            Kamtha. Kitchen garden through the HDB Financial Services WASH
+            Project in Washim saw School Sevikas like Manisha to be included as
+            stakeholders who would support the activities as well as strengthen
+            the implementation in the right way. The process also aimed at
+            physical improvement in the school system by introducing nutritious
+            to the regular supplies of mid-day meal. The transformation of
+            theschool environment under WASH Project including the better
+            sanitation facilities, planting of flowers and vegetable gardens,
+            emphasis on cleanliness closer links with parent and community
+            members, and better turn-out of students, help generate high morale.
+            The kitchen garden is used as an approach to have students,
+            teachers, school sathi work together, at the same time improve the
+            nutrition, reduce expenditure on the purchase of vegetables and
+            increase the productivity of the underutilizes resources and assets.
+            Because of the rural setting most of the students and Manisha had
+            some prior experience in farming through an interactive process with
+            an horticulture extension specialist they shared knowledge and
+            identified the need for: Vegetable bed raising, Spacing of
+            seedlings, Orientation
+            of the beds, Ensuring seed quality and seed selection and
+            multiplication techniques, ways to supply water at regular
+            intervals, the need of fencing, weeding techniques, the use of
+            natural fertilizers such as compost. The small size if the plots at
+            the proximity to the school and the limited labour requirement were
+            not perceived and an extra burden and the workload was mostly
+            performed by Manisha. She volunteered for the most important
+            activities like timely provision of water, fencing and protection
+            from monkeys. The establishment of the kitchen garden and adding to
+            the skills of the student directly involved in the activities was
+            only one way of building their capacity. This was not only limited
+            of growing vegetables but quickly spread to include other issues
+            they felt to be important. Different ways of preparing the
+            vegetables were discussed among Manisha, School Sathi and Students
+            for the ways that are more nutritious and healthy. Issues regarding
+            general health were also brought up with parents. The initiative
+            also saw the record the inputs and time spent on the kitchen
+            gardening on the one hand and the produce they obtained. A kitchen
+            garden can be a catalyst to introduce a community-based approach and
+            for setting up small groups, especially women group. This is a
+            critical factor in the culture where physical and social mobility of
+            woman is limited. For the children, the garden provides a context
+            for understanding seasonality and life cycles, an opportunity to
+            work cooperatively on the real task. The garden created a common
+            experience to build on in multiple settings- from class-room to
+            celebration. Students understand the role of food in life. The
+            garden allows them to improve nutrition and highlight healthy foods.
+            It offers the opportunity to teach life skills such as gardening and
+            cooking. Students value the garden- of pride and ownership which
+            discouraged vandalism. The skills and messages students learn about
+            healthy food in the school garden can be transferred back to their
+            homes soon..
+          </p>
+        </div>
+        <a href="#" class="read-more-btn"
+          onclick="toggleReadMore('content-1', this)">Read more</a>
+      </div>
+
+      <div class="card card-2">
+        <h3>Card 2 Heading - Yeshwant Namdeo Sautkar</h3>
+        <p class="initial-text">
+          Yeshwant Sautkar is a resident of Kurhad village in karanja lad taluka
+          of Washim district. He owned a truck in the early 1990s and used to be
+          a logistic trucker in Nagpur. Back then his family of wife and three
+          daughters used to live in Nagpur where he used to run his small
+          business of transportation & logistics. Conditions were not that good
+          in those days but since daughters were young the expenses of their
+          schooling and other was minimal. In the late 90s he had to shift to
+          Kurhad with his family because of economic reasons and the downfall in
+          his business.
+        </p>
+        <div class="additional-content" id="content-2">
+          <p>
+            When he shifted to kurhad he didn’t owned any agricultural land, so
+            he started purchasing lands with whatever money he left from his
+            previous business. The very first piece of land he bought for
+            agricultural purpose was 3 acres. As other farmers he used to follow
+            the farming trends and gain livelihood. With passing years he
+            gradually realized that he needs to hold maximum land holding so
+            that the overall income would increase that he requires to run his
+            family, educate his daughters etc. Today he owns 12.5 acres of land
+            which are of the good pieces available in kurhad village. Nana, what
+            people call him in the village, got in touch with Yuva
+            ruralAssociation in 2013 in the Sustainable agriculture project. The
+            journey with the organization taught him many things related to
+            agriculture and changed his perspective towards business model. He
+            enrolled himself as transforming farmers from traditional chemical
+            farming to organic farming. He decided to give 2 acres of his land
+            under organic production under the PGS India certification process.
+            Since 2016 he is following the rules and regulations under PGS
+            certification and cultivating crops as organic produce. As a farmer
+            his expectations were also very basic- to get market to the produce
+            and a good price. He also became a part of YRA?s Producer Company
+            named “Vidarbha Agriculture Producer Company Limited”. 2016 he got
+            all technical support for his green gram crop which was cultivated
+            organically. The pest attack on his crop was very heavy compared to
+            neighboring plots as the quality of the produce was good. He
+            struggled and managed to get control over the pest attack by
+            following the practices told by YRA. In the last year he produced
+            pigeon pea (toor) in his land organically. This was 10 the period
+            when the market substantially dropped for toor, he was sure that he
+            would not earn any profit if he sells it in open market, and hence
+            he approached to YRA for market linkage. As earlier years, VAPCL was
+            not running any procurement center for government and
+            henceYRAdecided to procure his toor for internal usage through
+            VAPCL. He produced 7.14 quintal of toor which was purchased on
+            credit by VAPCL at a price higher than the market rate. During that
+            period of year the market rate for Toor per quintal was Rs. 4200
+            whereas we offered him 1000 Rs more @5200Rs/quintal. His annual
+            income increased by 7140 Rs only because of proper market linkage.
+            This money was used by him for his daughter’s education purpose and
+            the additional income was used for his family. He is happy that he
+            got the opportunity to be associated with YRA.
+          </p>
+        </div>
+        <a href="#" class="read-more-btn"
+          onclick="toggleReadMore('content-2', this)">Read more</a>
+      </div>
+
+      <div class="card card-3">
+        <h3>Card 3 Heading - Mr. Subhash Haridas Ambat</h3>
+        <p class="initial-text">
+          My name is Mr. Subhash Haridas Ambat aged- 31 years old. Living in the
+          village named Patoda (Gangakinara) under Pathri block of Parbhani
+          district. I have a family consisting of 6 members. My wife (Urmila 28
+          years) two childrens ( 11 years & 9 years). My parents are also
+          residing with me. By occupation I am a small farmer having 3 acres of
+          agriculture land .where I grow crops like, cotton, soybean, sugar cane
+          and Jowar. Apart from these crops I have grown up Guava in my field.
+          In addition, I have kept 3 good quality cows and a calf for milking
+          and 2 bullocks for plowing purpose.
+        </p>
+        <div class="additional-content" id="content-3">
+          <p>
+            Purely my family livelihood is depends upon my said agricultural
+            production and milk. I support my children to study well because I
+            and my wife are less educated. Since I have some domestic animals
+            for my livelihood purpose but unable to afford a grass cutter and
+            compel to feed my livestock without cutting the fodder which made
+            more wastage in each feeding. Meanwhile, I heard that YRA is working
+            in our village with the support of HDFC Bank. They have multiple
+            activities for famers and for their livelihood development. So I
+            thought that, I will request YRApeople and get it. I met Mr.
+            Siddheswar (Village Facilitator) and requested him to avail the
+            grass cutter machine from the project with needed contribution. Then
+            Mr. Siddheswar had placed my name in the project office for
+            necessary process. After that, he asked me contribute Rs.5000/-
+            against which I received receipt from YRAand I received the grass
+            cutter after 15 days. Now I am using grass cutter since January 2018
+            for feeding my livestock. There is no wastage of fodder now. All my
+            livestock became healthier compare to before. There is change in
+            milk production also, earlier I used to get 37-38 liters per day but
+            now I am getting 41-42 liters. I am very glad to receive the grass
+            cutter machine from YRA which I had been longing to afford it by
+            myself. So I extend my gratitude to YRA and HDFC Bank for their
+            handholding support.
+          </p>
+        </div>
+        <a href="#" class="read-more-btn"
+          onclick="toggleReadMore('content-3', this)">Read more</a>
+      </div>
+
+      <div class="card card-4">
+        <h3>Bhagwat Ashroba Sakhre
+          Village – Ambegaon of Selu block in Parbhani district of Maharashtra
+          State.</h3>
+        <p class="initial-text">Bhagwat Ashroba Sakhre is one of the villagers
+          of Ambegaon of Selu block in Parbhani district of Maharashtra State.
+          He is a small farmer holding 2 acres of land for his livelihood. He is
+          residing with joint family. He cultivates crops like Cotton, Turmeric
+          and Soybean. His family fully trusts on the agriculture production.
+          Last year they were unable to have much crop yield due to erratic
+          rainfall in the area. Bhagwat says “Yuva Rural Association has been
+          involved in social. development activities in our village since two
+          years and conducted many</p>
+        <div class="additional-content" id="content-4">
+          <p>program activities for the betterment of people such as, women
+            empowerment, sustainable agriculture development, introduction of
+            renewable energy equipment’s, supporting allied activities to needy
+            people groups etc.” He was having a problem of soil erosion in his
+            agricultural land when rain fall occurs. In each season soil erosion
+            arises due to rain and sloppy land pattern. The fertile soil of his
+            land degraded in each season due to rain which causes fewer yields
+            in each season. So he requested Yuva Rural Association staff to have
+            one Recharge Pit in his land to recharge ground water also control
+            the soil erosion. Due to his request they were agreed and dug one
+            recharge pit in the field. The size of the recharge pit is 25 feet
+            width and 21 feet depth. Because of recharge pit work, nearby bore
+            well water table has been increased, soil erosion controlled,
+            moisture increased in nearby area and the stored water became
+            accessible for domestic animals for drinking. In this year he is
+            expecting more yields due to this recharge pit. He says “This is an
+            excellent privilege that the Yuva Rural Association & HDFC bank
+            given to me, so I would like to extend my heartfelt thanks from my
+            end.”</p>
+        </div>
+        <a href="#" class="read-more-btn"
+          onclick="toggleReadMore('content-4', this)">Read more</a>
+      </div>
+
+      <div class="card card-5">
+        <h3>“Now I have enough water for my field”</h3>
+        <p class="initial-text">Jaipal Vadguji Badawak,is a farmer from Shivani
+          village of Ramtek block, Nagpur. His mother a widow took lot of
+          efforts and worked hard on their 10 acres to cultivate crops heavily
+          depending on monsoon for irrigation. There was no alternate source of
+          water for farming. Jaipal got 5 acres of land post his brother‟s
+          marriage and property separation. He is not educated enough to find a
+          job in nearby areas nor wants to leave his mother alone in the
+          village. Farming was the only option left before him. Due to water
+          scarcity, the crop yield was very low and it was becoming difficult
+          to</p>
+        <div class="additional-content" id="content-5">
+          <p>cultivate. All the farmers of his village and including him were
+            not getting any work in other‟s field either. It was at this time
+            when Yuva Rural Association introduced PHAD project in Shivani
+            village and Jaipal was selected as one of the beneficiaries. The
+            project supported many like Jaipal to have a steady income from
+            agriculture aided now by regular irrigation.The crop yield has
+            increased drastically and the profit continues.</p>
+        </div>
+        <a href="#" class="read-more-btn"
+          onclick="toggleReadMore('content-5', this)">Read more</a>
+      </div>
+
+      <div class="card card-6">
+        <h3>Biogas – an efficient fuel for rural areas</h3>
+        <p class="initial-text">Aalesur is a village in Tumsar block in
+          Chandrapur district. Tilakram Narayan Garat, age 61 is native of this
+          village. He has completed his primary education and owns 6 acres of
+          farm. His family consists of 8 members. Tilakram was identified as one
+          of the beneficiaries for the Climate Change Mitigation project,
+          through which he got a biogas unit constructed. Since he has enough
+          agriculture waste,manure, municipal waste and green waste, he was
+          shortlisted for the biogas unit installation. In March 2017 the
+          construction of biogas unit was completed and he started using the
+          biogas plant.
+        </p>
+        <div class="additional-content" id="content-6">
+          <p>All the meals of the entire family are cooked on the biogas. He
+            says he is very thankful to YRA as all the waste is useful in
+            production of biogas which has saved the cost of cooking gas and
+            improved the health of the female members of his family. The women
+            in the house are no more troubled by making food on chulha.</p>
+        </div>
+        <a href="#" class="read-more-btn"
+          onclick="toggleReadMore('content-6', this)">Read more</a>
+      </div>
+
+      <div class="card card-7">
+        <h3>“It was fun to learn on Mobile”</h3>
+        <p class="initial-text">Prem was depressed and alone as his mother was
+          no more with him. He is a 7 year old boy who stays with his uncle and
+          aunt at ShalgoanMukund village of Buldhana district of Maharashtra. He
+          was selected in the research group of GalliGalliSimSim project of YRA
+          & Sesame Workshop India Trust. Being an average student in studies and
+          in pain as his mother was no more with him, no one was able to help
+          him. His family and teachers made lot of efforts to improve his
+          performance in school, but nothing was making him happy or improves
+          his studies. When YRA facilitator visited</p>
+        <div class="additional-content" id="content-7">
+          <p>his family and introduced him and his uncle & aunty about the PCL
+            activity on mobile phone, his interest towards studies especially
+            Mathematics and Marathi increased. The learning module helped in
+            learning his subject in innovative way, which he enjoyed. As his
+            uncle and aunty were also oriented about the modules, whenever he
+            faced any difficulty, they helped him. He liked studying over the
+            phone and play with his best friend Pratiksha. His teachers also
+            reported change in Prem‟s performance. Prem‟s teachers recorded
+            about the PCL activity.</p>
+        </div>
+        <a href="#" class="read-more-btn"
+          onclick="toggleReadMore('content-7', this)">Read more</a>
+      </div>
+
+      <div class="card card-8">
+        <h3>Yuva Rural Association has helped us in changing our lives.</h3>
+        <p class="initial-text">Dalli is a small village, in Sadakarjun block of
+          Gondia where 355 families dwell in. 95% population is tribal. Since
+          2015, YRA is working for the villagers. Mass awakening of the
+          villagers through an awareness campaign was an important activity of
+          YRA, where the villagers were educated about their rights. Formation
+          of Forests Right Committee to establish collective rights were the
+          results of the mass awakening workshops. Villagers are now aware of
+          their rights and their demands towards the Forest and Agriculture
+          department. The committee wrote a letter to Tahsildar for</p>
+        <div class="additional-content" id="content-8">
+          <p>demanding their rights. The application was approved and Collective
+            Forest management Committee was established. Soon the Forest
+            management plan was out. Now, the committee is protecting and
+            managing the forest belt of their village. Villagers got ample
+            employment opportunities after formation of committee. The
+            contractor of the village used to charge half of the daily wage from
+            the villager to give them employment under MGNREGA this practice
+            came to an end since villagers were now aware of their rights.</p>
+        </div>
+        <a href="#" class="read-more-btn"
+          onclick="toggleReadMore('content-8', this)">Read more</a>
+      </div>
+
+      <div class="card card-9">
+        <h3>“I never thought Poultry & Goatry as a business opportunity”</h3>
+        <p class="initial-text">Shrirang Sakhre (52) lives in Ambegaon Digar of
+          SeluTaluka, with his wife, son, and daughter- in- law. The main
+          occupation of this family is farming and working as farm labor as he
+          owns only one acre of land. He had studied only till fourth grade
+          thereafter started working as a farm labor. Illiteracy and poverty are
+          very prominent in Ambegaon Diger. His son, Suhas looks after the land
+          and works as a farm labor he grows Jowar and Cotton which consisted of
+          an estimated cost of Rs.20,000 per acre annually where he incurred the
+          cost of the seeds, fertilizers and labour. This was</p>
+        <div class="additional-content" id="content-9">
+          <p>proving to be a major hardship for his families survival. This
+            always led to migration and failure in savings. He was identified by
+            YRA as a marginalized farmer as who must be considered under the
+            poultry and breed farm activity and his family used to rear poultry
+            birds long ago. In the project activity, he got Rs3000 for
+            purchasing poultry birds and he contributed Rs. 2000 which a little
+            more than his average monthly income. He bought 10 grown birds out
+            of the sum of 5000 and breeding them since October 2016. Apart from
+            the purchases he also received training for vaccination and
+            nutrition of the birds in order to keep the mortality rates higher
+            for the birds. Within 6 months period, the birds‟ number got double,
+            all were laying eggs and the number got multiplied. He earned money
+            by selling the eggs at Rs, 10 each many times his family also eats
+            the nutrient rich eggs at home. “Sometimes we used to have a treat
+            for ourselves”, he smiles. He also sells the chicken in the market
+            all in all.
+            “We never look at it in terms of business, we never do proper timely
+            vaccination and that result into a loss to the family, I will keep
+            track on the vaccination cycle of my birds. I thank YRA and HDFC
+            project that they taught me one important thing that would affect my
+            livelihood”.- Shrirang.</p>
+        </div>
+        <a href="#" class="read-more-btn"
+          onclick="toggleReadMore('content-9', this)">Read more</a>
+      </div>
+
+      <div class="card card-10">
+        <h3>“Moolanchi Pallavi Taai”School Sathi- Village Sirsoli, Kamargaon,
+          Washim.</h3>
+        <p class="initial-text">Moolanchi Pallavi Taai” is the term villagers of
+          Sirsoli often use to address YRA s School Sathi Pallavi Banode. In
+          Marathi “Taai” means elder sister and Moolanchi means “Children”.
+          Pallavi has earned this title because of her loving and ever smiling
+          approach with children in the village. Most of the children are
+          associated with her because of the HDB Financial Services Project in
+          their village where she works as School Sathi. The Project addressed
+          to the ever struggling issue of sanitation facility for the school
+          children in Sirsoli s Zilla Parishad School by providing anew
+          sanitation unit</p>
+        <div class="additional-content" id="content-10">
+          <p>with running water. The school with 23 students now has access to
+            clean and safe toilets. The project wouldn’t have been successful if
+            it had not introduced resources like Pallavi. As a School Sathi she
+            was trained for WASH programs -Hand wash, utility of sanitation
+            units, do’s and don’ts for sanitation units, Bal Sansad (Child
+            Parliament) and Kitchen Garden in School Initiative. ! ! 16 Pallavi
+            is now 23 years of age and is from Dhaigaon Gowande village in
+            district Amravati. She was married to Rahul Baban Banode 3 years ago
+            and has been living in Sirsoli ever since. Pallavi now lives with
+            her husband, father in-law and mother in-law. The family earns their
+            basic income from farming and survives on their 3 acre farming with
+            selling few of the produces and utilizing some for themselves.
+            Mandabai BabanBanode works as anaganwadi sevika in the village. It
+            was then when YRA organized a joint meeting with Sirsoli Schools
+            Management Committee, Head Master, School Teachers and Anganwadi
+            staffs. The meeting was to discuss the role of School Sathi and who
+            as per them will be the right person to hold the responsibility of
+            School Sathi. Pallavi’s name was suggested by her mother in-law
+            Mandabai as she new her that she would fit into the role perfectly.
+            Manadabai says “Pallavi is smart; she can understand the concepts
+            and had always the zeal to connect with children. Therefore I was
+            confident that she would be selected for this role”. She was
+            selected with few other nominees and were called for round of
+            interviews at YRA s Kamargaon Office. After detailed discussion with
+            selected members Pallavi was selected as one of the School Sathi for
+            the WASH Project-Washim. Pallavi underwent training for WASH
+            program, Formation of Child Parliament and Development of Kitchen
+            Garden in schools.</p>
+        </div>
+        <a href="#" class="read-more-btn"
+          onclick="toggleReadMore('content-10', this)">Read more</a>
+      </div>
+
+      <div class="card card-11">
+        <h3>Creativity Motivates Youth towardsMass Awareness</h3>
+        <p class="initial-text">The youth volunteers of Yuva Rural Association
+          are mainly from the rural and tribal areas. These youth are extremely
+          creative and filled with new ideas and initiatives. However, their
+          creativity does not come in the open since they neither have a
+          platform for expressions nor have the required directions and
+          motivations.Therefore, under the banner of Hamara Beej Abhiyan and
+          Anubhav Shiksha Kendra, a street play workshop was organized for these
+          youth. They were guided on how to come up with effective street plays
+          for taking the message of Anti-GM (genetically modified) crops to the
+          general public.</p>
+        <div class="additional-content" id="content-11">
+          <p>This workshop was a huge morale booster for the youth and they came
+            up with wonderful and effective street plays to take the message of
+            Anti-GM crops to the farmers, consumers and the general public. They
+            conducted these street plays in 150 villages and were lauded for
+            their efforts.
+
+            The youth were impressive in their performance and were extremely
+            thankful for being given an opportunity to undertake a social cause
+            in a very creative and different manner.</p>
+        </div>
+        <a href="#" class="read-more-btn"
+          onclick="toggleReadMore('content-11', this)">Read more</a>
+      </div>
+
+      <div class="card card-12">
+        <h3>Sustainable Agriculture- a cost effective method</h3>
+        <p class="initial-text">Yashwant Namdev Sautkar is a farmer from Kurhad
+          Village of Karanja-lad district of Washim. He owns four acres of land
+          and he has been practicing Organic farming since last 1 year. Before
+          taking up Sustainable Agriculture, he was using chemical fertilizers
+          and traditional methods for farming. He used to spend more money on
+          the purchase of the fertilizers which was higher than the money earned
+          through farming. The major crops undertaken by the farmers in his
+          village are Soya bean and Tur. In March 2016, Yashwant got associated
+          with the Organic and sustainable</p>
+        <div class="additional-content" id="content-12">
+          <p>agriculture project of Yuva Rural Association. During this project
+            he was oriented by the YRA team on the benefits of organic farming.
+            The technical experts from YRA advised him to get the soil test done
+            in order to know the quality of soil. From the soil testing reports
+            he got to know that soil treatment is necessary before taking up
+            crop. He treated the soil with organic nutrient like compost manure,
+            poultry manure and neem manure to add more nutrition to the
+            farmland. To stop the soil flow from his field he did farm banding
+            and then started plowing the field. During this Kharif season he
+            used the other organic farming practices like seed treatment, mixed
+            cropping of Mung, Udid and Tur which gave him a good result and also
+            extra production. In coming months he receivedprofit and was happy
+            with the use of organic fertilizer. A cost comparison shows that
+            Yashwant used to spend twice the amount of organic fertilizer on
+            Chemical fertilizers. The chemical fertilizer costs Rs.9000 per acre
+            whereas organic fertilizer costs Rs.3662 per acre only.</p>
+        </div>
+        <a href="#" class="read-more-btn"
+          onclick="toggleReadMore('content-12', this)">Read more</a>
+      </div>
+
+      <div class="card card-13">
+        <h3>Timely help and Guidance has helped me to lead a meaningful
+          life</h3>
+        <p class="initial-text">Rajashree is 19 years old girl who was married
+          at an early age due to her father‟s financial breakdown. She was happy
+          in her early married life later which changed to her experience of
+          torture and beating.Rajashree was soon pregnant which she would change
+          her husbands atrocities and would start to respect and take care of
+          her. But nothing changed and Rajashree gave birth to a son who was
+          malnourished and underweight. The baby did not survive for long. In
+          this shock Rajashree left for her father‟s place. Her husband ran with
+          another 17 years old girl who was not traced by neither</p>
+        <div class="additional-content" id="content-13">
+          <p>Rajashree‟s family, her in – laws nor the police. In this
+            situation, her in -laws and parents supported her and gave her the
+            confidence for starting a new life. She was encouraged by YRA
+            counseling centre to take tailoring and stitching classes with
+            her„Stridhan‟ money. Today Rajashree is happy and self-sustainable.
+            Sometimes her neighbors and locality people bother her but she
+            confidently faces them, by telling them that since she has not done
+            wrong to anyone, then why she would suffer.</p>
+        </div>
+        <a href="#" class="read-more-btn"
+          onclick="toggleReadMore('content-13', this)">Read more</a>
+      </div>
+
+      <div class="card card-14">
+        <h3>YRA has been a change agent in my life</h3>
+        <p class="initial-text">During youth awareness rally on social issues,
+          Pramod Ilegwar was motivated to join the process. Pramod Ilegwar was a
+          very quiet & reserved person by nature. He used to work as peon at
+          Police station. He closely observed the crimes which his fellow
+          villagerswere committing. He got to know about the youth awareness
+          program in his village by Yuva Rural Association. He was the last
+          person sitting in the corner of the room while attending
+          workshop/trainings programs organized by YUVA Rural Association. He
+          was shy, less confident on expressing his opinion and thoughts</p>
+        <div class="additional-content" id="content-14">
+          <p>during the discussion session. He started attending each and every
+            program of YRA and realized that heshould start awareness campaign
+            in and around Bhandara being a responsible citizen. Till now he has
+            conducted 38 programs and motivated 322 youth to become members of
+            Maharashtra YuvaParishad (MVP). Due to his dedication& work
+            commitment, he was selected as the President of MYV Bhandara
+            district. He continued his work on several social issues, motivated
+            & influenced youth from Bhandara, Gondia, Donmanzri, Khapri&Pilgoan.
+            His network grew in all these villages and soon he represented as
+            President of Nagpur at State level meet of Maharashtra YuvaParishad.
+            YRA has been the change agent in Pramod‟s life and he is passing the
+            same energy & zeal to rural youth.</p>
+        </div>
+        <a href="#" class="read-more-btn"
+          onclick="toggleReadMore('content-14', this)">Read more</a>
+      </div>
+
+    </div>
+
+    <script>
+        function toggleReadMore(contentId, buttonElement) {
+            // 1. Get the specific hidden content div using its ID
+            const content = document.getElementById(contentId);
+
+            // 2. Toggle the 'show' class to hide/show the content
+            content.classList.toggle('show');
+
+            // 3. Change the button text based on the visibility
+            if (content.classList.contains('show')) {
+                buttonElement.innerText = 'Read less';
+            } else {
+                buttonElement.innerText = 'Read more';
+            }
+            
+            // 4. Prevent the link from jumping to the top of the page
+            event.preventDefault(); 
+        }
+    </script>
+   
+
+    <!--Footer Line  -->
+    <footer class="main-footer-container">
+        <div class="footer-columns">
+            <div class="footer-column">
+                <h3>Registered Office</h3>
+                <p>Yuva Rural Association</p>
+                <p>Address: Yuva Rural Association, M.I.G.-208, E-7, Arera colony, Dist Hujur, Bhopal-462016</p>
+                
+                <h3>Head Office - Nagpur</h3>
+                <p>
+                    Yuva Rural Association<br>
+                    Plot No. 19, 2nd Floor, New Akash Nagar Near Sant Gajanan Hall<br>
+                    Manewada, Chikhali Road, Nagpur-440034<br>
+                    <i class="fas fa-phone-alt"></i> Phone Number – +91 7083328154<br>
+                    <i class="fas fa-envelope"></i> Email: <a href="mailto:info@yraindia.org">info@yraindia.org</a>
+                </p>
+                
+                <h3>Newsletter</h3>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter Email" required aria-label="Enter your email for the newsletter">
+                    <button type="submit" class="subscribe-btn">Subscribe</button>
+                </form>
+                
+            </div>
+
+            <div class="footer-column">
+                <h3>Branch Office</h3>
+                <p> 
+                    <span>Bhandara Counselling Center</span>
+                    Beside Police Library, Police Headquarter, Bhandara- 441904<br>
+                    Tel No. 9422831083
+                </p>
+                <p>
+                    <span>Washim</span>
+                    YRA-DHARA ( Demonstrative Hub For Agriculture & Renewable Activities)<br>
+                    Village – Kurhad, Near Kamargoan,<br>
+                    Karanja lad, Washim-444105.<br>
+                    Ph. 8087993739
+                </p>
+                <p>
+                    <span>Hingoli</span>
+                    Water Security Project, Sant Namdev Nagar,<br>
+                    Balsond, Hingoli-431513
+                </p>
+                <p>
+                    <span>Gadchiroli - Bhamragad</span>
+                    YRA-BRLF Office Bhamragad<br>
+                    C/o. Janabai Sontakke House Ward No.03 Nearby<br>
+                    Bhagwantrao High School Bhamragad-442710
+                </p>
+                <p>
+                    <span>Latur</span>
+                    Yuva Rural Association, Vivekanand Chowk,<br>
+                    Behind Kolpuke Hospital, Nath Nagar, Latur-413512
+                </p>
+            </div>
+
+            <div class="footer-column" id="div3">
+                <h3>Quick Links</h3>
+                <div class="quick-links">
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Refund</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Appeal</a></li>
+                        <li><a href="#">Donate</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <h3 style="margin-top: 30px;">Follow Us on Facebook</h3>
+                <div class="fb-page" data-href="https://www.facebook.com/yuvaruralassociationnagpur"
+                    data-tabs="timeline" data-width="300" data-height="400" data-small-header="true"
+                    data-adapt-container-width="true" data-hide-cover="false" data-show-facepile="true">
+                    <blockquote cite="https://www.facebook.com/yuvaruralassociationnagpur"
+                        class="fb-xfbml-parse-ignore">
+                        <a href="https://www.facebook.com/yuvaruralassociationnagpur">
+                            Yuvarural Association Nagpur
+                        </a>
+                    </blockquote>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; Copyright 2025 | All Rights Reserved by YRA India | Website Design by PSK Technologies pvt. ltd.</p>
+        </div>
+    </footer>
+    <script>
+    function myFunction() {
+        var dots = document.getElementById("dots");
+        var moreText = document.getElementById("more");
+        var btnText = document.getElementById("myBtn");
+
+        if (moreText.style.display === "inline") {
+            dots.style.display = "inline";
+            btnText.innerHTML = "Read more"; 
+            moreText.style.display = "none";
+        } else {
+            dots.style.display = "none";
+            btnText.innerHTML = "Read less"; 
+            moreText.style.display = "inline";
+        }
+    }
+    </script>
+</body>
+</html>

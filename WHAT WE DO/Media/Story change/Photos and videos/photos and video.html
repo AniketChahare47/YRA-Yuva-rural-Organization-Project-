@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photos and Videos | YRA India - Modernized</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ==================================== */
+        /* === 1. GLOBAL & BASE STYLES      === */
+        /* ==================================== */
+        :root {
+            --primary-red: #e5351e;
+            --hover-red: #d42a12; /* A slightly darker red for hover */
+            --active-red: #b0210e; /* A darker red for active */
+            --bg-dark: #222222;
+            --bg-darker: #1a1a1a;
+            --bg-dark-secondary: #292424;
+            --shadow-lift: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            color: black;
+            font-family: 'Roboto', Arial, sans-serif; /* Switched to Google Font */
+            text-align: justify;
+        }
+
+        .red-btn {
+            background-color: var(--primary-red);
+            color: white;
+            font-weight: 600;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .red-btn:hover {
+            background-color: var(--hover-red);
+            transform: translateY(-2px);
+        }
+
+        .red-btn:active {
+            background-color: var(--active-red);
+            transform: translateY(0);
+        }
+
+
+        /* HEADER */
+        header {
+            background-color: white;
+            padding: 20px 35px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            /* MODIFICATION: Removed 'flex-wrap: wrap;' to keep groups side-by-side */
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-info {
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .social-buttons a {
+            text-decoration: none;
+            color: white;
+            width: 32px; /* Fixed width */
+            height: 32px; /* Fixed height */
+            border-radius: 50%;
+            margin-left: 5px;
+            transition: 0.3s;
+            display: inline-flex; /* Use flex for centering */
+            align-items: center;
+            justify-content: center;
+            font-size: 14px; /* Icon size */
+        }
+
+        .social-buttons a:hover {
+            transform: translateY(-3px);
+        }
+
+        .insta {
+            background: linear-gradient(45deg, #feda75, #d62976, #962fbf, #4f5bd5);
+        }
+
+        .fb {
+            background-color: #1877f2;
+        }
+
+        .twitter {
+            background-color: #1da1f2;
+        }
+
+        .linkedin {
+            background-color: #0077b5;
+        }
+
+        .youtube {
+            background-color: #e70707;
+        }
+
+
+        /* SECOND HEADER SECTION */
+        .logo-header {
+            background-color: white;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .logo-header img {
+            height: 80px;
+        }
+
+        .logo-header b {
+            font-size: 28px;
+            color: black;
+            text-align: center; /* Center text on wrap */
+        }
+
+
+        /* NAVBAR */
+        .topnav {
+            background-color: var(--primary-red);
+            overflow: visible;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            padding-left: 20px;
+        }
+
+        .topnav a,
+        .dropbtn {
+            color: white;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+            font-size: 17px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .topnav a:hover,
+        .dropbtn:hover {
+            background-color: black;
+        }
+
+
+        /* Main dropdown */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropbtn {
+            background-color: var(--primary-red);
+            color: white;
+            padding: 14px 16px; /* Matched topnav 'a' padding */
+            border: none;
+            cursor: pointer;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: var(--bg-dark-secondary);
+            min-width: 220px;
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+            z-index: 100; /* Ensure dropdown is on top */
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+
+        /* Sub-dropdown */
+        .sub-dropdown {
+            position: relative;
+        }
+
+        .sub-dropdown-content {
+            display: none;
+            position: absolute;
+            left: 100%;
+            top: 0;
+            background-color: var(--bg-dark-secondary);
+            min-width: 200px;
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+            z-index: 101; /* Ensure sub-dropdown is on top */
+        }
+
+        .sub-dropdown:hover .sub-dropdown-content {
+            display: block;
+        }
+
+
+        /* Styling links */
+        .dropdown-content a,
+        .sub-dropdown-content a {
+            color: white;
+            padding: 10px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left; /* Align dropdown text left */
+        }
+
+        .dropdown-content a:hover,
+        .sub-dropdown-content a:hover {
+            background-color: skyblue;
+        }
+        
+        /* Language Dropdown Button Styling */
+        .btn-group {
+            position: relative;
+        }
+
+        .dropdown-toggle {
+            position: relative;
+        }
+
+        .dropdown-toggle::after {
+            content: "\f0d7"; /* Chevron down */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            margin-left: 8px;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            z-index: 10;
+            display: none;
+            background-color: white;
+            min-width: 120px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            border-radius: 6px;
+            margin-top: 5px;
+            padding: 5px 0;
+            list-style: none;
+        }
+
+        .btn-group:hover .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-menu li a {
+            color: #333;
+            padding: 8px 15px;
+            text-decoration: none;
+            display: block;
+            font-size: 14px;
+            transition: background-color 0.2s;
+        }
+
+        .dropdown-menu li a:hover {
+            background-color: #f0f0f0;
+            color: var(--primary-red);
+        }
+        
+
+        /* ==================================== */
+        /* === 2. FOOTER STYLES (IMPROVED) === */
+        /* ==================================== */
+        .main-footer-container {
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            padding: 50px 20px 0 20px;
+            margin-top: 50px;
+        }
+
+        .footer-columns {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-bottom: 1px solid #444;
+            padding-bottom: 40px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 300px;
+            padding: 0 20px 20px 0;
+            line-height: 1.6;
+        }
+
+        .footer-column h3 {
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #ffffff;
+            border-bottom: 3px solid var(--primary-red);
+            display: inline-block;
+            padding-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .footer-column span {
+            font-weight: 700;
+            color: #fff;
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-size: 15px;
+        }
+
+        .footer-column p {
+            margin: 0 0 10px 0;
+            font-size: 14px;
+            color: #b0b0b0;
+        }
+
+        .footer-column a {
+            color: #c9c9c9;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: var(--primary-red);
+            text-decoration: underline;
+        }
+
+        .newsletter-form input[type="email"] {
+            width: calc(100% - 24px); /* Account for padding */
+            max-width: 280px;
+            padding: 12px;
+            border: 1px solid #555;
+            background-color: #383838;
+            color: white;
+            margin-bottom: 10px;
+            border-radius: 6px;
+        }
+
+        .subscribe-btn {
+            background-color: var(--primary-red);
+            color: #fff;
+            padding: 12px 20px;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: bold;
+            border-radius: 6px;
+            transition: background-color 0.3s;
+        }
+
+        .subscribe-btn:hover {
+            background-color: var(--hover-red);
+        }
+
+        .quick-links ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 10px;
+        }
+
+        .quick-links li {
+            margin-bottom: 8px;
+        }
+
+        .quick-links li a:before {
+            content: "\f105"; /* FontAwesome chevron right */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            margin-right: 5px;
+            color: var(--primary-red);
+        }
+
+        #div3 {
+            padding-right: 0;
+        }
+
+        .footer-bottom {
+            background-color: var(--bg-darker);
+            color: #888;
+            padding: 20px 20px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            margin: 0;
+        }
+
+
+        /* ==================================== */
+        /* === 3. GALLERY CONTENT STYLES    === */
+        /* ==================================== */
+
+        .container {
+            width: 95%;
+            max-width: 1400px;
+            margin: 20px auto;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: #004a99; /* Dark blue for links */
+            font-weight: 600;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .divider {
+            border: 0;
+            height: 2px;
+            background-color: var(--primary-red);
+            margin: 10px 0;
+        }
+
+        /* === THEMED GALLERIES (IMAGE 1) === */
+        .themed-gallery {
+            margin-bottom: 25px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin: 10px 0 0 0;
+        }
+
+        .image-row {
+            display: flex;
+            flex-wrap: nowrap; /* Keeps images in a single line */
+            overflow-x: auto; /* Allows horizontal scrolling */
+            gap: 10px;
+            padding-bottom: 10px; /* For scrollbar spacing */
+        }
+
+        .image-row img {
+            height: 150px; /* Fixed height */
+            width: auto; /* Auto width to maintain aspect ratio */
+            flex-shrink: 0; /* Prevents images from shrinking */
+            object-fit: cover;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            border-radius: 4px; /* Added slight radius */
+        }
+
+        .page-number {
+            /* This style seemed out of place, but leaving as is */
+            position: absolute;
+            bottom: 10px;
+            left: 280px;
+            background: white;
+            border: 1px solid #999;
+            padding: 5px 15px;
+            font-size: 20px;
+            font-weight: bold;
+            z-index: 10;
+        }
+
+        /* === VIDEO GALLERY (IMAGE 2) === */
+        .video-gallery {
+            margin-top: 40px;
+        }
+
+        .video-header {
+            text-align: left;
+        }
+
+        .video-section-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin: 0 0 10px 0;
+            text-transform: uppercase;
+        }
+
+        .video-header .divider {
+            margin-bottom: 25px;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); /* 4 columns */
+            gap: 25px;
+        }
+
+        .video-card {
+            background: #fff;
+        }
+
+        .video-card img {
+            width: 100%;
+            aspect-ratio: 16 / 9; /* Enforce 16:9 ratio */
+            object-fit: cover;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            border-radius: 4px; /* Added slight radius */
+        }
+
+        .video-card h3 {
+            font-size: 14px;
+            margin: 0 0 5px 0;
+            line-height: 1.4;
+        }
+
+        .video-card p {
+            font-size: 13px;
+            color: #666;
+            margin: 0;
+        }
+
+        /* ==================================== */
+        /* === 4. RESPONSIVE DESIGN === */
+        /* ==================================== */
+
+        @media (max-width: 992px) {
+            .video-grid {
+                grid-template-columns: repeat(3, 1fr); /* 3 columns on tablets */
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .topnav {
+                padding-left: 10px;
+                justify-content: flex-start;
+            }
+
+            .dropdown-content {
+                min-width: 200px;
+            }
+
+            .sub-dropdown-content {
+                min-width: 180px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            /* Footer Column Stacking */
+            .footer-columns {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .footer-column {
+                min-width: 90%;
+                max-width: 450px;
+                padding: 20px 0;
+                text-align: center;
+            }
+
+            .footer-column h3 {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .newsletter-form input {
+                max-width: 90%;
+            }
+
+            .footer-column p,
+            .footer-column a,
+            .footer-column span {
+                text-align: center;
+            }
+
+            .quick-links li {
+                text-align: left;
+                max-width: 200px;
+                margin: 0 auto 8px auto;
+            }
+
+            /* Header Responsiveness */
+            header:not(.logo-header) {
+                padding: 10px 15px;
+                /* MODIFICATION: Kept justify-content for wrapping groups */
+                justify-content: center;
+                gap: 15px; /* Added gap for spacing */
+                flex-wrap: wrap; /* Re-add flex-wrap here for mobile stacking */
+            }
+            
+            /* MODIFICATION: Removed rules that forced full-width stacking */
+            /*
+            header:not(.logo-header) .d-flex.align-items-center {
+                justify-content: center;
+                width: 100%;
+                margin-top: 10px;
+            }
+            
+            header:not(.logo-header) .d-flex.align-items-center.gap-3 {
+                 justify-content: center;
+            }
+            */
+
+            .logo-header b {
+                font-size: 24px;
+                text-align: center;
+            }
+
+            .logo-header img {
+                height: 70px;
+            }
+
+            .topnav {
+                justify-content: flex-start;
+                padding: 0;
+                overflow-x: auto;
+                flex-wrap: nowrap;
+            }
+
+            .topnav a,
+            .dropbtn {
+                padding: 12px 10px;
+                font-size: 14px;
+                flex-shrink: 0;
+            }
+
+            /* Gallery Responsive */
+            .video-grid {
+                grid-template-columns: repeat(2, 1fr); /* 2 columns on small tablets */
+            }
+
+            .page-number {
+                left: 20px; /* Adjust position for mobile */
+                bottom: 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .video-grid {
+                grid-template-columns: 1fr; /* 1 column on mobile */
+            }
+
+            .image-row {
+                /* Keep horizontal scroll on mobile, stacking is often worse */
+                /* If stacking is desired, uncomment below */
+                
+                flex-direction: column;
+                overflow-x: hidden; 
+                align-items: center;
+            }
+
+            .image-row img {
+                
+                width: 100%; 
+                height: auto;
+                
+            }
+
+            .page-number {
+                position: static; /* Make page number static */
+                text-align: center;
+                margin-top: 10px;
+                border: none;
+                background: transparent;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="fb-root"></div>
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v19.0"></script>
+    
+    <header>
+        <div class="d-flex align-items-center gap-3 flex-wrap">
+            <div class="btn-group">
+                <button type="button" class="red-btn dropdown-toggle">Language</button>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="#">English</a></li>
+                    <li><a class="dropdown-item" href="#">Marathi</a></li>
+                </ul>
+            </div>
+
+            <div class="contact-info">
+                Call: +91 7083328154 | Mail: info@yraindia.org
+            </div>
+        </div>
+
+        <div class="d-flex align-items-center flex-wrap" style="justify-content: flex-end; gap: 10px;">
+            <div class="social-buttons d-flex align-items-center">
+                <a href="https://www.instagram.com/aniket__psk25/"
+                    class="insta"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.facebook.com/aniket.chahare.90"
+                    class="fb"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://github.com/AniketChahare47"
+                    class="youtube"><i class="fab fa-youtube"></i></a>
+                <a href="https://x.com/Aniket__psk25" class="twitter"><i
+                        class="fab fa-twitter"></i></a>
+                <a
+                    href="https://www.linkedin.com/in/contact-aniket-chahare/"
+                    class="linkedin"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+            <a href="#"> 
+                <button type="button" class="red-btn">Contact Us</button>
+            </a>
+        </div>
+    </header>
+    
+    <header class="logo-header">
+        <img src="/logo yraindia.webp" alt="YRA India Logo">
+        <b>Helping People... To Help Themselves</b>
+    </header>
+    
+    <div class="topnav">
+        <a class="active" href="/index.html"><i class="fa fa-fw fa-home"></i> HOME</a>
+        
+        <div class="dropdown">
+            <a href="/WHO WE ARE/Who we are.html" class="dropbtn">WHO WE ARE</a>
+            <div class="dropdown-content">
+                <a class="active" href="/WHO WE ARE/vision and mission.html">Vision and Mission</a>
+                <a href="/WHO WE ARE/Startgic orientetion.html">Strategic Orientation</a>
+                <a href="/WHO WE ARE/About Us/About us.html">About Us</a>
+                <a href="/WHO WE ARE/Governing Council/Governing Council.html">Governing Council</a>
+                <a href="/WHO WE ARE/Genral Counsil Member/Genral Counsil member.html">General Council Members</a>
+                <a href="/WHO WE ARE/CEO and founder Member/Ceo and  founder.html">CEO & Founder Member</a>
+                <a href="WHO WE ARE/Organogram/Oraganogram.html">Organogram</a>
+                <a href="/WHO WE ARE/Managment Team/Managment Team.html">Management Team</a>
+                <a href="/WHO WE ARE/Our Team/our team.html">Our Team</a>
+            </div>
+        </div>
+        
+        <div class="dropdown">
+            <a href="/WHAT WE DO/what we do.html" class="dropbtn">WHAT WE DO</a>
+            <div class="dropdown-content">
+                <div class="sub-dropdown">
+                    <a href="/WHAT WE DO/Thematic Areas.html">Thematic Areas</a>
+                    <div class="sub-dropdown-content">
+                        <a href="/WHAT WE DO/Livelhood/livelhood.html">Livelihood</a>
+                        <a href="/WHAT WE DO/Energy/Energy.html">Energy</a>
+                        <a href="/WHAT WE DO/Climate change biodiversity.html/climate and biodiversity.html">Climate Change and Bio-Diversity</a>
+                        <a href="/WHAT WE DO/WOMEN and CHILD WELFARE/women and child welfare.html">Women and Child Welfare</a>
+                    </div>
+                </div>
+                <div class="sub-dropdown">
+                    <a href="/WHAT WE DO/OUR INTERVITATION/our interviation.html">Our Intervention</a>
+                    <div class="sub-dropdown-content">
+                        <a href="/WHAT WE DO/OUR INTERVITATION/SOIL AND WATER.HTML">Soil and Water Conservation </a>
+                        <a href="/WHAT WE DO/Sustiable page/Sustiable.html">Sustainable Agriculture</a>
+                        <a href="/WHAT WE DO/Wash/wash.html">Wash</a>
+                        <a href="/WHAT WE DO/CHILD A CHANGE MAKER/Child change maker.html">Child a Change Maker</a>
+                        <a href="/WHAT WE DO/MORAL VALUE EDUCATION  workshop/Moral value.html">Moral Value Education Workshops</a>
+                        <a href="/WHAT WE DO/Quality Education/Quality education.html">Quality Education</a>
+                    </div>
+                </div>
+                <a href="/WHAT WE DO/Farmner Procedure Company/Farmer Procedure company.html">Farmers Producer Company</a>
+                <a href="/WHAT WE DO/Network and Collabration/Network and collabration.html">Networks & Collaborations</a>
+            </div>
+        </div>
+
+        <div class="dropdown">
+            <a href="/WHAT WE DO/Media/Story change/Media.html" class="dropbtn">MEDIA</a>
+            <div class="dropdown-content">
+                <a href="/WHAT WE DO/Media/Story change/story change.html">Story of Change</a>
+                <a href="/WHAT WE DO/Media/Story change/Publication.html">Publication</a>
+                <a href="/WHAT WE DO/Media/Story change/Photos and videos/photos and video.html">Photos and Videos</a>
+                <div class="sub-dropdown">
+                    <a href="#">Organizational Documents</a>
+                    <div class="sub-dropdown-content">
+                        <a href="/WHAT WE DO/Media/Story change/E News/E News letter.html">E News Letter</a>
+                        <a href="/WHAT WE DO/Media/Story change/Annual Report/pdf/Annual report.html">Annual Report</a>
+                        <a href="/WHAT WE DO/Media/Story change/Audit/pdf/Audit.html">Audit Report</a>
+                        <a href="/WHAT WE DO/Media/Story change/FCRA/Fcra.html">FCRA Return</a>
+                        <a href="/WHAT WE DO/Media/Story change/Policies/Policies.html">Policies</a>
+                        <a href="/WHAT WE DO/Media/Story change/Satutaroy/Satutatory.html">Statutory Documents</a>
+                    </div>
+                </div>
+                <a href="/WHAT WE DO/Media/Story change/News.html">News</a>
+            </div>
+        </div>
+
+        <div class="dropdown">
+            <a href="/Join Us/join us.html" class="dropbtn">JOIN US</a>
+            <div class="dropdown-content">
+                <a class="active" href="/Join Us/Grow with us.html">Grow With Us</a>
+                <a href="/Join Us/Vaccinece.html">Vacancies</a>
+            </div>
+        </div>
+        
+        <a href="/Appel/page1.html"> APPEAL</a>
+        <a href="/Donate/Donate.html">DONATE</a>
+        <a href="/Blog/Blog.html">BLOG</a>
+    </div>
+        
+    <div class="container">
+
+        <section class="themed-gallery">
+            <div class="section-header">
+                <hr class="divider">
+                <h2 class="section-title">Livelihood</h2>
+            </div>
+            <div class="image-row">
+                <img src="/WHAT WE DO/Media/Story change/Photos and videos/photos/1.webp" alt="Livelihood activity 1">
+                <img src="/WHAT WE DO/Media/Story change/Photos and videos/photos/2.webp" alt="Livelihood activity 2">
+                <img src="/WHAT WE DO/Media/Story change/Photos and videos/photos/3.webp" alt="Livelihood activity 3">
+                <img src="/WHAT WE DO/Media/Story change/Photos and videos/photos/4.webp" alt="Livelihood activity 4">
+                <img src="/WHAT WE DO/Media/Story change/Photos and videos/photos/5.webp" alt="Livelihood activity 5">
+            </div>
+        </section>
+
+        <section class="themed-gallery">
+            <div class="section-header">
+                <hr class="divider">
+                <h2 class="section-title">Women & Child Welfare</h2>
+            </div>
+            <div class="image-row">
+                <img src="/WHAT WE DO/Media/Story change/Photos and videos/photos/6.webp" alt="Women & Child Welfare 1">
+                <img src="/WHAT WE DO/Media/Story change/Photos and videos/photos/7.webp" alt="Women & Child Welfare 2">
+                <img src="/WHAT WE DO/Media/Story change/Photos and videos/photos/8.webp" alt="Women & Child Welfare 3">
+                <img src="/WHAT WE DO/Media/Story change/Photos and videos/photos/9.webp" alt="Women & Child Welfare 4">
+                <img src="/WHAT WE DO/Media/Story change/Photos and videos/photos/10.webp" alt="Women & Child Welfare 5">
+            </div>
+        </section>
+
+        <section class="themed-gallery">
+            <div class="section-header">
+                <hr class="divider">
+                <h2 class="section-title">Quality Education</h2>
+            </div>
+            <div class="image-row">
+                <img src="/WHAT WE DO/Media/Story change/Photos and videos/photos/11.webp" alt="Quality Education 1">
+                <img src="/WHAT WE DO/Media/Story change/Photos and videos/photos/12.webp" alt="Quality Education 2">
+                <img src="/WHAT WE DO/Media/Story change/Photos and videos/photos/13.webp" alt="Quality Education 3">
+                <img src="/WHAT WE DO/Media/Story change/Photos and videos/photos/14.webp" alt="Quality Education 4">
+                <img src="/WHAT WE DO/Media/Story change/Photos and videos/photos/15.webp" alt="Quality Education 5">
+                <img src="/WHAT WE DO/Media/Story change/Photos and videos/photos/16.webp" alt="Quality Education 6">
+            </div>
+        </section>
+
+        <section class="themed-gallery">
+            <div class="section-header">
+                <hr class="divider">
+                <h2 class="section-title">Sustainable Agriculture</h2>
+            </div>
+            <div class="image-row">
+                <img src="/WHAT WE DO/Media/Story change/Photos and videos/photos/17.webp" alt="Sustainable Agriculture 1">
+                <img src="/WHAT WE DO/Media/Story change/Photos and videos/photos/18.webp" alt="Sustainable Agriculture 2">
+                <img src="/WHAT WE DO/Media/Story change/Photos and videos/photos/19.webp" alt="Sustainable Agriculture 3">
+                <img src="/WHAT WE DO/Media/Story change/Photos and videos/photos/20.webp" alt="Sustainable Agriculture 4">
+                <img src="/WHAT WE DO/Media/Story change/Photos and videos/photos/21.webp" alt="Sustainable Agriculture 5">
+                <img src="/WHAT WE DO/Media/Story change/Photos and videos/photos/22.webp" alt="Sustainable Agriculture 6">
+            </div>
+        </section>
+
+        <section class="themed-gallery">
+            <div class="section-header">
+                <hr class="divider">
+                <h2 class="section-title">Climate Change & Bio-Diversity</h2>
+            </div>
+            <div class="image-row">
+                <img src="/WHAT WE DO/Media/Story change/Photos and videos/photos/23.webp" alt="Climate Change 1">
+                <img src="/WHAT WE DO/Media/Story change/Photos and videos/photos/24.webp" alt="Climate Change 2">
+            </div>
+        </section>
+
+
+        <section class="video-gallery">
+            <div class="video-header">
+                <h2 class="video-section-title">Videos</h2>
+                <hr class="divider">
+            </div>
+            
+            <div class="video-grid">
+
+                <div class="video-card">
+                    <img src="/WHAT WE DO/Media/Story change/Photos and videos/videos/1.webp" alt="Women Empowerment Process-MVP">
+                    <h3><a href="https://yraindia.org/videos/yuva-rural-association-yra-women-empowerment/">Women Empowerment Process-MVP | Yuva Rural Association (YRA)</a></h3>
+                    <p>Yuva Rural Association (YRA)</p>
+                </div>
+
+                <div class="video-card">
+                    <img src="/WHAT WE DO/Media/Story change/Photos and videos/videos/2.webp" alt="Clean Energy for Cooking (Biogas Project)">
+                    <h3><a href="https://yraindia.org/videos/yuva-rural-association-yra-biogas/">Clean Energy for Cooking (Biogas Project) | Yuva Rural Association (YRA)</a></h3>
+                    <p>Yuva Rural Association (YRA)</p>
+                </div>
+
+                <div class="video-card">
+                    <img src="/WHAT WE DO/Media/Story change/Photos and videos/videos/3.jpg" alt="Haldi Boiler">
+                    <h3><a href="https://yraindia.org/videos/yuva-rural-association-yra-2/">Yuva Rural Association (YRA)</a></h3>
+                    <p>Yuva Rural Association (YRA)</p>
+                </div>
+
+                <div class="video-card">
+                    <img src="/WHAT WE DO/Media/Story change/Photos and videos/videos/4.webp" alt="Yuva Rural Association (YRA)">
+                    <h3><a href="https://yraindia.org/videos/yuva-rural-association-yra/">Yuva Rural Association (YRA)</a></h3>
+                    <p>Yuva Rural Association (YRA)</p>
+                </div>
+
+                <div class="video-card">
+                    <img src="/WHAT WE DO/Media/Story change/Photos and videos/videos/5.webp" alt="21 years of Successful Journey">
+                    <h3><a href="https://yraindia.org/videos/21-years-of-successful-journey-yuva-rural-association-yra/">21 years of Successful Journey – Yuva Rural Association (YRA)</a></h3>
+                    <p>Yuva Rural Association (YRA)</p>
+                </div>
+
+                <div class="video-card">
+                    <img src="/WHAT WE DO/Media/Story change/Photos and videos/videos/6.webp" alt="PHAD Protective Irrigation">
+                    <h3><a href="https://yraindia.org/videos/yuva-rural-association-yra-protective-irrigation-phad-development-model/">Yuva Rural Association (YRA) - Protective Irrigation -PHAD Development Model</a></h3>
+                    <p>Yuva Rural Association (YRA)</p>
+                </div>
+
+                <div class="video-card">
+                    <img src="/WHAT WE DO/Media/Story change/Photos and videos/videos/7.jpg" alt="Goat farming training">
+                    <h3><a href="https://yraindia.org/videos/yuva-rural-association-training-to-aware-about-goat-farminggoat-rearing-vaccination-in-rural-area/">Yuva Rural Association Training to aware about goat farming,Goat rearing & vaccination in rural area</a></h3>
+                    <p>Yuva Rural Association (YRA)</p>
+                </div>
+
+                <div class="video-card">
+                    <img src="/WHAT WE DO/Media/Story change/Photos and videos/videos/8.jpg" alt="Livelihood Enhancement">
+                    <h3><a href="https://yraindia.org/videos/livelihood-enhancement-through-protected-irrigation-institutional-building-yuva-rural-association/">Livelihood Enhancement through Protected Irrigation & Institutional Building Yuva Rural Association</a></h3>
+                    <p>Yuva Rural Association</p>
+                </div>
+                
+                    <div class="video-card">
+                    <img src="/WHAT WE DO/Media/Story change/Photos and videos/videos/9.jpg" alt="Health camp initiative">
+                    <h3><a href="https://yraindia.org/videos/health-camp-initiative-under-wash-project-yuva-rural-association-yra/">Health camp initiative under WASH project | Yuva Rural Association (YRA)</a></h3>
+                    <p>Yuva Rural Association (YRA)</p>
+                </div>
+
+                <div class="video-card">
+                    <img src="/WHAT WE DO/Media/Story change/Photos and videos/videos/10.jpg" alt="Solar Powered RO plants">
+                    <h3><a href="https://yraindia.org/videos/solar-powered-community-ro-plants-yuva-rural-association-yra/">Solar Powered Community RO plants | Yuva Rural Association (YRA)</a></h3>
+                    <p>Yuva Rural Association (YRA)</p>
+                </div>
+
+                <div class="video-card">
+                    <img src="/WHAT WE DO/Media/Story change/Photos and videos/videos/11.jpg" alt="Samarths' Story">
+                    <h3><a href="https://yraindia.org/videos/samarths-story-quality-education/">Samarths' Story- Quality Education</a></h3>
+                    <p>Yuva Rural Association (YRA)</p>
+                </div>
+
+                <div class="video-card">
+                    <img src="/WHAT WE DO/Media/Story change/Photos and videos/videos/12.webp" alt="Diversion Based Irrigation">
+                    <h3><a href="https://yraindia.org/videos/diversion-based-irrigation-phad-project-ramtek-yuva-rural-association/">Diversion Based Irrigation-PHAD Project, Ramtek- Yuva Rural Association</a></h3>
+                    <p>Yuva Rural Association</p>
+                </div>
+                
+            </div>
+        </section>
+
+    </div>
+
+    <footer class="main-footer-container">
+        <div class="footer-columns">
+            <div class="footer-column">
+                <h3>Registered Office</h3>
+                <p>Yuva Rural Association</p>
+                <p>Address: Yuva Rural Association, M.I.G.-208, E-7, Arera colony, Dist Hujur, Bhopal-462016</p>
+                
+                <h3>Head Office - Nagpur</h3>
+                <p>
+                    Yuva Rural Association<br>
+                    Plot No. 19, 2nd Floor, New Akash Nagar Near Sant Gajanan Hall<br>
+                    Manewada, Chikhali Road, Nagpur-440034<br>
+                    <i class="fas fa-phone-alt"></i> Phone Number – +91 7083328154<br>
+                    <i class="fas fa-envelope"></i> Email: <a href="mailto:info@yraindia.org">info@yraindia.org</a>
+                </p>
+                
+                <h3>Newsletter</h3>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter Email" required aria-label="Enter your email for the newsletter">
+                    <button type="submit" class="subscribe-btn">Subscribe</button>
+                </form>
+                
+            </div>
+
+            <div class="footer-column">
+                <h3>Branch Office</h3>
+                <p> 
+                    <span>Bhandara Counselling Center</span>
+                    Beside Police Library, Police Headquarter, Bhandara- 441904<br>
+                    Tel No. 9422831083
+                </p>
+                <p>
+                    <span>Washim</span>
+                    YRA-DHARA ( Demonstrative Hub For Agriculture & Renewable Activities)<br>
+                    Village – Kurhad, Near Kamargoan,<br>
+                    Karanja lad, Washim-444105.<br>
+                </p>
+            </div>
+
+            <div class="footer-column" id="div3">
+                <h3>Quick Links</h3>
+                <div class="quick-links">
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Refund</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Appeal</a></li>
+                        <li><a href="#">Donate</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <h3 style="margin-top: 30px;">Follow Us on Facebook</h3>
+                
+                <div class="fb-page" data-href="https://www.facebook.com/yuvaruralassociationnagpur"
+                    data-tabs="timeline" data-width="300" data-height="400" data-small-header="true"
+                    data-adapt-container-width="true" data-hide-cover="false" data-show-facepile="true">
+                    <blockquote cite="https://www.facebook.com/yuvaruralassociationnagpur"
+                        class="fb-xfbml-parse-ignore">
+                        <a href="https://www.facebook.com/yuvaruralassociationnagpur">
+                            Yuvarural Association Nagpur
+                        </a>
+                    </blockquote>
+                </div>
+                </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; Copyright 2025 | All Rights Reserved by YRA India | Website Design by PSK Technologies pvt. ltd.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // JavaScript is included in this file.
+        console.log("Page layout loaded successfully.");
+
+        // --- Example functionality for interactivity ---
+        // This code adds click listeners to the video titles and images.
+        // You can expand on this to create video popups or an image lightbox.
+
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // Add click listeners to video links
+            const videoLinks = document.querySelectorAll('.video-card h3 a');
+            
+            videoLinks.forEach(link => {
+                link.addEventListener('click', (event) => {
+                    // Prevent default link behavior for this example
+                    // event.preventDefault(); 
+                    
+                    const title = event.target.textContent;
+                    console.log(`Clicked on video: "${title}"`);
+                    
+                    // You could add code here to open a video player modal
+                    // Or simply let the link work by removing event.preventDefault()
+                    // window.location.href = event.target.href;
+                });
+            });
+
+            // Add click listeners to gallery images
+            const galleryImages = document.querySelectorAll('.image-row img');
+            galleryImages.forEach(img => {
+                img.addEventListener('click', () => {
+                    console.log(`Clicked on image: "${img.alt}"`);
+                    // You could add code here to open a lightbox
+                });
+            });
+
+        });
+    </script>
+</body>
+</html>

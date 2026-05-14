@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YRA About Us - Organization Details</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        /* ==================================== */
+        /* === 1. GLOBAL & BASE STYLES === */
+        /* ==================================== */
+        :root {
+            --yra-red: #e5351e;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+      .red-btn {
+            background-color: #e5351e;
+            /* bright red */
+            color: white;
+            font-weight: 600;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .red-btn:hover {
+            background-color: #e5351e;
+            /* darker red on hover */
+            transform: translateY(-2px);
+        }
+
+        .red-btn:active {
+            background-color: #e5351e;
+            transform: translateY(0);
+        }
+
+        /* HEADER */
+
+        /* 2. COMBINED HEADERS INTO TWO SECTIONS */
+        .top-bar {
+            background-color: white;
+            padding: 20px 35px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            gap: 15px;
+        }
+
+        .contact-info {
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .social-buttons a {
+            text-decoration: none;
+            color: white;
+            padding: 6px 10px;
+            border-radius: 50%;
+            margin-left: 5px;
+            transition: 0.3s;
+            width: 32px; /* Fixed width for consistency */
+            height: 32px; /* Fixed height for consistency */
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-buttons a:hover {
+            transform: translateY(-3px);
+        }
+
+        .insta {
+            background: linear-gradient(45deg, #feda75, #d62976, #962fbf, #4f5bd5);
+        }
+
+        .fb {
+            background-color: #1877f2;
+        }
+
+        .twitter {
+            background-color: #1da1f2;
+        }
+
+        .linkedin {
+            background-color: #0077b5;
+        }
+
+        .youtube {
+            background-color: #e70707;
+        }
+        
+        /* 3. ADDED GITHUB STYLE */
+        .github {
+            background-color: #333;
+        }
+
+
+        /* SECOND HEADER SECTION */
+        .logo-header {
+            background-color: white;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .logo-header img {
+            height: 80px;
+        }
+
+        /* 4. REPLACED <font> TAG STYLE */
+        .logo-text {
+            font-size: 28px;
+            color: black;
+            font-weight: bold;
+        }
+
+
+        /* NAVBAR */
+        .topnav {
+            background-color: #e5351e;
+            overflow: visible; /* Allows dropdowns to show */
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            padding-left: 20px;
+        }
+
+        .topnav a,
+        .dropbtn {
+            color: white;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+            font-size: 17px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: Arial, sans-serif; /* Ensure font consistency */
+        }
+
+        .topnav a:hover,
+        .dropdown:hover .dropbtn { /* Keep button highlighted on hover */
+            background-color: black;
+        }
+
+        /* Main dropdown */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropbtn {
+            background-color: #e5351e; /* Match topnav background */
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #292424;
+            min-width: 220px;
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+            z-index: 100; /* Ensure it's on top */
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* Sub-dropdown */
+        .sub-dropdown {
+            position: relative;
+        }
+
+        .sub-dropdown-content {
+            display: none;
+            position: absolute;
+            left: 100%;
+            /* moves to the right side */
+            top: 0;
+            background-color: #292424;
+            min-width: 200px;
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .sub-dropdown:hover .sub-dropdown-content {
+            display: block;
+        }
+
+        /* Styling links */
+        .dropdown-content a,
+        .sub-dropdown-content a {
+            color: white;
+            padding: 10px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left; /* Align dropdown text left */
+        }
+
+        .dropdown-content a:hover,
+        .sub-dropdown-content a:hover {
+            background-color: skyblue;
+        }
+
+        /* 5. REMOVED UNUSED .navbar CSS */
+
+        /* ==================================== */
+        /* === 3. TABBED CONTENT STYLES (New) === */
+        /* ==================================== */
+        .container {
+            max-width: 1200px;
+        }
+
+        /* Tab Button Styling */
+        .nav-pills .nav-link {
+            color: #333;
+            background-color: #f8f9fa;
+            border-radius: 0;
+            padding: 10px 20px;
+            font-weight: 500;
+            margin-right: 5px;
+            border: 1px solid #dee2e6;
+        }
+
+        /* Active Tab Styling (Solid Red Background) */
+        .nav-pills .nav-link.active,
+        .nav-pills .show > .nav-link {
+            color: white;
+            background-color: var(--yra-red) !important;
+            border-color: var(--yra-red) !important;
+        }
+    
+        /* Content Box Styling */
+        .tab-content {
+            border: 1px solid #dee2e6;
+            border-top: none;
+            padding: 25px;
+            background-color: white;
+            min-height: 450px; /* Base height */
+        }
+
+        /* Read More/Less Container */
+        .collapsible-content {
+            overflow: hidden;
+            /* Set initial height to show the first few paragraphs */
+            max-height: 400px; 
+            transition: max-height 0.7s ease-in-out;
+            padding-bottom: 15px; 
+            position: relative;
+        }
+
+        .collapsible-content.expanded {
+            max-height: 8000px; /* Large value to reveal all content */
+        }
+        
+        /* Read More Button Styling */
+        .read-more-btn {
+            color: #333;
+            background-color: #f8f9fa;
+            border: 1px solid #ccc;
+            padding: 8px 20px;
+            margin-top: 15px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 4px;
+        }
+
+        .read-more-btn:hover {
+            background-color: #e9ecef;
+        }
+
+        /* Image Styling for Tab Content */
+        .content-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+            margin: 20px auto;
+            display: block; 
+        }
+        
+        .float-right-img {
+            float: right;
+            margin-left: 20px;
+            max-width: 400px; 
+        }
+        
+        .float-left-img {
+            float: left;
+            margin-right: 20px;
+            max-width: 300px;
+        }
+
+        .clearfix::after {
+            content: "";
+            clear: both;
+            display: table;
+        }
+
+
+        /* ==================================== */
+        /* === 4. FOOTER STYLES === */
+        /* ==================================== */
+        .main-footer-container {
+            background-color: #2c2c2c;
+            color: #ffffff;
+            padding: 40px 20px 0 20px;
+            margin-top: 40px;
+        }
+        .footer-columns {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-bottom: 1px solid #444;
+            padding-bottom: 30px;
+        }
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+            padding: 0 20px 20px 0;
+        }
+        .footer-column h3 {
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #ffffff;
+            border-bottom: 2px solid var(--yra-red);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        .footer-column span {
+            font-weight: 700;
+            color: #f0f0f0;
+            display: block;
+            margin-top: 10px;
+            margin-bottom: 5px;
+        }
+        .footer-column p {
+            margin: 0 0 10px 0;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #c9c9c9;
+        }
+        .footer-column a {
+            color: #c9c9c9;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-column a:hover {
+            color: var(--yra-red);
+            text-decoration: none;
+        }
+        .newsletter-form input[type="email"] {
+            width: calc(100% - 18px); 
+            max-width: 250px;
+            padding: 10px;
+            border: 1px solid #444;
+            background-color: #333;
+            color: white;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+        .subscribe-btn {
+            background-color: #d9534f;
+            color: #fff;
+            padding: 10px 18px;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        .subscribe-btn:hover {
+            background-color: #c9302c;
+        }
+        .quick-links ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 5px;
+        }
+        .quick-links li {
+            margin-bottom: 5px;
+        }
+        #div3 {
+            padding-right: 0;
+        }
+        .footer-bottom {
+            background-color: #1e1e1e;
+            color: #999;
+            padding: 15px 20px;
+            font-size: 13px;
+            text-align: center;
+        }
+        .footer-bottom p {
+            margin: 0;
+        }
+
+        /* ==================================== */
+        /* === 5. RESPONSIVE ADJUSTMENTS === */
+        /* ==================================== */
+        @media (max-width: 1000px) {
+            .topnav {
+                padding-left: 0;
+                justify-content: flex-start;
+                overflow-x: auto; /* Allows horizontal scrolling for many links */
+                white-space: nowrap;
+            }
+        }
+        @media (max-width: 900px) {
+            .footer-columns {
+                flex-direction: column;
+                align-items: center;
+            }
+            .footer-column {
+                min-width: 90%;
+                max-width: 450px;
+                padding-right: 0;
+                text-align: center;
+            }
+            .footer-column h3 {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .footer-column p, .footer-column a, .footer-column span, .quick-links ul {
+                text-align: center;
+            }
+        }
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                padding: 10px;
+                gap: 10px;
+            }
+            header > .d-flex:first-child { /* Targets the language/contact info block */
+                width: 100%;
+                justify-content: center;
+            }
+            .contact-info {
+                display: block;
+                margin-top: 5px;
+            }
+            .logo-header img {
+                height: 60px;
+            }
+            .logo-header b {
+                font-size: 20px;
+                text-align: center;
+            }
+            /* Adjust the floating images to be centered blocks on small screens */
+            .float-right-img, .float-left-img {
+                float: none;
+                margin: 15px auto;
+                max-width: 100%;
+            }
+            .clearfix {
+                clear: none;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <div class="top-bar">
+            <div class="container-fluid">
+                <div class="d-flex justify-content-between align-items-center flex-wrap">
+                    
+                    <div class="d-flex align-items-center gap-3 flex-wrap">
+                        <div class="btn-group">
+                            <button type="button" class="red-btn dropdown-toggle"
+                                data-bs-toggle="dropdown">Language</button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">English</a></li>
+                                <li><a class="dropdown-item" href="#">Marathi</a></li>
+                            </ul>
+                        </div>
+                        <div class="contact-info">
+                            Call: +91 7083328154 | Mail: info@yraindia.org
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="social-buttons d-flex align-items-center">
+                            <a href="https://www.instagram.com/aniket__psk25/" class="insta">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="https://www.facebook.com/aniket.chahare.90" class="fb">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="https://github.com/AniketChahare47" class="github">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="https://x.com/Aniket__psk25" class="twitter">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/in/contact-aniket-chahare/" class="linkedin">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                        </div>
+                        <a href="#" class="ms-3 d-none d-md-block"> <button type="button" class="red-btn">Contact Us</button>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="logo-header">
+            <img src="/logo yraindia.webp" alt="YRA India Logo"> <span class="logo-text">Helping People... To Help Themselves</span>
+        </div>
+    </header>
+
+    <div class="topnav">
+        <a class="active" href="/index.html"><i class="fa fa-fw fa-home"></i> HOME</a>
+        
+        <div class="dropdown">
+            <button class="dropbtn">WHO WE ARE</button>
+            <div class="dropdown-content">
+                <a href="/WHO WE ARE/Who we are.html">Who we are</a>
+                <a class="active" href="/WHO WE ARE/vision and mission.html">Vision and Mission</a>
+                <a href="/WHO WE ARE/Startgic orientetion.html">Strategic Orientation</a>
+                <a href="/WHO WE ARE/About Us/About us.html">About Us</a>
+                <a href="/WHO WE ARE/Governing Council/Governing Council.html">Governing Council</a>
+                <a href="/WHO WE ARE/Genral Counsil Member/Genral Counsil member.html">General Council Members</a>
+                <a href="/WHO WE ARE/CEO and founder Member/Ceo and  founder.html">CEO & Founder Member</a>
+                <a href="WHO WE ARE/Organogram/Oraganogram.html">Organogram</a>
+                <a href="/WHO WE ARE/Managment Team/Managment Team.html">Management Team</a>
+                <a href="/WHO WE ARE/Our Team/our team.html">Our Team</a>
+            </div>
+        </div>
+        
+        <div class="dropdown">
+            <button class="dropbtn">WHAT WE DO </button>
+            <div class="dropdown-content">
+                <div class="sub-dropdown">
+                    <a href="/WHAT WE DO/Thematic Areas.html">Thematic Areas &nbsp;&rsaquo;</a>
+                    <div class="sub-dropdown-content">
+                        <a href="/WHAT WE DO/Livelhood/livelhood.html">Livelihood</a>
+                        <a href="/WHAT WE DO/Energy/Energy.html">Energy</a>
+                        <a href="/WHAT WE DO/Climate change biodiversity.html/climate and biodiversity.html">Climate Change and Bio-Diversity</a>
+                        <a href="/WHAT WE DO/WOMEN and CHILD WELFARE/women and child welfare.html">Women and Child Welfare</a>
+                    </div>
+                </div>
+                <div class="sub-dropdown">
+                    <a href="/WHAT WE DO/OUR INTERVITATION/our interviation.html">Our Intervention &nbsp;&rsaquo;</a>
+                    <div class="sub-dropdown-content">
+                        <a href="/WHAT WE DO/OUR INTERVITATION/SOIL AND WATER.HTML">Soil and Water Conservation </a>
+                        <a href="/WHAT WE DO/Sustiable page/Sustiable.html">Sustainable Agriculture</a>
+                        <a href="/WHAT WE DO/Wash/wash.html">Wash</a>
+                        <a href="/WHAT WE DO/CHILD A CHANGE MAKER/Child change maker.html">Child a Change Maker</a>
+                        <a href="/WHAT WE DO/MORAL VALUE EDUCATION  workshop/Moral value.html">Moral Value Education Workshops</a>
+                        <a href="/WHAT WE DO/Quality Education/Quality education.html">Quality Education</a>
+                    </div>
+                </div>
+                <a href="/WHAT WE DO/Farmner Procedure Company/Farmer Procedure company.html">Farmers Producer Company</a>
+                <a href="/WHAT WE DO/Network and Collabration/Network and collabration.html">Networks & Collaborations</a>
+            </div>
+        </div>
+
+        <div class="dropdown">
+            <button class="dropbtn">MEDIA </button>
+            <div class="dropdown-content">
+                <a href="/WHAT WE DO/Media/Story change/story change.html">Story of Change</a>
+                <a href="/WHAT WE DO/Media/Story change/Publication.html">Publication</a>
+                <a href="/WHAT WE DO/Media/Story change/Photos and videos/photos and video.html">Photos and Videos</a>
+                <div class="sub-dropdown">
+                    <a href="#">Organizational Documents &nbsp;&rsaquo;</a>
+                    <div class="sub-dropdown-content">
+                        <a href="/WHAT WE DO/Media/Story change/E News/E News letter.html">E News Letter</a>
+                        <a href="/WHAT WE ARE/Media/Story change/Annual Report/pdf/Annual report.html">Annual Report</a>
+                        <a href="/WHAT WE DO/Media/Story change/Audit/pdf/Audit.html">Audit Report</a>
+                        <a href="/WHAT WE DO/Media/Story change/FCRA/Fcra.html">FCRA Return</a>
+                        <a href="/WHAT WE DO/Media/Story change/Policies/Policies.html">Policies</a>
+                        <a href="/WHAT WE DO/Media/Story change/Satutaroy/Satutatory.html">Statutory Documents</a>
+                    </div>
+                </div>
+                <a href="/WHAT WE DO/Media/Story change/News.html">News</a>
+            </div>
+        </div>
+
+        <div class="dropdown">
+            <button class="dropbtn">JOIN US</button>
+            <div class="dropdown-content">
+                <a class="active" href="/Join Us/Grow with us.html">Grow With Us</a>
+                <a href="/Join Us/Vaccinece.html">Vacancies</a>
+            </div>
+        </div>
+
+        <a class="active" href="/Appel/page1.html"> APPEAL</a>
+        <a class="active" href="/Donate/Donate.html">DONATE</a>
+        <a class="active" href="/Blog/Blog.html">BLOG</a>
+        
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Header Code -->
+
+    <div class="container my-5">
+        
+        <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="pills-intro-tab" data-bs-toggle="pill" data-bs-target="#pills-intro" type="button" role="tab" aria-controls="pills-intro" aria-selected="false">Introduction</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="pills-history-tab" data-bs-toggle="pill" data-bs-target="#pills-history" type="button" role="tab" aria-controls="pills-history" aria-selected="true">History of the Organization</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="pills-vidarbha-tab" data-bs-toggle="pill" data-bs-target="#pills-vidarbha" type="button" role="tab" aria-controls="pills-vidarbha" aria-selected="false">Why Vidarbha Region?</button>
+            </li>
+        </ul>
+
+        <div class="tab-content" id="pills-tabContent">
+            
+            <div class="tab-pane fade" id="pills-intro" role="tabpanel" aria-labelledby="pills-intro-tab" tabindex="0">
+                <div class="collapsible-content" id="content-intro">
+                    <p>
+                        **Yuva Rural Association (YRA)** was established in the year 2002 and has its head office in Nagpur, Maharashtra. YRA is registered under the M.P. Society Registration Act 1973 from Bhopal, Madhya Pradesh. Though the geographical area as per the MoU/MoU is the pan India, YRA initially started working in three states namely Madhya Pradesh, Gujarat and Maharashtra. Since its inception, we have been undertaking strategic interventions in the issues related to livelihoods, natural resource management, gender, social discrimination, governance and human rights.
+                    </p>
+                    <p>
+                        We have been undertaking a wide range of activities starting from creating livelihood opportunities for the poor to protecting vulnerable people including women and children from violence and other social discrimination to making the government schemes available to the people through policy advocacy and lobbying. The various constituency groups that we focus on include small and marginal farmers, landless laborers, Dalits, tribals, women, children, youth, people with disabilities, and people living with HIV/AIDS.
+                    </p>
+                    
+                    <img src="/WHO WE ARE/About Us/1.webp" alt="YRA Training Session" class="content-image" style="max-width: 600px;">
+                    
+                    <p>
+                        YRA’s Governance is very strong and strategic, spread across India, coming from various backgrounds such as academicians, researchers, environmentalist, agriculturist, activists and quite regular in providing strategic direction to the organization. Right from the beginning YRA works as per the Strategic Plans, well articulated. The Current Strategic Plan 2021-2025 is followed by YRA.
+                    </p>
+                    <p>
+                        Some of our supporters and donors include Oxfam, SWISSAG, UNICEF, IFAD, Karnataka Health Promotion Trust (KHPT), Ramakrishna Foundation, Urlase, WASSAN, many Government Departments such as the Women and Child Development Department, NABARD, Ministry of Agriculture and Water and Sanitation Department as also many CSR funders like HDFC, HDBFI, Mahindra Finance, Infosys and Ciative Inc. YRA is very strong in terms of various networks such as the Sustainable Livelihoods Forum (SLF), Water Net India Alliance (WNIA), Voluntary Action Network India (VANI), Vikas Sahayog Pratishthan (VSP), SDSVA, Seeding and Innovation Institute (SAAIM), AFAFM, Association of Bamiad Agriculturist and many more.
+                    </p>
+                    
+                    <img src="/WHO WE ARE/About Us/2.webp" alt="YRA Group Activity" class="content-image" style="max-width: 600px;">
+                </div>
+                
+                <div class="text-center">
+                    <button class="read-more-btn" data-target="content-intro">Read more</button>
+                </div>
+            </div>
+
+            <div class="tab-pane fade show active" id="pills-history" role="tabpanel" aria-labelledby="pills-history-tab" tabindex="0">
+                <div class="collapsible-content" id="content-history">
+                    <p>
+                        Our Genesis was from the formation and establishment of the Resource & Support Centre for Development (RSCD) as a forum in 1994 by various creditworthy organizations in Western India, including Maharashtra. This forum was established to provide support and build capacities of small grassroots organizations, especially from a development perspective, and to provide them with financial and non-financial support. The member organizations of RSCD took up the region-wise responsibility across western India. Youth for Unity and Voluntary Action (YUVA), Mumbai took up the responsibility of the Vidarbha region of Maharashtra as RSCD's Regional Resource Agency. Mr. Datta Patil took this challenge and shifted from Mumbai to Nagpur in 1994. A 5-year Vidarbha Development Perspective Plan-1996-2000 was developed and this plan was implemented during the period 1996 to 2000 through the network called Vidarbha Lok Vikas Manch (VLVLM) of 268 local organizations collectively. YUVA as RRA played a very important role in this initiative.
+                    </p>
+
+                    <img src="/WHO WE ARE/About Us/3.webp" alt="Old YRA meeting" class="content-image float-right-img">
+
+                    <p>
+                        During this period, apart from the efforts through the network, YUVA felt the need for direct interventions in certain development issues in the rural paradigm that local organizations were not equipped for. This paved path to YUVA’s Rural Unit in Vidarbha till 2002 and past VLVLM. Strategically this Rural Unit was turned into an independent organization addressing the issues of the Vidarbha region. As a result of this, **Yuva Rural Association (YRA)** was registered as an independent entity in 2002 to address the issues in Western India – Maharashtra (Vidarbha and Marathwada regions), Madhya Pradesh (Betul, Shivani, Balaghat and Chhindwada districts) and Gujarat (Rahpar and Patan districts). After completion of all necessary legal and statutory requirements, Yuva Rural Association designed its first strategic plan for the period between 2003 and 2007. In due course of time, Yuva Rural Association had to withdraw from Madhya Pradesh and Gujarat due to local leadership and a lack of capable and committed human resources.
+                    </p>
+                    
+                    <p>
+                        In 2011, Yuva Rural Association put all necessary registration in place, and since then has become a completely independent legal entity continuing to undertake projects and programs in collaboration with government, national and international donors with its head office in Nagpur.
+                    </p>
+
+                    <img src="/WHO WE ARE/About Us/4.webp" alt="YRA activities" class="content-image float-left-img">
+
+                    <p>
+                        The initiatives undertaken by us have been beneficial to a large number of rural poor. We have undertaken a wide range of activities starting from creating livelihood opportunities for the poor to protecting vulnerable people including women and children from violence and other social discrimination to making government schemes available to the people through policy advocacy and lobbying. The various constituency groups that we focus on include small and marginal farmers, landless laborers, Dalits, tribals, women, children, youth, people with disability, and people living with HIV/AIDS.
+                    </p>
+                    
+                    <p>
+                        In this wonderful and enriching journey that we have experienced, we have been successful in forming People’s Organizations and People's Institutions, thus increasing the participation, accountability, and ownership of our target beneficiaries and they have taken responsibility for their own development processes. The members of these POs and PIs and the volunteers are assisting in widening the scale and scope of our interventions and this is the biggest strength of the organization. They have helped us in our goal of making the life of rural people meaningful.
+                    </p>
+                    <div class="clearfix"></div>
+                </div>
+                
+                <div class="text-center">
+                    <button class="read-more-btn" data-target="content-history">Read more</button>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="pills-vidarbha" role="tabpanel" aria-labelledby="pills-vidarbha-tab" tabindex="0">
+                <div class="collapsible-content" id="content-vidarbha">
+                    <p>
+                        The Vidarbha region is one of the most backward regions of the state. The problems in this region are enormous. It is an industrially backward region as compared to the rest of Maharashtra. A large percentage of the people rely on agriculture for their subsistence. The only means to develop this region is by improving agricultural productivity with the development of irrigated agriculture. The only way to do this is to increase the irrigation potential of this region. Only 4% of the area in Vidarbha is under irrigation. The presence of other livelihood opportunities and agro-allied activities such as dairy units, animal husbandry, goat rearing units, processing units etc. are negligible in this region. As a result, the people here are mainly dependent on agriculture which suffers also due to the extreme climatic conditions in the region.
+                    </p>
+                    <p>
+                        The issue of farmer suicides in the Vidarbha region has been in the news since the year 2004. Since then, it has been seen that in spite of many efforts by the government, the number of farmers committing suicides is still high and on the rise.
+                    </p>
+                    
+                    <p>
+                        The above issue does not start or end with the farmers giving away their lives. The families of these farmers – their widows, children, parents etc. are further burdened. The issues still live with the families apart from the loss of an earning member of their family. Again, initiatives such as the promotion of agro-allied activities and other livelihoods, crop insurance, marketing channels for farmers, financial security, farmer’s package etc. are essential for the benefit of the farmers in the region.
+                    </p>
+                    <p>
+                        The Vidarbha region has a lot of forest cover and a number of people, especially tribals, are dependent on the forests for the source of their livelihood. The Central Government ordinance in June 1980 followed by the Forest Conservation Act thereafter, created impediments to the development programs in Vidarbha. The other regions of the state did not suffer because there was hardly any forest cover left in those regions. Consequently, a very serious setback to the development of Vidarbha was received in the form of environmental clearance of the pending projects. Even now, the villagers interact a lot with the forest area to move hither and thither to the stringent restrictions of the Forest Department and face a lot of issues in undertaking their traditional livelihoods. Recently, the Government has started recognizing the Community Forest Claims but there is still a long way to go before the people get a right to their natural resources. The Government of India enacted Forest Right Act and it is in force. YRA facilitated almost 11 villages for getting the management plans prepared for their Community Forest Right land. YRA is planning to cover more villages in Bhandara and Gondiya districts, provided the current framework does not get changed.
+                    </p>
+                    <p>
+                        The situation of women and children in Vidarbha has definitely improved over the years but it is still not up to the mark. Even in this century, women in Vidarbha face a lot of difficulties and are not given their proper position in society and their social status is considered to be lower than men. Single women (widows, unmarried, orphans), Dalit, tribal and rural women face a lot of problems in society. They do not have any property registered in their names and they are also not financially or politically empowered. Many of these women are not even aware of the various acts, schemes, and policies that have been put in place for their own welfare. Child labor, especially in the cotton growing belt, is also rampant. Children who lack the provision of good health and education facilities, Health and Nutrition is also a major problem for the women and children in Vidarbha. According to an NFHSH report, at least 50 percent of women in Vidarbha are chronically severe and have severe vitamin deficiencies. Many women have been forced to walk half for long hours and take care of the kids even after the death of their husbands. YRA is an active part of the network of Anemia Free Vidarbha.
+                    </p>
+                    <p>
+                        In spite of various laws set against dowry in our country, the dowry system is still very much prevalent in the Vidarbha region, especially in its rural areas. Women are physically and mentally abused by their in-laws for dowry and there have been many cases of dowry-related deaths as well. There have also been cases of women who have been abandoned by their husbands. There are cases of bigamy and second marriages without legally divorcing the first wives. This leads to the women being deprived of the rightful custody of their children and also lacking in the share of the house and property.
+                    </p>
+                    <p>
+                        Discrimination against people, especially the youth, is widespread. Youth feel hopeless, without any direction. People from the minorities such as laborers, dalits, and tribals face a lot of discrimination to date. There are not enough opportunities for the youth in the region. Lack of proper education and lack of livelihoods make these youth undertake socially illegal activities. Government has many programs, and schemes of benefit to the poor but in fact, those do not reach the needy and right people for many reasons.
+                    </p>
+                    <p>
+                        The above realities are not exhaustive; there are many more problems that the people in this region face every day. It is with the focus on addressing these issues that Yuva Rural Association concentrates its efforts in this region. Currently, YRA is focusing on "Livelihood" from a larger perspective that covers quality education, safe drinking water, WASH, Health and Nutrition, Health, etc. from the lenses of equity and sustainability as also addressing the inter-linkable Development Goals. Another focus of intervention is Climate change, soil, and water conservation, Carbon offsetting, Renewable energy, forest conservation, and Climate Smart Agriculture.
+                    </p>
+                    <p>
+                        YRA believes that the Government is trying to involve almost all the development NGOs and have been developing different programs and schemes to address the development issues but not involving the appropriate people hence YRA has strategically decided to play the major role of "the facilitator" to enable people to exercise their right provided by the Government.
+                    </p>
+                    
+                </div>
+                <div class="text-center">
+                    <button class="read-more-btn" data-target="content-vidarbha">Read more</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="main-footer-container">
+        <div class="footer-columns">
+            <div class="footer-column">
+                <h3>Registered Office</h3>
+                <p>Yuva Rural Association</p>
+                <p>Address: Yuva Rural Association, M.I.G.-208, E-7, Arera colony, Dist Hujur, Bhopal-462016</p>
+                
+                <h3>Head Office - Nagpur</h3>
+                <p>
+                    Yuva Rural Association<br>
+                    Plot No. 19, 2nd Floor, New Akash Nagar Near Sant Gajanan Hall<br>
+                    Manewada, Chikhali Road, Nagpur-440034<br>
+                    Phone Number – +91 7083328154<br>
+                    Email: <a href="mailto:info@yraindia.org">info@yraindia.org</a>
+                </p>
+                
+                <h3>Newsletter</h3>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter Email" required aria-label="Enter your email for the newsletter">
+                    <button type="submit" class="subscribe-btn">Subscribe</button>
+                </form>
+                
+                <div class="quick-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Refund</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h3>Branch Office</h3>
+                <p> 
+                    <span>Bhandara Counselling Center</span>
+                    Beside Police Library, Police Headquarter, Bhandara- 441904<br>
+                    Tel No. 9422831083
+                </p>
+                <p>
+                    <span>Washim</span>
+                    YRA-DHARA ( Demonstrative Hub For Agriculture & Renewable Activities)<br>
+                    Village – Kurhad, Near Kamargoan,<br>
+                    Karanja lad, Washim-444105.<br>
+                    Ph. 8087993739
+                </p>
+                <p>
+                    <span>Hingoli</span>
+                    Water Security Project, Sant Namdev Nagar,<br>
+                    Balsond, Hingoli-431513
+                </p>
+                <p>
+                    <span>Gadchiroli - Bhamragad</span>
+                    YRA-BRLF Office Bhamragad<br>
+                    C/o. Janabai Sontakke House Ward No.03 Nearby<br>
+                    Bhagwantrao High School Bhamragad-442710
+                </p>
+                <p>
+                    <span>Latur</span>
+                    Yuva Rural Association, Vivekanand Chowk,<br>
+                    Behind Kolpuke Hospital, Nath Nagar, Latur-413512
+                </p>
+            </div>
+
+            <div class="footer-column" id="div3">
+                <h3>Follow Us on Facebook</h3>
+                <div class="fb-page" data-href="https://www.facebook.com/yuvaruralassociationnagpur"
+                        data-tabs="timeline" data-width="300" data-height="400" data-small-header="true"
+                        data-adapt-container-width="true" data-hide-cover="false" data-show-facepile="true">
+                    <blockquote cite="https://www.facebook.com/yuvaruralassociationnagpur"
+                        class="fb-xfbml-parse-ignore">
+                        <a href="https://www.facebook.com/yuvaruralassociationnagpur">
+                            Yuvarural Association Nagpur
+                        </a>
+                    </blockquote>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; Copyright 2025 | All Rights Reserved by YRA India |  Website Design by PSK Technologies pvt. ltd.</p>
+        </div>
+    </footer>
+
+    <div id="fb-root"></div>
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v19.0"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const buttons = document.querySelectorAll('.read-more-btn');
+
+            buttons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const contentId = this.getAttribute('data-target');
+                    const content = document.getElementById(contentId);
+
+                    // Toggle the 'expanded' class
+                    content.classList.toggle('expanded');
+
+                    // Change the button text
+                    if (content.classList.contains('expanded')) {
+                        this.textContent = 'Read less';
+                    } else {
+                        this.textContent = 'Read more';
+                    }
+                });
+            });
+
+            // Re-initialize the dropdown functionality for the header Language button, 
+            // since the original accordion script is for a different purpose and was omitted.
+            var dropdownElementList = [].slice.call(document.querySelectorAll('.dropdown-toggle'))
+            var dropdownList = dropdownElementList.map(function (dropdownToggleEl) {
+                return new bootstrap.Dropdown(dropdownToggleEl)
+            });
+        });
+    </script>
+</body>
+</html>

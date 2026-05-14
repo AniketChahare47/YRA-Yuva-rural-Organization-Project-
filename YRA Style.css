@@ -1,0 +1,106 @@
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    color: black;
+    font-family: Arial, sans-serif;
+}
+
+/* This is first header section  */
+.header {
+    width: 100%;
+    background: #fff;
+    padding: 10px 40px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    font-family: 'Arial', sans-serif;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+    color: #333;
+}
+
+.top-bar .btn-group .red-btn {
+    background: #e53935;
+    color: #fff;
+    border: none;
+    padding: 5px 12px;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.top-bar .btn-group .red-btn:hover {
+    background: #c62828;
+}
+
+.top-bar .contact-info span {
+    font-weight: bold;
+}
+
+.bottom-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+.social-buttons a.social {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 36px;
+    height: 36px;
+    margin-right: 10px;
+    border-radius: 50%;
+    color: #fff;
+    background: #e53935;
+    text-decoration: none;
+    font-size: 16px;
+    transition: transform 0.3s, background 0.3s;
+}
+
+.social-buttons a.social:hover {
+    transform: scale(1.1);
+    background: #c62828;
+}
+
+.contact-btn {
+    background: #e53935;
+    color: #fff;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.contact-btn:hover {
+    background: #c62828;
+}
+@media (max-width: 768px) {
+    .top-bar, .bottom-bar {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .social-buttons {
+        justify-content: center;
+    }
+}
+
+/* Complete 1st header */
+
+/*  */

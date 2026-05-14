@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Climate Change & Environment - YRA India</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ==================================== */
+        /* === 1. GLOBAL & BASE STYLES === */
+        /* ==================================== */
+        body {
+            margin: 0;
+            color: black;
+            font-family: Arial, sans-serif;
+            text-align: justify;
+        }
+
+        .red-btn {
+            background-color: #e5351e;
+            /* bright red */
+            color: white;
+            font-weight: 600;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .red-btn:hover {
+            background-color: #e5351e;
+            /* darker red on hover */
+            transform: translateY(-2px);
+        }
+
+        .red-btn:active {
+            background-color: #e5351e;
+            transform: translateY(0);
+        }
+
+        /* HEADER */
+
+        /* 2. COMBINED HEADERS INTO TWO SECTIONS */
+        .top-bar {
+            background-color: white;
+            padding: 20px 35px;
+            /* --- 3. ADJUSTED CSS --- */
+            /* Removed flex properties to let Bootstrap classes in HTML handle layout */
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            gap: 15px;
+        }
+
+        .contact-info {
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .social-buttons a {
+            text-decoration: none;
+            color: white;
+            padding: 6px 10px;
+            border-radius: 50%;
+            margin-left: 5px;
+            transition: 0.3s;
+            width: 32px; /* Fixed width for consistency */
+            height: 32px; /* Fixed height for consistency */
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-buttons a:hover {
+            transform: translateY(-3px);
+        }
+
+        .insta {
+            background: linear-gradient(45deg, #feda75, #d62976, #962fbf, #4f5bd5);
+        }
+
+        .fb {
+            background-color: #1877f2;
+        }
+
+        .twitter {
+            background-color: #1da1f2;
+        }
+
+        .linkedin {
+            background-color: #0077b5;
+        }
+
+        .youtube {
+            background-color: #e70707;
+        }
+        
+        /* 3. ADDED GITHUB STYLE */
+        .github {
+            background-color: #333;
+        }
+
+
+        /* SECOND HEADER SECTION */
+        .logo-header {
+            background-color: white;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .logo-header img {
+            height: 80px;
+        }
+
+        /* 4. REPLACED <font> TAG STYLE */
+        .logo-text {
+            font-size: 28px;
+            color: black;
+            font-weight: bold;
+        }
+
+
+        /* NAVBAR */
+        .topnav {
+            background-color: #e5351e;
+            overflow: visible; /* Allows dropdowns to show */
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            padding-left: 20px;
+        }
+
+        .topnav a,
+        .dropbtn {
+            color: white;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+            font-size: 17px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: Arial, sans-serif; /* Ensure font consistency */
+        }
+
+        .topnav a:hover,
+        .dropdown:hover .dropbtn { /* Keep button highlighted on hover */
+            background-color: black;
+        }
+
+        /* Main dropdown */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropbtn {
+            background-color: #e5351e; /* Match topnav background */
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #292424;
+            min-width: 220px;
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+            z-index: 100; /* Ensure it's on top */
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* Sub-dropdown */
+        .sub-dropdown {
+            position: relative;
+        }
+
+        .sub-dropdown-content {
+            display: none;
+            position: absolute;
+            left: 100%;
+            /* moves to the right side */
+            top: 0;
+            background-color: #292424;
+            min-width: 200px;
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .sub-dropdown:hover .sub-dropdown-content {
+            display: block;
+        }
+
+        /* Styling links */
+        .dropdown-content a,
+        .sub-dropdown-content a {
+            color: white;
+            padding: 10px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left; /* Align dropdown text left */
+        }
+
+        .dropdown-content a:hover,
+        .sub-dropdown-content a:hover {
+            background-color: skyblue;
+        }
+
+        /* 5. REMOVED UNUSED .navbar CSS */
+
+        /* ==================================== */
+        /* === 3. CONTENT STYLES (Page Specific) === */
+        /* ==================================== */
+        .content-wrapper {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .content-wrapper h1 {
+            color: #e5351e;
+            border-bottom: 3px solid #e5351e;
+            padding-bottom: 10px;
+            margin-top: 0;
+            font-size: 2em;
+        }
+
+        .content-wrapper h2 {
+            color: #333;
+            margin-top: 25px;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+        
+        .content-wrapper p, .content-wrapper ul {
+            line-height: 1.6;
+            text-align: justify;
+        }
+        .content-wrapper ul {
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+        .content-wrapper ul li {
+            margin-bottom: 8px;
+            color: #555;
+        }
+
+        /* Image Layout */
+        .climate-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .climate-images-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .climate-images-section .text-col {
+            flex: 2;
+        }
+        .climate-images-section .img-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .climate-images-section img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        @media (max-width: 768px) {
+            .climate-images-section {
+                flex-direction: column;
+            }
+            .climate-images-section .img-col {
+                flex-direction: row;
+                justify-content: center;
+            }
+            .climate-images-section .img-col img {
+                width: 48%; /* To display side-by-side on small screens */
+            }
+        }
+
+
+        /* ==================================== */
+        /* === 4. FOOTER STYLES === */
+        /* ==================================== */
+        .main-footer-container {
+            background-color: #2c2c2c;
+            color: #ffffff;
+            padding: 40px 20px 0 20px;
+            margin-top: 40px;
+        }
+        .footer-columns {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-bottom: 1px solid #444;
+            padding-bottom: 30px;
+        }
+        .footer-column {
+            flex: 1;
+            min-width: 280px;
+            padding: 0 20px 20px 0;
+        }
+        .footer-column h3 {
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #ffffff;
+            border-bottom: 2px solid #e30713;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        .footer-column span {
+            font-weight: 700;
+            color: #f0f0f0;
+            display: block;
+            margin-top: 10px;
+            margin-bottom: 5px;
+        }
+        .footer-column p {
+            margin: 0 0 10px 0;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #c9c9c9;
+        }
+        .footer-column a {
+            color: #e30713;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-column a:hover {
+            color: #fff;
+        }
+        .quick-links ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 5px;
+        }
+        .quick-links li {
+            margin-bottom: 5px;
+        }
+        .newsletter-form input[type="email"] {
+            width: calc(100% - 18px); 
+            max-width: 250px;
+            padding: 10px;
+            border: 1px solid #444;
+            background-color: #333;
+            color: white;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+        .subscribe-btn {
+            background-color: #e5351e;
+            color: #fff;
+            padding: 10px 18px;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        .subscribe-btn:hover {
+            background-color: #c9302c;
+        }
+        .footer-bottom {
+            background-color: #1e1e1e;
+            color: #999;
+            padding: 15px 20px;
+            font-size: 13px;
+            text-align: center;
+        }
+        .footer-bottom p {
+            margin: 0;
+        }
+
+
+        /* ==================================== */
+        /* === 5. RESPONSIVE ADJUSTMENTS === */
+        /* ==================================== */
+        @media (max-width: 900px) {
+            .footer-columns {
+                flex-direction: column;
+                align-items: center;
+            }
+            .footer-column {
+                min-width: 90%;
+                max-width: 450px;
+                padding-right: 0;
+                text-align: center;
+            }
+            .footer-column h3 {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .footer-column p, .footer-column a, .footer-column span {
+                text-align: center;
+            }
+            .header-top {
+                justify-content: center;
+            }
+            .header-top > div {
+                margin-bottom: 10px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .topnav {
+                justify-content: flex-start;
+                overflow-x: auto; 
+            }
+            .content-wrapper {
+                padding: 20px;
+                margin: 20px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+     <header>
+        <div class="top-bar">
+            <div class="container-fluid">
+                <div class="d-flex justify-content-between align-items-center flex-wrap">
+                    
+                    <div class="d-flex align-items-center gap-3 flex-wrap">
+                        <div class="btn-group">
+                            <button type="button" class="red-btn dropdown-toggle"
+                                data-bs-toggle="dropdown">Language</button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">English</a></li>
+                                <li><a class="dropdown-item" href="#">Marathi</a></li>
+                            </ul>
+                        </div>
+                        <div class="contact-info">
+                            Call: +91 7083328154 | Mail: info@yraindia.org
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="social-buttons d-flex align-items-center">
+                            <a href="https://www.instagram.com/aniket__psk25/" class="insta">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="https://www.facebook.com/aniket.chahare.90" class="fb">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="https://github.com/AniketChahare47" class="github">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="https://x.com/Aniket__psk25" class="twitter">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/in/contact-aniket-chahare/" class="linkedin">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                        </div>
+                        <a href="#" class="ms-3 d-none d-md-block"> <button type="button" class="red-btn">Contact Us</button>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="logo-header">
+            <img src="/logo yraindia.webp" alt="YRA India Logo"> <span class="logo-text">Helping People... To Help Themselves</span>
+        </div>
+
+        <div class="topnav">
+            <a class="active" href="/index.html"><i class="fa fa-fw fa-home"></i> HOME</a>
+            
+            <div class="dropdown">
+                <button class="dropbtn">WHO WE ARE</button>
+                <div class="dropdown-content">
+                    <a href="/WHO WE ARE/Who we are.html">Who we are</a>
+                    <a class="active" href="/WHO WE ARE/vision and mission.html">Vision and Mission</a>
+                    <a href="/WHO WE ARE/Startgic orientetion.html">Strategic Orientation</a>
+                    <a href="/WHO WE ARE/About Us/About us.html">About Us</a>
+                    <a href="/WHO WE ARE/Governing Council/Governing Council.html">Governing Council</a>
+                    <a href="/WHO WE ARE/Genral Counsil Member/Genral Counsil member.html">General Council Members</a>
+                    <a href="/WHO WE ARE/CEO and founder Member/Ceo and  founder.html">CEO & Founder Member</a>
+                    <a href="WHO WE ARE/Organogram/Oraganogram.html">Organogram</a>
+                    <a href="/WHO WE ARE/Managment Team/Managment Team.html">Management Team</a>
+                    <a href="/WHO WE ARE/Our Team/our team.html">Our Team</a>
+                </div>
+            </div>
+            
+            <div class="dropdown">
+                <button class="dropbtn">WHAT WE DO </button>
+                <div class="dropdown-content">
+                    <div class="sub-dropdown">
+                        <a href="/WHAT WE DO/Thematic Areas.html">Thematic Areas &nbsp;&rsaquo;</a>
+                        <div class="sub-dropdown-content">
+                            <a href="/WHAT WE DO/Livelhood/livelhood.html">Livelihood</a>
+                            <a href="/WHAT WE DO/Energy/Energy.html">Energy</a>
+                            <a href="/WHAT WE DO/Climate change biodiversity.html/climate and biodiversity.html">Climate Change and Bio-Diversity</a>
+                            <a href="/WHAT WE DO/WOMEN and CHILD WELFARE/women and child welfare.html">Women and Child Welfare</a>
+                        </div>
+                    </div>
+                    <div class="sub-dropdown">
+                        <a href="/WHAT WE DO/OUR INTERVITATION/our interviation.html">Our Intervention &nbsp;&rsaquo;</a>
+                        <div class="sub-dropdown-content">
+                            <a href="/WHAT WE DO/OUR INTERVITATION/SOIL AND WATER.HTML">Soil and Water Conservation </a>
+                            <a href="/WHAT WE DO/Sustiable page/Sustiable.html">Sustainable Agriculture</a>
+                            <a href="/WHAT WE DO/Wash/wash.html">Wash</a>
+                            <a href="/WHAT WE DO/CHILD A CHANGE MAKER/Child change maker.html">Child a Change Maker</a>
+                            <a href="/WHAT WE DO/MORAL VALUE EDUCATION  workshop/Moral value.html">Moral Value Education Workshops</a>
+                            <a href="/WHAT WE DO/Quality Education/Quality education.html">Quality Education</a>
+                        </div>
+                    </div>
+                    <a href="/WHAT WE DO/Farmner Procedure Company/Farmer Procedure company.html">Farmers Producer Company</a>
+                    <a href="/WHAT WE DO/Network and Collabration/Network and collabration.html">Networks & Collaborations</a>
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <button class="dropbtn">MEDIA </button>
+                <div class="dropdown-content">
+                    <a href="/WHAT WE DO/Media/Story change/story change.html">Story of Change</a>
+                    <a href="/WHAT WE DO/Media/Story change/Publication.html">Publication</a>
+                    <a href="/WHAT WE DO/Media/Story change/Photos and videos/photos and video.html">Photos and Videos</a>
+                    <div class="sub-dropdown">
+                        <a href="#">Organizational Documents &nbsp;&rsaquo;</a>
+                        <div class="sub-dropdown-content">
+                            <a href="/WHAT WE DO/Media/Story change/E News/E News letter.html">E News Letter</a>
+                            <a href="/WHAT WE ARE/Media/Story change/Annual Report/pdf/Annual report.html">Annual Report</a>
+                            <a href="/WHAT WE DO/Media/Story change/Audit/pdf/Audit.html">Audit Report</a>
+                            <a href="/WHAT WE DO/Media/Story change/FCRA/Fcra.html">FCRA Return</a>
+                            <a href="/WHAT WE DO/Media/Story change/Policies/Policies.html">Policies</a>
+                            <a href="/WHAT WE DO/Media/Story change/Satutaroy/Satutatory.html">Statutory Documents</a>
+                        </div>
+                    </div>
+                    <a href="/WHAT WE DO/Media/Story change/News.html">News</a>
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <button class="dropbtn">JOIN US</button>
+                <div class="dropdown-content">
+                    <a class="active" href="/Join Us/Grow with us.html">Grow With Us</a>
+                    <a href="/Join Us/Vaccinece.html">Vacancies</a>
+                </div>
+            </div>
+
+            <a class="active" href="/Appel/page1.html"> APPEAL</a>
+            <a class="active" href="/Donate/Donate.html">DONATE</a>
+            <a class="active" href="/Blog/Blog.html">BLOG</a>
+            
+        </div>
+
+    </header> 
+    <div class="content-wrapper">
+
+        <h1>Climate Change, Environment and Ecosystem Management</h1>
+        
+        <div class="climate-images-section">
+            <div class="text-col">
+                <p>
+                    Major environmental challenges facing society include **climate change, hazardous substances and loss of biodiversity**. YRA facilitates the development of knowledge and technology for restructuring towards **sustainability, climate change adaptation & mitigation, environment-friendly energy** and long-term preservation of well-functioning ecosystems.
+                </p>
+                <p>
+                    The mitigation and adaptation in rural and tribal areas where natural resources are ample but depleting day by day, is possible if people understand the importance. People in these areas are living with natural resources like forest, tree coverage, water, soil, wind and wild animals etc and can relate with those if educated from scientific and technical point of view. 
+                </p>
+                <p>
+                    They are the one who are facing problems as an outcome of **Climate change**. People's engagement and cooperation and convergence of government policies and programs will enhance the process of mitigation and adaptation. Also local people's mechanisms will help towards sustainability addressing issues and problems out of climate change. Along with environmental benefits people will get economic benefits too, those may be replicated elsewhere.
+                </p>
+            </div>
+            <div class="img-col">
+                <img src="/WHAT WE DO/Climate change biodiversity.html/1.jpeg" alt="Water storage/Bio-gas plant in a field">
+                <img src="/WHAT WE DO/Climate change biodiversity.html/2.webp" alt="Woman standing next to a small electronic device">
+            </div>
+        </div>
+
+        <h2>Key objectives:</h2>
+        <ul>
+            <li>To educate **Rural/Tribal Communities** on how **Climate Change** is impacting their livelihoods.</li>
+            <li>To promote and replicate the **index practices** which mitigate climate change with the communities.</li>
+        </ul>
+
+        <h2>Interventions</h2>
+        <p>
+            Our mission is to provide **leadership and encourage partnership in caring for the environment** by inspiring, informing, and enabling peoples to improve their quality of life without compromising that of future generations.
+        </E>
+        <p>
+            Our work includes assessing global, regional and national environmental conditions and trends; developing international and national environmental instruments; and strengthening institutions for the wise management of the environment.
+        </p>
+        <p>
+            We categorize our work into broad thematic areas: **climate change, ecosystem management, environmental governance, soil and water conservation, chemicals and waste & resource efficiency**. In all of our work, we maintain our overarching commitment to **sustainability**.
+        </p>
+        
+    </div>
+
+    <footer class="main-footer-container">
+        <div class="footer-columns">
+            <div class="footer-column">
+                <h3>Registered Office</h3>
+                <p>Yuva Rural Association, M.I.G.-208, E-7, Arera colony, Dist Hujur, Bhopal-462016</p>
+                
+                <h3>Head Office - Nagpur</h3>
+                <p>
+                    Yuva Rural Association, Plot No. 19, 2nd Floor, New Akash Nagar Near Sant Gajanan Hall, Manewada, Chikhali Road, Nagpur-440034<br>
+                    Phone Number – +91 7083328154<br>
+                    Email: <a href="mailto:info@yraindia.org">info@yraindia.org</a>
+                </p>
+                
+                <h3>Newsletter</h3>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter Email" required aria-label="Enter your email for the newsletter">
+                    <button type="submit" class="subscribe-btn">Subscribe</button>
+                </form>
+            </div>
+
+            <div class="footer-column">
+                <h3>Branch Office</h3>
+                <p> 
+                    <span>Bhandara Counselling Center:</span> Beside Police Library, Police Headquarter, Bhandara- 441904. Tel No. 9422831083
+                </p>
+                <p>
+                    <span>Washim (YRA-DHARA):</span> Village – Kurhad, Near Kamargoan, Karanja lad, Washim-444105. Ph. 8087993739
+                </p>
+                <p>
+                    <span>Hingoli:</span> Water Security Project, Sant Namdev Nagar, Balsond, Hingoli-431513
+                </p>
+                <p>
+                    <span>Gadchiroli - Bhamragad:</span> YRA-BRLF Office Bhamragad C/o. Janabai Sontakke House Ward No.03 Nearby Bhagwantrao High School Bhamragad-442710
+                </p>
+                <p>
+                    <span>Latur:</span> Yuva Rural Association, Vivekanand Chowk, Behind Kolpuke Hospital, Nath Nagar, Latur-413512
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <div class="quick-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Refund</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Site Map</a></li>
+                    </ul>
+                </div>
+                <h3>Follow Us on Facebook</h3>
+                <div style="background-color: #3b5998; height: 150px; text-align: center; line-height: 150px; color: white;">
+                    [Facebook Feed Placeholder]
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; Copyright 2025 | Website Design by PSK Technologies pvt. ltd.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

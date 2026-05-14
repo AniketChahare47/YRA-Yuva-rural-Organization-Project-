@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strategic Orientation | YRA India</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ==================================== */
+        /* === 1. GLOBAL & BASE STYLES (FROM ORIGINAL GLOBAL CSS) === */
+        /* ==================================== */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            color: black;
+            font-family: 'Roboto', Arial, sans-serif;
+            background-color: #f0f0f0;
+            /* Removed body padding to let header span full width */
+            padding: 0; 
+        }
+
+        .red-btn {
+            background-color: #e5351e;
+            color: white;
+            font-weight: 600;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .red-btn:hover {
+            background-color: #c9302c; 
+            transform: translateY(-2px);
+        }
+
+        .red-btn:active {
+            background-color: #e5351e;
+            transform: translateY(0);
+        }
+        
+        /* Utility Classes from Previous Headers */
+        .d-flex { display: flex; }
+        .align-items-center { align-items: center; }
+        .gap-3 { gap: 1rem; }
+        .ms-3 { margin-left: 1rem; }
+        .flex-wrap { flex-wrap: wrap; }
+
+        /* HEADER 1 (Contact/Socials) */
+        header {
+            background-color: white;
+            padding: 20px 35px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-info {
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .social-buttons a {
+            text-decoration: none;
+            color: white;
+            padding: 6px 10px;
+            border-radius: 50%;
+            margin-left: 5px;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-buttons a:hover {
+            transform: translateY(-3px);
+        }
+
+        .insta { background: linear-gradient(45deg, #feda75, #d62976, #962fbf, #4f5bd5); }
+        .fb { background-color: #1877f2; }
+        .twitter { background-color: #1da1f2; }
+        .linkedin { background-color: #0077b5; }
+        .youtube { background-color: #e70707; }
+
+        /* HEADER 2 (Logo/Tagline) */
+        .logo-header {
+            background-color: white;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05); /* Lighter shadow for secondary header */
+        }
+
+        .logo-header img {
+            height: 80px;
+        }
+
+        .logo-header b {
+            font-size: 28px;
+            color: black;
+        }
+        
+        /* NAVBAR */
+        .topnav {
+            background-color:#e5351e;
+            overflow: visible;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            padding-left: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .topnav a,
+        .dropbtn {
+            color: white;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+            font-size: 17px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .topnav a:hover,
+        .dropbtn:hover {
+            background-color: black;
+        }
+
+        /* Dropdown Structure */
+        .dropdown { position: relative; display: inline-block; }
+        .dropbtn { background-color:#e5351e; }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #292424;
+            min-width: 220px;
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+            z-index: 10; /* High Z-index for navigation */
+        }
+        .dropdown:hover .dropdown-content { display: block; }
+        
+        .sub-dropdown { position: relative; }
+        .sub-dropdown-content {
+            display: none;
+            position: absolute;
+            left: 100%;
+            top: 0;
+            background-color: #292424;
+            min-width: 200px;
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+        }
+        .sub-dropdown:hover .sub-dropdown-content { display: block; }
+
+        .dropdown-content a,
+        .sub-dropdown-content a {
+            color: white;
+            padding: 10px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+            font-weight: normal;
+        }
+
+        .dropdown-content a:hover,
+        .sub-dropdown-content a:hover {
+            background-color: #e5351e;
+        }
+
+
+        /* ==================================== */
+        /* === 2. STRATEGIC ORIENTATION CONTENT STYLES (MODIFIED/KEPT) === */
+        /* ==================================== */
+        
+        /* --- Page Title Area --- */
+        .page-title {
+            text-align: center; 
+            margin: 40px auto 20px auto; /* Added top/bottom margin */
+            max-width: 1000px;
+            padding: 0 10px;
+        }
+        .page-title h1 {
+            font-size: 36px;
+            color: #e30713;
+            margin: 5px 0;
+        }
+
+        .page-title h2 {
+            font-size: 24px;
+            color: #e30713;
+            font-weight: 400;
+            margin: 5px 0;
+        }
+
+        /* --- Main Two-Column Container --- */
+        .strategic-box {
+            display: flex;
+            gap: 20px;
+            max-width: 1000px; 
+            margin: 30px auto; 
+            align-items: flex-start;
+            padding: 0 10px;
+        }
+        
+        /* --- LEFT COLUMN: LIST --- */
+        .strategic-content {
+            flex: 1;
+            min-width: 300px; 
+            background-color: white;
+            border: 1px solid #e0e0e0; 
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15); 
+            padding-bottom: 20px;
+            overflow: hidden; 
+        }
+        
+        /* --- LEFT COLUMN: RED RIBBON HEADER --- */
+        .strategic-header {
+            background-color: #e30713;
+            color: white;
+            font-size: 18px; 
+            font-weight: 700;
+            text-align: center;
+            padding: 15px 10px;
+            position: relative;
+            z-index: 2;
+            margin-bottom: 15px; 
+        }
+
+        .strategic-header::before,
+        .strategic-header::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            border-style: solid;
+            border-color: white transparent transparent transparent;
+            z-index: 1; 
+        }
+
+        .strategic-header::before {
+            left: 0;
+            border-width: 12px 12px 0 0; 
+        }
+
+        .strategic-header::after {
+            right: 0;
+            border-width: 12px 0 0 12px;
+        }
+
+        /* --- Content List Styling --- */
+        .strategic-content ul {
+            list-style-type: none;
+            padding: 0 20px; 
+            margin: 0;
+        }
+
+        .strategic-content li {
+            font-size: 15px; 
+            padding: 8px 0; 
+            position: relative;
+            padding-left: 25px; 
+            border-bottom: 1px solid #eee; 
+        }
+        .strategic-content li:last-child {
+            border-bottom: none; 
+        }
+
+        .strategic-content li::before {
+            content: "•"; 
+            color: #e30713; 
+            font-size: 18px;
+            line-height: 0.8; 
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        /* --- RIGHT COLUMN: TEXT BLOCK --- */
+        .right-content {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            padding: 30px; 
+            line-height: 1.7; 
+            font-size: 15px;
+        }
+
+        .right-content p {
+            margin: 0 0 15px 0;
+        }
+        
+        /* Read More Button */
+        #myBtn {
+            background-color: #d9534f;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            cursor: pointer;
+            border-radius: 4px;
+            margin-top: 15px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        #myBtn:hover {
+            background-color: #c9302c;
+        }
+
+        #more { display: none; }
+
+        /* Image and Paragraph Section */
+        .grap {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 0 10px;
+        }
+
+        .grap img {
+            width: 100%; 
+            max-width: 700px; 
+            height: auto;
+            display: block; 
+            margin: 20px auto;
+        }
+
+        .grap p {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 0 20px;
+            font-size: 15px;
+            line-height: 1.7;
+            text-align: justify;
+        }
+        
+        /* ==================================== */
+        /* === 3. FOOTER STYLES (KEPT) === */
+        /* ==================================== */
+        .main-footer-container {
+            background-color: #2c2c2c;
+            color: #ffffff;
+            padding: 40px 20px 0 20px; 
+            margin-top: 40px;
+        }
+
+        .footer-columns {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-bottom: 1px solid #444;
+            padding-bottom: 30px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px; 
+            padding: 0 20px 20px 0; 
+        }
+
+        .footer-column h3 {
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #ffffff;
+            border-bottom: 2px solid #e30713; 
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        
+        .footer-column span {
+            font-weight: 700;
+            color: #f0f0f0;
+            display: block; 
+            margin-top: 10px;
+            margin-bottom: 5px;
+        }
+
+        .footer-column p {
+            margin: 0 0 10px 0; 
+            font-size: 14px;
+            line-height: 1.6;
+            color: #c9c9c9;
+        }
+        
+        .footer-column a {
+            color: #c9c9c9;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-column a:hover {
+            color: #e30713; 
+            text-decoration: none;
+        }
+
+        .newsletter-form input[type="email"] {
+            width: calc(100% - 18px); 
+            max-width: 250px;
+            padding: 10px; 
+            border: 1px solid #444;
+            background-color: #333;
+            color: white;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+
+        .subscribe-btn {
+            background-color: #d9534f;
+            color: #fff;
+            padding: 10px 18px; 
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        .subscribe-btn:hover {
+            background-color: #c9302c;
+        }
+
+        .quick-links ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 5px;
+        }
+        .quick-links li {
+            margin-bottom: 5px;
+        }
+
+        #div3 {
+            padding-right: 0; 
+        }
+
+        .footer-bottom {
+            background-color: #1e1e1e;
+            color: #999;
+            padding: 15px 20px; 
+            font-size: 13px;
+            text-align: center;
+        }
+        .footer-bottom p {
+            margin: 0;
+        }
+
+
+        /* ==================================== */
+        /* === 4. RESPONSIVE DESIGN === */
+        /* ==================================== */
+        @media (max-width: 1050px) {
+            .strategic-box { max-width: 95%; }
+        }
+        
+        @media (max-width: 900px) {
+            .topnav { padding-left: 10px; justify-content: flex-start;}
+        }
+
+        @media (max-width: 768px) {
+            /* Main Content Column Stacking */
+            .strategic-box { flex-direction: column; }
+            .strategic-content, .right-content {
+                width: auto;
+                min-width: unset;
+                margin: 10px auto;
+                max-width: 100%;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            }
+
+            /* Footer Column Stacking */
+            .footer-columns { flex-direction: column; align-items: center; }
+            .footer-column {
+                min-width: 90%;
+                max-width: 450px;
+                padding-right: 0;
+                text-align: center;
+            }
+            .footer-column h3 { margin-left: auto; margin-right: auto; }
+            .newsletter-form input { max-width: 80%; }
+            .footer-column p, .footer-column a, .footer-column span { text-align: center; }
+            
+            /* Header Responsiveness */
+            header { padding: 15px 20px; justify-content: center; }
+            .d-flex.align-items-center { justify-content: center; }
+            .logo-header b { font-size: 24px; text-align: center; }
+            
+            .topnav { justify-content: center; padding: 0;}
+            .topnav a, .dropbtn { padding: 10px 12px; font-size: 15px; }
+            .dropdown-content { min-width: 180px; }
+            .sub-dropdown-content { min-width: 180px; }
+        }
+
+    </style>
+</head>
+<body>
+    <div id="fb-root"></div>
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v19.0"></script>
+    
+    <header>
+        <div class="d-flex align-items-center gap-3 flex-wrap">
+            <div class="btn-group">
+                <button type="button" class="red-btn dropdown-toggle">Language</button>
+                <ul class="dropdown-menu" style="display:none;"> 
+                    <li><a class="dropdown-item" href="#">English</a></li>
+                    <li><a class="dropdown-item" href="#">Marathi</a></li>
+                </ul>
+            </div>
+            <div class="contact-info">
+                Call: +91 7083328154 | Mail: info@yraindia.org
+            </div>
+        </div>
+
+        <div class="d-flex align-items-center">
+            <div class="social-buttons d-flex align-items-center">
+                <a href="https://www.instagram.com/aniket__psk25/" class="insta" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.facebook.com/aniket.chahare.90" class="fb" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://github.com/AniketChahare47" class="youtube" title="YouTube/GitHub"><i class="fab fa-youtube"></i></a>
+                <a href="https://x.com/Aniket__psk25" class="twitter" title="Twitter/X"><i class="fab fa-twitter"></i></a>
+                <a href="https://www.linkedin.com/in/contact-aniket-chahare/" class="linkedin" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+            <a href="#" class="ms-3">
+                <button type="button" class="red-btn">Contact Us</button>
+            </a>
+        </div>
+    </header>
+
+    <header class="logo-header">
+        <img src="/logo yraindia.webp" alt="Organization Logo"> <b>Helping People... To Help Themselves</b>
+    </header>
+
+    <div class="topnav">
+        <a class="active" href="/index.html"><i class="fa fa-fw fa-home"></i> HOME</a>
+        <div class="dropdown">
+            <button class="dropbtn">WHO WE ARE</button>
+            <div class="dropdown-content">
+                <a href="WHO WE ARE/vision and mission.html">Vision and Mission</a>
+                <a class="active" href="/WHO WE ARE/Startgic orientetion.html">Strategic Orientation</a>
+                <a href="/WHO WE ARE/About Us/About us.html">About Us</a>
+                <a href="/WHO WE ARE/Governing Council/Governing Council.html">Governing Council</a>
+                <a href="/WHO WE ARE/Genral Counsil Member/Genral Counsil member.html">General Council Members</a>
+                <a href="/WHO WE ARE/CEO and founder Member/Ceo and  founder.html">CEO & Founder Member</a>
+                <a href="/WHO WE ARE/Organogram/Oraganogram.html">Organogram</a>
+                <a href="/WHO WE ARE/Managment Team/Managment Team.html">Management Team</a>
+                <a href="/WHO WE ARE/Our Team/our team.html">Our Team</a>
+            </div>
+        </div>
+        <div class="dropdown">
+            <button class="dropbtn">WHAT WE DO</button>
+            <div class="dropdown-content">
+                <div class="sub-dropdown">
+                    <a href="/WHAT WE DO/Thematic Areas.html">Thematic Areas &gt;</a>
+                    <div class="sub-dropdown-content">
+                        <a href="/WHAT WE DO/Livelhood/livelhood.html">Livelihood</a>
+                        <a href="/WHAT WE DO/Energy/Energy.html">Energy</a>
+                        <a href="/WHAT WE DO/Climate change biodiversity.html/climate and biodiversity.html">Climate Change and Bio-Diversity</a>
+                        <a href="/WHAT WE DO/WOMEN and CHILD WELFARE/women and child welfare.html">Women and Child Welfare</a>
+                    </div>
+                </div>
+                <div class="sub-dropdown">
+                    <a href="/WHAT WE DO/OUR INTERVITATION/our interviation.html">Our Intervention &gt;</a>
+                    <div class="sub-dropdown-content">
+                        <a href="/WHAT WE DO/OUR INTERVITATION/SOIL AND WATER.HTML">Soil and Water Conservation </a>
+                        <a href="#">Sustainable Agriculture</a>
+                        <a href="#">Wash</a>
+                        <a href="#">Child a Change Maker</a>
+                        <a href="#">Moral Value Education Workshops</a>
+                        <a href="#">Quality Education</a>
+                    </div>
+                </div>
+                <a href="#">Farmers Producer Company</a>
+                <a href="#">Networks & Collaborations</a>
+            </div>
+        </div>
+
+        <div class="dropdown">
+            <button class="dropbtn">MEDIA</button>
+            <div class="dropdown-content">
+                <a href="#">Story of Change</a>
+                <a href="#">Publication</a>
+                <a href="#">Photos and Videos</a>
+                <div class="sub-dropdown">
+                    <a href="#">Organizational Documents &gt;</a>
+                    <div class="sub-dropdown-content">
+                        <a href="#">E News Letter</a>
+                        <a href="#">Annual Report</a>
+                        <a href="#">Audit Report</a>
+                        <a href="#">FCRA Return</a>
+                        <a href="#">Policies</a>
+                        <a href="#">Statutory Documents</a>
+                    </div>
+                </div>
+                <a href="#">News</a>
+            </div>
+        </div>
+
+        <div class="dropdown">
+            <button class="dropbtn">JOIN US</button>
+            <div class="dropdown-content">
+                <a href="#">Grow With Us</a>
+                <a href="#">Vacancies</a>
+            </div>
+        </div>
+        
+        <a href="#">APPEAL</a>
+        <a href="#">DONATE</a>
+        <a href="#">BLOG</a>
+    </div>
+
+    <header class="page-title">
+        <h1>Strategic Orientation</h1>
+        <h2>Synergizing Peoples Organizations – People Institutions</h2>
+    </header>
+
+    <section class="strategic-box">
+        <div class="strategic-content">
+            <div class="strategic-header">
+                Operational strategic orientation included the following:
+            </div>
+            <ul>
+                <li>PO/PI formation & facilitation</li>
+                <li>Convergence & Collaboration</li>
+                <li>CMP-Common Minimum Processes</li>
+                <li>From Giver to Facilitator</li>
+                <li>Inviting Volunteers</li>
+                <li>Alignment with SDGs & Climate Change</li>
+                <li>To work with Networks and alliances</li>
+                <li>Best Practices documentation and research</li>
+                <li>Demonstrations</li>
+                <li>Awareness and counselling</li>
+                <li>PRI strengthening</li>
+            </ul>
+        </div>
+
+        <div class="right-content">
+            <p>Our key strategic orientation is to build and strengthen
+                **People’s Organizations (PO)** and **People’s Institution (PI)**
+                which can work collectively on various issues faced by the
+                communities towards sustainability. Through various methods
+                and processes, **YRA** generates awareness among the needy and
+                poor communities. We demonstrate for educating and training
+                people for new selected development initiatives. **Attitude
+                change** is the most critical area to intervene, where in YRA
+                focuses. YRA believes that "**Facilitating Change Process**" is
+                the key of all development interventions and practices the
+                same.<span id="dots">...</span>
+                <span id="more"><br><br>Local potential youth and women are
+                    trained in
+                    various technical and scientific areas under the most
+                    experienced/ certified experts in respective fields such
+                    as youth development, education, health, employment,
+                    livelihood, women empowerment, tribal empowerment,
+                    sustainable agriculture, WASH, goatery, poultry, soil
+                    and water conservation etc. Community engagement is
+                    ensured in all interventions. Development process gets
+                    multi-fold speed if the beneficiary groups are organized
+                    and involved in their Pos and PIs. with ownership and
+                    sustainability.
+                    We work with them because they are traditionally and
+                    culturally deprived, remained vulnerable, less educated
+                    and exploited, with no exposure for better life. They
+                    need facilitation, support, make aware of their needs
+                    and work collectively to fulfil those needs.
+                </span>
+            </p>
+            <div style="text-align: center;">
+                <button onclick="myFunction()" id="myBtn">Read
+                    more</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="grap">
+        <img src="/WHO WE ARE/Startgic orientetion/1.webp" alt="Organizational Diagram/Chart for Strategic Orientation">
+        <p>Experience has taught us that these
+            organizations/institutions/committees play a very important role
+            in the success of any rural livelihood initiatives. This
+            experience has been echoed by various other NGOs/CSOs. **People’s
+            Organizations** (FPOs, Mahila Vikas Parishads etc) are collectives
+            that focus on rights-based issues. **People’s Institutions** (SHGs,
+            WUGs etc.) focus on resources and their management, and have a
+            mandate that emphasizes formalized legal, financial and
+            practical implementation and actions (for example, opening a
+            bank account or forming a business collective). Thus, type of
+            support provided by POs or PIs varies according to the purpose
+            and structure of the PO or PI.
+            One block level federation of these group will be form as PO
+            (People’s Organisation) and slowly this federation to be given a
+            shape of PI (Peoples Institution’s) so that the continuity of
+            the PO remains as also the scope to expand also will be
+            possible. Turning of PO in to PI may not leave their role as PO.
+            But the shape of PI will strengthen and mainly sustain the model
+            of PO and PI- that the real collective strength of the poor and
+            marginalized communities.
+        </p>
+    </section>
+    <footer class="main-footer-container">
+        <div class="footer-columns">
+            <div class="footer-column">
+                <h3>Registered Office</h3>
+                <p>Yuva Rural Association</p>
+                <p>Address: Yuva Rural Association, M.I.G.-208, E-7, Arera colony, Dist Hujur, Bhopal-462016</p>
+                
+                <h3>Head Office - Nagpur</h3>
+                <p>
+                    Yuva Rural Association<br>
+                    Plot No. 19, 2nd Floor, New Akash Nagar Near Sant Gajanan Hall<br>
+                    Manewada, Chikhali Road, Nagpur-440034<br>
+                    Phone Number – +91 7083328154<br>
+                    Email: <a href="mailto:info@yraindia.org">info@yraindia.org</a>
+                </p>
+                
+                <h3>Newsletter</h3>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter Email" required aria-label="Enter your email for the newsletter">
+                    <button type="submit" class="subscribe-btn">Subscribe</button>
+                </form>
+                
+                <div class="quick-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Refund</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h3>Branch Office</h3>
+                <p> 
+                    <span>Bhandara Counselling Center</span>
+                    Beside Police Library, Police Headquarter, Bhandara- 441904<br>
+                    Tel No. 9422831083
+                </p>
+                <p>
+                    <span>Washim</span>
+                    YRA-DHARA ( Demonstrative Hub For Agriculture & Renewable Activities)<br>
+                    Village – Kurhad, Near Kamargoan,<br>
+                    Karanja lad, Washim-444105.<br>
+                    Ph. 8087993739
+                </p>
+                <p>
+                    <span>Hingoli</span>
+                    Water Security Project, Sant Namdev Nagar,<br>
+                    Balsond, Hingoli-431513
+                </p>
+                <p>
+                    <span>Gadchiroli - Bhamragad</span>
+                    YRA-BRLF Office Bhamragad<br>
+                    C/o. Janabai Sontakke House Ward No.03 Nearby<br>
+                    Bhagwantrao High School Bhamragad-442710
+                </p>
+                <p>
+                    <span>Latur</span>
+                    Yuva Rural Association, Vivekanand Chowk,<br>
+                    Behind Kolpuke Hospital, Nath Nagar, Latur-413512
+                </p>
+            </div>
+
+            <div class="footer-column" id="div3">
+                <h3>Follow Us on Facebook</h3>
+                <div class="fb-page" data-href="https://www.facebook.com/yuvaruralassociationnagpur"
+                        data-tabs="timeline" data-width="300" data-height="400" data-small-header="true"
+                        data-adapt-container-width="true" data-hide-cover="false" data-show-facepile="true">
+                    <blockquote cite="https://www.facebook.com/yuvaruralassociationnagpur"
+                        class="fb-xfbml-parse-ignore">
+                        <a href="https://www.facebook.com/yuvaruralassociationnagpur">
+                            Yuvarural Association Nagpur
+                        </a>
+                    </blockquote>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; Copyright 2025 | All Rights Reserved by YRA India | Website Design by Nagpur Web Design</p>
+        </div>
+    </footer>
+    <script>
+    function myFunction() {
+        var dots = document.getElementById("dots");
+        var moreText = document.getElementById("more");
+        var btnText = document.getElementById("myBtn");
+
+        if (dots.style.display === "none") {
+            dots.style.display = "inline";
+            btnText.innerHTML = "Read more"; 
+            moreText.style.display = "none";
+        } else {
+            dots.style.display = "none";
+            btnText.innerHTML = "Read less"; 
+            moreText.style.display = "inline";
+        }
+    }
+    </script>
+</body>
+</html>

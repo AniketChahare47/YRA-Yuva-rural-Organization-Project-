@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vision, Mission & Core Values</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* ==================================== */
+        /* === 1. GLOBAL & BASE STYLES === */
+        /* ==================================== */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            margin: 0;
+            color: #333;
+        }
+
+        .red-btn {
+            background-color: #e5351e;
+            color: white;
+            font-weight: 600;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .red-btn:hover {
+            background-color: #c9302c; /* Darker red */
+            transform: translateY(-2px);
+        }
+
+        .red-btn:active {
+            background-color: #a92a2a; /* Even darker */
+            transform: translateY(0);
+        }
+
+        /* HEADER (Top Bar) */
+        .top-bar {
+            background-color: white;
+            padding: 20px 35px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            gap: 15px;
+        }
+
+        .contact-info {
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .social-buttons a {
+            text-decoration: none;
+            color: white;
+            border-radius: 50%;
+            margin-left: 5px;
+            transition: 0.3s;
+            width: 32px;
+            height: 32px;
+            display: inline-flex;
+            align-items: center; /* <-- This was missing */
+            justify-content: center;
+        }
+
+        .social-buttons a:hover {
+            transform: translateY(-3px);
+        }
+
+        .insta {
+            background: linear-gradient(45deg, #feda75, #d62976, #962fbf, #4f5bd5);
+        }
+        .fb { background-color: #1877f2; }
+        .twitter { background-color: #1da1f2; }
+        .linkedin { background-color: #0077b5; }
+        .youtube { background-color: #e70707; }
+        .github { background-color: #333; }
+
+        /* HEADER (Logo Bar) */
+        .logo-header {
+            background-color: white;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .logo-header img {
+            height: 80px;
+        }
+
+        .logo-text {
+            font-size: 28px;
+            color: black;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        /* NAVBAR */
+        .topnav {
+            background-color: #e5351e;
+            overflow: visible;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            padding-left: 20px;
+        }
+
+        .topnav a,
+        .dropbtn {
+            color: white;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+            font-size: 17px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .topnav a:hover,
+        .dropdown:hover .dropbtn {
+            background-color: black;
+        }
+
+        .topnav a.active {
+            /* Style for active link, you can adjust */
+            background-color: rgba(0,0,0,0.15);
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropbtn {
+            background-color: #e5351e;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #292424;
+            min-width: 220px;
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .sub-dropdown {
+            position: relative;
+        }
+
+        .sub-dropdown-content {
+            display: none;
+            position: absolute;
+            left: 100%;
+            top: 0;
+            background-color: #292424;
+            min-width: 200px;
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .sub-dropdown:hover .sub-dropdown-content {
+            display: block;
+        }
+
+        .dropdown-content a,
+        .sub-dropdown-content a {
+            color: white;
+            padding: 10px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+        }
+
+        .dropdown-content a:hover,
+        .sub-dropdown-content a:hover {
+            background-color: skyblue;
+        }
+
+        /* ==================================== */
+        /* === 2. VISION & MISSION SECTION === */
+        /* ==================================== */
+        .VM {
+            color: #333;
+            text-align: center;
+            padding: 40px 20px;
+            background-color: white;
+        }
+        .VM h1 {
+            color: #e30713;
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+        .VM .separator {
+            width: 80px;
+            border: 0;
+            height: 3px;
+            background-color: #e30713;
+            margin: 0 auto 40px auto;
+        }
+
+        .container-vm {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .vm-card {
+            flex: 1;
+            max-width: 450px;
+            padding: 30px;
+            background-color: #ffffff; 
+            border: 1px solid #ddd;
+            border-left-width: 5px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            text-align: left;
+            border-radius: 8px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .vm-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* 2. FIXED V&M CARD STYLES */
+        .vm-card.vision {
+            border-left-color: #e30713; /* Red color accent */
+        }
+        .vm-card.mission {
+            border-left-color: #2c2c2c; /* Dark color accent */
+        }
+        
+        .vm-card b {
+            display: block;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #333; /* Changed from white since background is white */
+            text-transform: uppercase;
+        }
+        .vm-card p {
+            color: #555; /* Changed from white */
+            line-height: 1.6;
+            margin: 0;
+            text-align: justify;
+        }
+
+        /* ==================================== */
+        /* === 3. CORE VALUES SECTION === */
+        /* ==================================== */
+        .core-values-section { /* Using a more specific class name */
+            background-color: #f8f8f8;
+            padding: 40px 0;
+        }
+
+        .core-values-section h2 {
+            color: #e30713;
+            margin-bottom: 5px;
+            text-align: center; 
+            font-size: 28px;
+            text-transform: uppercase;
+            font-weight: bold;
+        } /* <-- Added missing closing brace */
+
+        .core-values-section h4 {
+            color: #555;
+            text-align: center;
+            margin: 0 auto 30px auto;
+            max-width: 800px;
+            padding: 0 20px;
+            font-size: 16px;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        /* Accordion Styling */
+        .accordion-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .accordion {
+            background-color: #ffffff;
+            color: #333;
+            cursor: pointer;
+            padding: 15px 25px;
+            width: 100%;
+            border: 1px solid #ddd;
+            border-bottom: none;
+            text-align: left;
+            outline: none;
+            font-size: 16px;
+            transition: 0.3s;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .accordion:first-of-type {
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .accordion:last-of-type {
+            border-bottom: 1px solid #ddd;
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+        }
+        
+        /* Last button needs rounded corners if its panel is NOT active */
+        .accordion.last-button:not(.active) {
+             border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+        }
+
+        .accordion-icon {
+            font-size: 20px;
+            color: #e30713;
+            font-weight: bold;
+        }
+
+        .active, .accordion:hover {
+            background-color: #f0f0f0;
+            color: #e30713;
+        }
+
+        .panel {
+            padding: 0 25px; /* Padding will be on an inner div */
+            background-color: #ffffff;
+            overflow: hidden;
+            border-left: 1px solid #ddd;
+            border-right: 1px solid #ddd;
+            
+            /* 3. UPDATED FOR SMOOTH ACCORDION */
+            max-height: 0;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        .panel p {
+            color: #555;
+            font-size: 15px;
+            line-height: 1.7;
+            margin: 0;
+            text-align: justify;
+            padding: 15px 0 25px 0; /* Add padding to content */
+        }
+
+        /* Style for the last panel to have a bottom border */
+        .panel.last-panel {
+             border-bottom: 1px solid #ddd;
+             border-bottom-left-radius: 8px;
+             border-bottom-right-radius: 8px;
+        }
+
+
+        /* ==================================== */
+        /* === 4. FOOTER STYLES === */
+        /* ==================================== */
+        .main-footer-container {
+            background-color: #2c2c2c;
+            color: #ffffff;
+            padding: 40px 20px 0 20px;
+            margin-top: 40px;
+        }
+        .footer-columns {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-bottom: 1px solid #444;
+            padding-bottom: 30px;
+        }
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+            padding: 0 20px 20px 0;
+        }
+        .footer-column h3 {
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #ffffff;
+            border-bottom: 2px solid #e30713;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        .footer-column span {
+            font-weight: 700;
+            color: #f0f0f0;
+            display: block;
+            margin-top: 10px;
+            margin-bottom: 5px;
+        }
+        .footer-column p {
+            margin: 0 0 10px 0;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #c9c9c9;
+        }
+        .footer-column a {
+            color: #c9c9c9;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-column a:hover {
+            color: #e30713;
+        }
+        .newsletter-form input[type="email"] {
+            width: calc(100% - 18px); 
+            max-width: 250px;
+            padding: 10px;
+            border: 1px solid #444;
+            background-color: #333;
+            color: white;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+        .subscribe-btn {
+            background-color: #d9534f;
+            color: #fff;
+            padding: 10px 18px;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        .subscribe-btn:hover {
+            background-color: #c9302c;
+        } /* <-- Added missing closing brace */
+
+        .quick-links ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 5px;
+        }
+        .quick-links li {
+            margin-bottom: 5px;
+        }
+        .footer-bottom {
+            background-color: #1e1e1e;
+            color: #999;
+            padding: 15px 20px;
+            font-size: 13px;
+            text-align: center;
+        }
+        .footer-bottom p {
+            margin: 0;
+        }
+
+        /* ==================================== */
+        /* === 5. RESPONSIVE ADJUSTMENTS === */
+        /* ==================================== */
+        
+        @media (max-width: 768px) {
+            .logo-text {
+                font-size: 24px; /* Slightly smaller logo text for tablets */
+            }
+            .topnav a, .dropbtn {
+                font-size: 16px; /* Slightly smaller nav links */
+                padding: 14px 12px;
+            }
+            .top-bar {
+                padding: 15px 20px; /* Reduce padding on top bar */
+                justify-content: center; /* Center content on smaller screens */
+            }
+        }
+
+        @media (max-width: 900px) {
+            .footer-columns {
+                flex-direction: column;
+                align-items: center;
+            }
+            .footer-column {
+                min-width: 90%;
+                max-width: 450px;
+                padding-right: 0;
+                text-align: center;
+            }
+            .footer-column h3 {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .newsletter-form input {
+                max-width: 80%;
+            }
+            .footer-column p, .footer-column a, .footer-column span {
+                text-align: center;
+            }
+            .accordion-container {
+                padding: 0 10px;
+            }
+        }
+        @media (max-width: 600px) {
+            .container-vm {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .vm-card {
+                max-width: 100%;
+                border-left-width: 3px;
+                text-align: center; /* <-- Added this */
+            }
+            .vm-card p {
+                text-align: center;
+            }
+            .topnav {
+                padding-left: 0;
+                justify-content: center;
+            }
+            .logo-header {
+                padding: 15px 10px;
+            }
+            .logo-text {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+   <header>
+        <div class="top-bar">
+            <div class="container-fluid">
+                <div class="d-flex justify-content-between align-items-center flex-wrap">
+                    
+                    <div class="d-flex align-items-center gap-3 flex-wrap">
+                        <div class="btn-group">
+                            <button type="button" class="red-btn dropdown-toggle"
+                                data-bs-toggle="dropdown" aria-expanded="false">Language</button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">English</a></li>
+                                <li><a class="dropdown-item" href="#">Marathi</a></li>
+                            </ul>
+                        </div>
+                        <div class="contact-info">
+                            Call: +91 7083328154 | Mail: info@yraindia.org
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="social-buttons d-flex align-items-center">
+                            <a href="https.www.instagram.com/aniket__psk25/" class="insta" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="https.www.facebook.com/aniket.chahare.90" class="fb" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="https.github.com/AniketChahare47" class="github" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                            <a href="https.x.com/Aniket__psk25" class="twitter" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                            <a href="https.www.linkedin.com/in/contact-aniket-chahare/" class="linkedin" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                        <a href="#" class="ms-3 d-none d-md-block">
+                            <button type="button" class="red-btn">Contact Us</button>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="logo-header">
+            <img src="/logo yraindia.webp" alt="YRA India Logo">
+            <span class="logo-text">Helping People... To Help Themselves</span>
+        </div>
+    </header>
+
+    <div class="topnav">
+        <a href="/index.html"><i class="fa fa-fw fa-home"></i> HOME</a>
+        
+        <div class="dropdown">
+            <button class="dropbtn">WHO WE ARE </button>
+            <div class="dropdown-content">
+                <a href="/WHO WE ARE/Who we are.html">Who we are</a>
+                <a class="active" href="/WHO WE ARE/vision and mission.html">Vision and Mission</a>
+                <a href="/WHO WE ARE/Startgic orientetion.html">Strategic Orientation</a>
+                <a href="/WHO WE ARE/About Us/About us.html">About Us</a>
+                <a href="/WHO WE ARE/Governing Council/Governing Council.html">Governing Council</a>
+                <a href="/WHO WE ARE/Genral Counsil Member/Genral Counsil member.html">General Council Members</a>
+                <a href="/WHO WE ARE/CEO and founder Member/Ceo and funder.html">CEO & Founder Member</a>
+                <a href="WHO WE ARE/Organogram/Oraganogram.html">Organogram</a>
+                <a href="/WHO WE ARE/Managment Team/Managment Team.html">Management Team</a>
+                <a href="/WHO WE ARE/Our Team/our team.html">Our Team</a>
+            </div>
+        </div>
+        
+        <div class="dropdown">
+            <button class="dropbtn">WHAT WE DO </button>
+            <div class="dropdown-content">
+                <div class="sub-dropdown">
+                    <a href="/WHAT WE DO/Thematic Areas.html">Thematic Areas </a>
+                    <div class="sub-dropdown-content">
+                        <a href="/WHAT WE DO/Livelhood/livelhood.html">Livelihood</a>
+                        <a href="/WHAT WE DO/Energy/Energy.html">Energy</a>
+                        <a href="/WHAT WE DO/Climate change biodiversity.html/climate and biodiversity.html">Climate Change and Bio-Diversity</a>
+                        <a href="/WHAT WE DO/WOMEN and CHILD WELFARE/women and child welfare.html">Women and Child Welfare</a>
+                    </div>
+                </div>
+                <div class="sub-dropdown">
+                    <a href="/WHAT WE DO/OUR INTERVITATION/our interviation.html">Our Intervention </a>
+                    <div class="sub-dropdown-content">
+                        <a href="/WHAT WE DO/OUR INTERVITATION/SOIL AND WATER.HTML">Soil and Water Conservation </a>
+                        <a href="/WHAT WE DO/Sustiable page/Sustiable.html">Sustainable Agriculture</a>
+                        <a href="/WHAT WE DO/Wash/wash.html">Wash</a>
+                        <a href="/WHAT WE DO/CHILD A CHANGE MAKER/Child change maker.html">Child a Change Maker</a>
+                        <a href="/WHAT WE DO/MORAL VALUE EDUCATION workshop/Moral value.html">Moral Value Education Workshops</a>
+                        <a href="/WHAT WE DO/Quality Education/Quality education.html">Quality Education</a>
+                    </div>
+                </div>
+                <a href="/WHAT WE DO/Farmner Procedure Company/Farmer Procedure company.html">Farmers Producer Company</a>
+                <a href="/WHAT WE DO/Network and Collabration/Network and collabration.html">Networks & Collaborations</a>
+            </div>
+        </div>
+
+        <div class="dropdown">
+            <button class="dropbtn">MEDIA</button>
+            <div class="dropdown-content">
+                <a href="/WHAT WE DO/Media/Story change/story change.html">Story of Change</a>
+                <a href="/WHAT WE DO/Media/Story change/Publication.html">Publication</a>
+                <a href="/WHAT WE DO/Media/Story change/Photos and videos/photos and video.html">Photos and Videos</a>
+                <div class="sub-dropdown">
+                    <a href="#">Organizational Documents </a>
+                    <div class="sub-dropdown-content">
+                        <a href="/WHAT WE DO/Media/Story change/E News/E News letter.html">E News Letter</a>
+                        <a href="/WHAT WE ARE/Media/Story change/Annual Report/pdf/Annual report.html">Annual Report</a>
+                        <a href="/WHAT WE DO/Media/Story change/Audit/pdf/Audit.html">Audit Report</a>
+                        <a href="/WHAT WE DO/Media/Story change/FCRA/Fcra.html">FCRA Return</a>
+                        <a href="/WHAT WE DO/Media/Story change/Policies/Policies.html">Policies</a>
+                        <a href="/WHAT WE DO/Media/Story change/Satutaroy/Satutatory.html">Statutory Documents</a>
+                    </div>
+                </div>
+                <a href="/WHAT WE DO/Media/Story change/News.html">News</a>
+            </div>
+        </div>
+
+        <div class="dropdown">
+            <button class="dropbtn">JOIN US</button>
+            <div class="dropdown-content">
+                <a href="/Join Us/Grow with us.html">Grow With Us</a>
+                <a href="/Join Us/Vaccinece.html">Vacancies</a>
+            </div>
+        </div>
+
+        <a href="/Appel/page1.html"> APPEAL</a>
+        <a href="/Donate/Donate.html">DONATE</a>
+        <a href="/Blog/Blog.html">BLOG</a>
+        
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <section class="VM">
+        <h1>Vision & Mission</h1>
+        <div class="separator"></div>
+        <div class="container-vm"> 
+            <div class="vm-card vision">
+                <b>Vision</b>
+                <p>A better human society with equal opportunities and participation towards sustainability of the planet.</p>
+            </div>
+            <div class="vm-card mission">
+                <b>Mission</b>
+                <p>To support and facilitate the needy, poor, and marginalized people to make them harness equal opportunities and participate equally, aiming for “No one Leave Behind”.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="core-values-section">
+        <h2>OUR CORE VALUES</h2>
+        <h4>YRA’s core purpose is to shape a better human society emphasizing the culture of co-existence and contributing to achieving SDGs by helping peoples to help themselves.</h4>
+
+        <div class="accordion-container">
+            <button class="accordion">
+                <span>Social Justice</span>
+                <span class="accordion-icon">+</span>
+            </button>
+            <div class="panel">
+                <p>We believe in achieving social development and justice by adapting a human rights perspective for the self-employment of the powerless and underprivileged sections of our society. We believe that elimination of the discrimination and injustice due to caste, creed, economic status etc, is crucial for the overall empowerment of the society.</p>
+            </div>
+
+            <button class="accordion">
+                <span>Gender Justice</span>
+                <span class="accordion-icon">+</span>
+            </button>
+            <div class="panel">
+                <p>We have a commitment towards gender equality and building a gender-sensitive culture. Gender justice aims at the personal, social, economic and political empowerment of women. Internally as well, we strive to ensure that our work is free of gender bias and discrimination.</p>
+            </div>
+
+            <button class="accordion">
+                <span>Ecological Justice</span>
+                <span class="accordion-icon">+</span>
+            </button>
+            <div class="panel">
+                <p>We believe that nature is supreme and has to be sustained for the core existence of humankind. Hence, all efforts must be taken to sustain our ecology and environment.</p>
+            </div>
+
+            <button class="accordion">
+                <span>Democracy and Secularism</span>
+                <span class="accordion-icon">+</span>
+            </button>
+            <div class="panel">
+                <p>We believe that cast, creed, race etc should not be hurdles in our way of work. We also believe in the following democratic approach in our work wherein all stakeholders are involved and have a say in matters concerning them. Thus, we adopt a democratic and secular approach in our work.</p>
+            </div>
+
+            <button class="accordion last-button">
+                <span>Honesty and Integrity</span>
+                <span class="accordion-icon">+</span>
+            </button>
+            <div class="panel last-panel">
+                <p>As an organization working for the development of our constituency groups, we believe that honesty and integrity are values that should be part of all the members working with us. Our work should be professional and must be undertaken with passion and commitment. The funds we received are the hard-earned money of the people and we believe in obtaining maximum benefits for the community as a whole.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer-container">
+        <div class="footer-columns">
+            <div class="footer-column">
+                <h3>Registered Office</h3>
+                <p>Yuva Rural Association</p>
+                <p>Address: Yuva Rural Association, M.I.G.-208, E-7, Arera colony, Dist Hujur, Bhopal-462016</p>
+                
+                <h3>Head Office - Nagpur</h3>
+                <p>
+                    Yuva Rural Association<br>
+                    Plot No. 19, 2nd Floor, New Akash Nagar Near Sant Gajanan Hall<br>
+                    Manewada, Chikhali Road, Nagpur-440034<br>
+                    Phone Number – +91 7083328154<br>
+                    Email: <a href="mailto:info@yraindia.org">info@yraindia.org</a>
+                </p>
+                
+                <h3>Newsletter</h3>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter Email" required aria-label="Enter your email for the newsletter">
+                    <button type="submit" class="subscribe-btn">Subscribe</button>
+                </form>
+                
+                <div class="quick-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Refund</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h3>Branch Office</h3>
+                <p> 
+                    <span>Bhandara Counselling Center</span>
+                    Beside Police Library, Police Headquarter, Bhandara- 441904<br>
+                    Tel No. 9422831083
+                </p>
+                <p>
+                    <span>Washim</span>
+                    YRA-DHARA ( Demonstrative Hub For Agriculture & Renewable Activities)<br>
+                    Village – Kurhad, Near Kamargoan,<br>
+                    Karanja lad, Washim-444105.<br>
+                    Ph. 8087993739
+                </p>
+                <p>
+                    <span>Hingoli</span>
+                    Water Security Project, Sant Namdev Nagar,<br>
+                    Balsond, Hingoli-431513
+                </p>
+                <p>
+                    <span>Gadchiroli - Bhamragad</span>
+                    YRA-BRLF Office Bhamragad<br>
+                    C/o. Janabai Sontakke House Ward No.03 Nearby<br>
+                    Bhagwantrao High School Bhamragad-442710
+                </p>
+                <p>
+                    <span>Latur</span>
+                    Yuva Rural Association, Vivekanand Chowk,<br>
+                    Behind Kolpuke Hospital, Nath Nagar, Latur-413512
+                </p>
+            </div>
+
+            <div class="footer-column" id="div3">
+                <h3>Follow Us on Facebook</h3>
+                <div class="fb-page" data-href="https://www.facebook.com/yuvaruralassociationnagpur"
+                     data-tabs="timeline" data-width="300" data-height="400" data-small-header="true"
+                     data-adapt-container-width="true" data-hide-cover="false" data-show-facepile="true">
+                    <blockquote cite="https://www.facebook.com/yuvaruralassociationnagpur"
+                         class="fb-xfbml-parse-ignore">
+                        <a href="https://www.facebook.com/yuvaruralassociationnagpur">
+                            Yuvarural Association Nagpur
+                        </a>
+                    </blockquote>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; Copyright 2025 | All Rights Reserved by YRA India |  Website Design by PSK Technologies pvt. ltd.</p>
+        </div>
+    </footer>
+
+    <div id="fb-root"></div>
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v19.0"></script>
+
+    <script>
+    var acc = document.getElementsByClassName("accordion");
+    var i;
+
+    for (i = 0; i < acc.length; i++) {
+        acc[i].addEventListener("click", function() {
+            this.classList.toggle("active");
+            
+            var icon = this.querySelector('.accordion-icon'); // Get the icon span
+            var panel = this.nextElementSibling;
+            
+            // Check if panel is open (has a maxHeight)
+            if (panel.style.maxHeight) {
+                panel.style.maxHeight = null; // Close it
+                icon.textContent = '+'; // Change icon to +
+            } else {
+                panel.style.maxHeight = panel.scrollHeight + "px"; // Open it
+                icon.textContent = '−'; // Change icon to - (minus sign)
+            } 
+        });
+    }
+    </script>
+</body>
+</html>

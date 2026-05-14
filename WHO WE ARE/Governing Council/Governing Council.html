@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Governing Council</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* ==================================== */
+        /* === 1. GLOBAL & BASE STYLES === */
+        /* ==================================== */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            margin: 0;
+            color: #333;
+            background-color: #f9f9f9; /* Added a light background */
+        }
+
+        .red-btn {
+            background-color: #e5351e;
+            color: white;
+            font-weight: 600;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .red-btn:hover {
+            background-color: #c9302c; /* Darker red */
+            transform: translateY(-2px);
+        }
+
+        .red-btn:active {
+            background-color: #a92a2a; /* Even darker */
+            transform: translateY(0);
+        }
+
+        /* HEADER */
+        .top-bar {
+            background-color: white;
+            padding: 20px 35px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            gap: 15px;
+        }
+
+        .contact-info {
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .social-buttons a {
+            text-decoration: none;
+            color: white;
+            border-radius: 50%;
+            margin-left: 5px;
+            transition: 0.3s;
+            width: 32px;
+            height: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-buttons a:hover {
+            transform: translateY(-3px);
+        }
+
+        .insta {
+            background: linear-gradient(45deg, #feda75, #d62976, #962fbf, #4f5bd5);
+        }
+        .fb { background-color: #1877f2; }
+        .twitter { background-color: #1da1f2; }
+        .linkedin { background-color: #0077b5; }
+        .youtube { background-color: #e70707; }
+        .github { background-color: #333; }
+
+
+        /* SECOND HEADER SECTION */
+        .logo-header {
+            background-color: white;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .logo-header img {
+            height: 80px;
+        }
+
+        .logo-text {
+            font-size: 28px;
+            color: black;
+            font-weight: bold;
+            text-align: center;
+        }
+
+
+        /* NAVBAR */
+        .topnav {
+            background-color: #e5351e;
+            overflow: visible;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            padding-left: 20px;
+        }
+
+        .topnav a,
+        .dropbtn {
+            color: white;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+            font-size: 17px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .topnav a:hover,
+        .dropdown:hover .dropbtn {
+            background-color: black;
+        }
+
+        /* 3. ADDED ACTIVE STYLES FOR NAV */
+        .topnav a.active,
+        .topnav .dropbtn.active {
+             background-color: rgba(0,0,0,0.2);
+        }
+
+        /* Main dropdown */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropbtn {
+            background-color: #e5351e;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #292424;
+            min-width: 220px;
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* Sub-dropdown */
+        .sub-dropdown {
+            position: relative;
+        }
+
+        .sub-dropdown-content {
+            display: none;
+            position: absolute;
+            left: 100%;
+            top: 0;
+            background-color: #292424;
+            min-width: 200px;
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .sub-dropdown:hover .sub-dropdown-content {
+            display: block;
+        }
+
+        /* Styling links */
+        .dropdown-content a,
+        .sub-dropdown-content a {
+            color: white;
+            padding: 10px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+        }
+        
+        /* 3. ADDED ACTIVE STYLE FOR DROPDOWN LINK */
+        .dropdown-content a.active {
+            background-color: #c9302c;
+            color: white;
+        }
+
+        .dropdown-content a:hover,
+        .sub-dropdown-content a:hover {
+            background-color: skyblue;
+        }
+
+
+        /* ==================================== */
+        /* 4. REMOVED UNUSED .VM & .ACCORDION CSS */
+        /* ==================================== */
+        
+
+        /* ==================================== */
+        /* === 3. LEADERSHIP PROFILE SECTION === */
+        /* ==================================== */
+        .content-container {
+            width: 90%;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+        }
+        .content-container h2 {
+            color: #e30713;
+            margin-bottom: 5px;
+            text-align: center;
+            font-size: 28px;
+            text-transform: uppercase;
+            font-weight: bold;
+            padding-bottom: 20px;
+        }
+
+        /* Leadership Profile Styling */
+        .leader-profile {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        .leader-profile:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .leader-profile img {
+            width: 80px;
+            height: 80px;
+            border-radius: 0; /* Keeps the square look */
+            margin-right: 25px;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 1px solid #ddd;
+        }
+
+        .leader-details {
+            flex-grow: 1;
+        }
+
+        .leader-details h3 {
+            color: black;
+            margin-top: 0;
+            margin-bottom: 5px;
+            font-size: 1.15em;
+            font-weight: bold;
+        }
+
+        .leader-details p {
+            color: #555;
+            font-size: 0.95em;
+            margin: 0; /* Removed default margin */
+            text-align: justify;
+        }
+
+        .leader-details h3 span {
+            color: #ff4500;
+        }
+
+        /* ==================================== */
+        /* === 4. FOOTER STYLES === */
+        /* ==================================== */
+        .main-footer-container {
+            background-color: #2c2c2c;
+            color: #ffffff;
+            padding: 40px 20px 0 20px;
+            margin-top: 40px;
+        }
+        .footer-columns {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-bottom: 1px solid #444;
+            padding-bottom: 30px;
+        }
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+            padding: 0 20px 20px 0;
+        }
+        .footer-column h3 {
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #ffffff;
+            border-bottom: 2px solid #e30713;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        .footer-column span {
+            font-weight: 700;
+            color: #f0f0f0;
+            display: block;
+            margin-top: 10px;
+            margin-bottom: 5px;
+        }
+        .footer-column p {
+            margin: 0 0 10px 0;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #c9c9c9;
+        }
+        .footer-column a {
+            color: #c9c9c9;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-column a:hover {
+            color: #e30713;
+            text-decoration: none;
+        }
+        .newsletter-form input[type="email"] {
+            width: calc(100% - 18px);
+            max-width: 250px;
+            padding: 10px;
+            border: 1px solid #444;
+            background-color: #333;
+            color: white;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+        .subscribe-btn {
+            background-color: #d9534f;
+            color: #fff;
+            padding: 10px 18px;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        .subscribe-btn:hover {
+            background-color: #c9302c;
+        }
+        .quick-links ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 5px;
+        }
+        .quick-links li {
+            margin-bottom: 5px;
+        }
+        #div3 {
+            padding-right: 0;
+        }
+        .footer-bottom {
+            background-color: #1e1e1e;
+            color: #999;
+            padding: 15px 20px;
+            font-size: 13px;
+            text-align: center;
+        }
+        .footer-bottom p {
+            margin: 0;
+        }
+
+
+        /* ==================================== */
+        /* === 5. RESPONSIVE ADJUSTMENTS === */
+        /* ==================================== */
+        @media (max-width: 900px) {
+            .footer-columns {
+                flex-direction: column;
+                align-items: center;
+            }
+            .footer-column {
+                min-width: 90%;
+                max-width: 450px;
+                padding-right: 0;
+                text-align: center;
+            }
+            .footer-column h3 {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .newsletter-form input {
+                max-width: 80%;
+            }
+            .footer-column p, .footer-column a, .footer-column span {
+                text-align: center;
+            }
+            .topnav {
+                padding-left: 0;
+                justify-content: center;
+            }
+        }
+        @media (max-width: 768px) { /* Changed from 600px for better breakpoint */
+            .topnav {
+                padding-left: 0;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .container-vm {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .vm-card {
+                max-width: 100%;
+                border-left-width: 3px;
+                text-align: center;
+            }
+            .vm-card p {
+                text-align: center;
+            }
+            .topnav {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .topnav a, .dropbtn {
+                width: 100%;
+                box-sizing: border-box;
+                text-align: left; /* Better for mobile dropdowns */
+            }
+            .dropdown-content {
+                min-width: 100%;
+            }
+            .sub-dropdown-content {
+                left: 0;
+                top: 100%;
+                min-width: 100%;
+            }
+            .leader-profile {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .leader-profile img {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            .leader-details {
+                padding: 0 10px;
+            }
+            .leader-details p {
+                text-align: center;
+            }
+            .top-bar { /* .top-header was not a used class */
+                padding: 10px 20px;
+                justify-content: center;
+            }
+            .contact-info, .social-buttons {
+                margin-bottom: 10px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="top-bar">
+            <div class="container-fluid">
+                <div class="d-flex justify-content-between align-items-center flex-wrap">
+                    
+                    <div class="d-flex align-items-center gap-3 flex-wrap">
+                        <div class="btn-group">
+                            <button type="button" class="red-btn dropdown-toggle"
+                                data-bs-toggle="dropdown" aria-expanded="false">Language</button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">English</a></li>
+                                <li><a class="dropdown-item" href="#">Marathi</a></li>
+                            </ul>
+                        </div>
+                        <div class="contact-info">
+                            Call: +91 7083328154 | Mail: info@yraindia.org
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="social-buttons d-flex align-items-center">
+                            <a href="https://www.instagram.com/aniket__psk25/" class="insta" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="https://www.facebook.com/aniket.chahare.90" class="fb" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="https://github.com/AniketChahare47" class="github" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                            <a href="https://x.com/Aniket__psk25" class="twitter" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                            <a href="https://www.linkedin.com/in/contact-aniket-chahare/" class="linkedin" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                        <a href="#" class="ms-3 d-none d-md-block"> <button type="button" class="red-btn">Contact Us</button>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="logo-header">
+            <img src="/logo yraindia.webp" alt="YRA India Logo">
+            <span class="logo-text">Helping People... To Help Themselves</span>
+        </div>
+    </header>
+
+    <div class="topnav">
+        <a href="/index.html"><i class="fa fa-fw fa-home"></i> HOME</a>
+        
+        <div class="dropdown">
+            <button class="dropbtn active">WHO WE ARE </button>
+            <div class="dropdown-content">
+                <a href="/WHO WE ARE/Who we are.html">Who we are</a>
+                <a href="/WHO WE ARE/vision and mission.html">Vision and Mission</a>
+                <a href="/WHO WE ARE/Startgic orientetion.html">Strategic Orientation</a>
+                <a href="/WHO WE ARE/About Us/About us.html">About Us</a>
+                <a href="/WHO WE ARE/Governing Council/Governing Council.html" class="active">Governing Council</a>
+                <a href="/WHO WE ARE/Genral Counsil Member/Genral Counsil member.html">General Council Members</a>
+                <a href="/WHO WE ARE/CEO and founder Member/Ceo and funder.html">CEO & Founder Member</a>
+                <a href="WHO WE ARE/Organogram/Oraganogram.html">Organogram</a>
+                <a href="/WHO WE ARE/Managment Team/Managment Team.html">Management Team</a>
+                <a href="/WHO WE ARE/Our Team/our team.html">Our Team</a>
+            </div>
+        </div>
+        
+        <div class="dropdown">
+            <button class="dropbtn">WHAT WE DO </button>
+            <div class="dropdown-content">
+                <div class="sub-dropdown">
+                    <a href="/WHAT WE DO/Thematic Areas.html">Thematic Areas </a>
+                    <div class="sub-dropdown-content">
+                        <a href="/WHAT WE DO/Livelhood/livelhood.html">Livelihood</a>
+                        <a href="/WHAT WE DO/Energy/Energy.html">Energy</a>
+                        <a href="/WHAT WE DO/Climate change biodiversity.html/climate and biodiversity.html">Climate Change and Bio-Diversity</a>
+                        <a href="/WHAT WE DO/WOMEN and CHILD WELFARE/women and child welfare.html">Women and Child Welfare</a>
+                    </div>
+                </div>
+                <div class="sub-dropdown">
+                    <a href="/WHAT WE DO/OUR INTERVITATION/our interviation.html">Our Intervention </a>
+                    <div class="sub-dropdown-content">
+                        <a href="/WHAT WE DO/OUR INTERVITATION/SOIL AND WATER.HTML">Soil and Water Conservation </a>
+                        <a href="/WHAT WE DO/Sustiable page/Sustiable.html">Sustainable Agriculture</a>
+                        <a href="/WHAT WE DO/Wash/wash.html">Wash</a>
+                        <a href="/WHAT WE DO/CHILD A CHANGE MAKER/Child change maker.html">Child a Change Maker</a>
+                        <a href="/WHAT WE DO/MORAL VALUE EDUCATION workshop/Moral value.html">Moral Value Education Workshops</a>
+                        <a href="/WHAT WE DO/Quality Education/Quality education.html">Quality Education</a>
+                    </div>
+                </div>
+                <a href="/WHAT WE DO/Farmner Procedure Company/Farmer Procedure company.html">Farmers Producer Company</a>
+                <a href="/WHAT WE DO/Network and Collabration/Network and collabration.html">Networks & Collaborations</a>
+            </div>
+        </div>
+
+        <div class="dropdown">
+            <button class="dropbtn">MEDIA </button>
+            <div class="dropdown-content">
+                <a href="/WHAT WE DO/Media/Story change/story change.html">Story of Change</a>
+                <a href="/WHAT WE DO/Media/Story change/Publication.html">Publication</a>
+                <a href="/WHAT WE DO/Media/Story change/Photos and videos/photos and video.html">Photos and Videos</a>
+                <div class="sub-dropdown">
+                    <a href="#">Organizational Documents </a>
+                    <div class="sub-dropdown-content">
+                        <a href="/WHAT WE DO/Media/Story change/E News/E News letter.html">E News Letter</a>
+                        <a href="/WHAT WE ARE/Media/Story change/Annual Report/pdf/Annual report.html">Annual Report</a>
+                        <a href="/WHAT WE DO/Media/Story change/Audit/pdf/Audit.html">Audit Report</a>
+                        <a href="/WHAT WE DO/Media/Story change/FCRA/Fcra.html">FCRA Return</a>
+                        <a href="/WHAT WE DO/Media/Story change/Policies/Policies.html">Policies</a>
+                        <a href="/WHAT WE DO/Media/Story change/Satutaroy/Satutatory.html">Statutory Documents</a>
+                    </div>
+                </div>
+                <a href="/WHAT WE DO/Media/Story change/News.html">News</a>
+            </div>
+        </div>
+
+        <div class="dropdown">
+            <button class="dropbtn">JOIN US </button>
+            <div class="dropdown-content">
+                <a href="/Join Us/Grow with us.html">Grow With Us</a>
+                <a href="/Join Us/Vaccinece.html">Vacancies</a>
+            </div>
+        </div>
+
+        <a href="/Appel/page1.html"> APPEAL</a>
+        <a href="/Donate/Donate.html">DONATE</a>
+        <a href="/Blog/Blog.html">BLOG</a>
+        
+    </div>
+
+    <div class="content-container">
+        <h2>Governing Council Members</h2>
+        
+        <div class="leader-profile">
+            <img src="/WHO WE ARE/Governing Council/1.webp" alt="Ms. Seemantinee Khot">
+            <div class="leader-details">
+                <h3>Ms. Seemantinee Khot - <span>President.</span></h3>
+                <p>Sustainable Development Professional, Equity, livelihoods and Corporate Social Responsibility. Over three decades of experience in the development sector, 20 years of direct implementation with NGOs, 7 years of Bilateral Aid and UN assignments and 7 years in CSR and Sustainability Consulting. She has completed several professional assignments across all the contents.</p>
+            </div>
+        </div>
+
+        <div class="leader-profile">
+            <img src="/WHO WE ARE/Governing Council/2.webp" alt="Mr. Mohan Surve">
+            <div class="leader-details">
+                <h3>Mr. Mohan Surve - <span>Vice President.</span></h3>
+                <p>Mr Surve has completed his Master’s degree in Social Work from Mumbai. Currently he is the CEO of Vikas Sahayog Pratishthan (VSP) a network organization working on the issues of poor and deprived sections of the society in Maharashtra. He has been working in the development sector for the last 20 years.</p>
+            </div>
+        </div>
+
+        <div class="leader-profile">
+            <img src="/WHO WE ARE/Governing Council/3.webp" alt="Mr. Laxmikant Padole">
+            <div class="leader-details">
+                <h3>Mr. Laxmikant Padole - <span>Secretary.</span></h3>
+                <p>Mr Padole is primarily an agriculturist who is also the Director & Head of operations of Neem Foundation Research and Technology Development Centre, Nagpur. He has developed & implemented several innovative ideas in the development of Neem processing machinery, Neem products, and awareness among the farming community since the year 2000.</p>
+            </div>
+        </div>
+        
+        <div class="leader-profile">
+            <img src="/WHO WE ARE/Governing Council/4.webp" alt="Mr. Raghunath Chauhan">
+            <div class="leader-details">
+                <h3>Mr. Raghunath Chauhan - <span>Treasurer.</span></h3>
+                <p>Mr Chauhan is Commerce graduate and an expert in Credit and Co-operative Societies. He has conducted extensive studies in the Rural Areas. Handling 12 different cooperative credit societies with A-1 grade classification certified by auditors.</p>
+            </div>
+        </div>
+
+        <div class="leader-profile">
+            <img src="/WHO WE ARE/Governing Council/5.webp" alt="Dr. Mrunalini Fadnavis">
+            <div class="leader-details">
+                <h3>Dr. Mrunalini Fadnavis - <span>Joint Secretary.</span></h3>
+                <p>Dr. Fadnavis has PhD in Economics and has been associated with Mahila Mahavidyalaya, Nagpur as the Principal since 1984. She is a renowned economist and associated with National & international forums and organizations. Dr Mrunalini Fadnavis is appointed as Pro Vice Chancellor of Solapur University.</p>
+            </div>
+        </div>
+
+        <div class="leader-profile">
+            <img src="/WHO WE ARE/Governing Council/6.webp" alt="Ms. Anita Borkar">
+            <div class="leader-details">
+                <h3>Ms. Anita Borkar - <span>Member.</span></h3>
+                <p>Anita Borkar, is based in India and has been working as the Regional Coordinator, Training for Transformation Program of the Asia South Pacific Association for Basic and Adult Education (ASPBAE - www.aspbae.org), for over a decade. ASPBAE is a membership-based network with around 120 member organisations in 30 countries of the Asia Pacific region. She organises co-learning and enabling processes on relevant educational themes, for the ASPBAE membership.</p>
+            </div>
+        </div>
+
+        <div class="leader-profile">
+            <img src="/WHO WE ARE/Governing Council/7.webp" alt="Mr. Pareparambil Luckose Mathew">
+            <div class="leader-details">
+                <h3>Mr. Pareparambil Luckose Mathew - <span>Member.</span></h3>
+                <p>He is an experienced development professional with over 30 years of expertise in health, education, water, sanitation, youth development, and rural urban development. He has led large scale Water initiatives in India, including being appointed for the Swachh Bharat Mission, and has a proven track record in capacity building, advocacy, and policy influence. Currently guiding a team of 86 staff across India, Mathew focuses on empowering marginalized communities through sustainable development programs and youth empowerment initiatives.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="main-footer-container">
+        <div class="footer-columns">
+            <div class="footer-column">
+                <h3>Registered Office</h3>
+                <p>Yuva Rural Association</p>
+                <p>Address: Yuva Rural Association, M.I.G.-208, E-7, Arera colony, Dist Hujur, Bhopal-462016</p>
+                
+                <h3>Head Office - Nagpur</h3>
+                <p>
+                    Yuva Rural Association<br>
+                    Plot No. 19, 2nd Floor, New Akash Nagar Near Sant Gajanan Hall<br>
+                    Manewada, Chikhali Road, Nagpur-440034<br>
+                    Phone Number – +91 7083328154<br>
+                    Email: <a href="mailto:info@yraindia.org">info@yraindia.org</a>
+                </p>
+                
+                <h3>Newsletter</h3>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter Email" required aria-label="Enter your email for the newsletter">
+                    <button type="submit" class="subscribe-btn">Subscribe</button>
+                </form>
+                
+                <div class="quick-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Refund</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h3>Branch Office</h3>
+                <p> 
+                    <span>Bhandara Counselling Center</span>
+                    Beside Police Library, Police Headquarter, Bhandara- 441904<br>
+                    Tel No. 9422831083
+                </p>
+                <p>
+                    <span>Washim</span>
+                    YRA-DHARA ( Demonstrative Hub For Agriculture & Renewable Activities)<br>
+                    Village – Kurhad, Near Kamargoan,<br>
+                    Karanja lad, Washim-444105.<br>
+                    Ph. 8087993739
+                </p>
+                <p>
+                    <span>Hingoli</span>
+                    Water Security Project, Sant Namdev Nagar,<br>
+                    Balsond, Hingoli-431513
+                </p>
+                <p>
+                    <span>Gadchiroli - Bhamragad</span>
+                    YRA-BRLF Office Bhamragad<br>
+                    C/o. Janabai Sontakke House Ward No.03 Nearby<br>
+                    Bhagwantrao High School Bhamragad-442710
+                </p>
+                <p>
+                    <span>Latur</span>
+                    Yuva Rural Association, Vivekanand Chowk,<br>
+                    Behind Kolpuke Hospital, Nath Nagar, Latur-413512
+                </p>
+            </div>
+
+            <div class="footer-column" id="div3">
+                <h3>Follow Us on Facebook</h3>
+                <div class="fb-page" data-href="https://www.facebook.com/yuvaruralassociationnagpur"
+                    data-tabs="timeline" data-width="300" data-height="400" data-small-header="true"
+                    data-adapt-container-width="true" data-hide-cover="false" data-show-facepile="true">
+                    <blockquote cite="https://www.facebook.com/yuvaruralassociationnagpur"
+                        class="fb-xfbml-parse-ignore">
+                        <a href="https://www.facebook.com/yuvaruralassociationnagpur">
+                            Yuvarural Association Nagpur
+                        </a>
+                    </blockquote>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; Copyright 2025 | All Rights Reserved by YRA India | Website Design by PSK Technologies pvt. ltd.</p>
+        </div>
+    </footer>
+
+    <div id="fb-root"></div>
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v19.0"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    </body>
+</html>

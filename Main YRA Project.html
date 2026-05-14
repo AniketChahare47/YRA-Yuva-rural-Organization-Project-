@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+body {
+    margin: 0;
+    color: black;
+    font-family: Arial, sans-serif;
+    text-align: justify;
+}
+
+.red-btn {
+    background-color: #e5351e;
+    /* bright red */
+    color: white;
+    font-weight: 600;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.red-btn:hover {
+    background-color: #e5351e;
+    /* darker red on hover */
+    transform: translateY(-2px);
+}
+
+.red-btn:active {
+    background-color: #e5351e;
+    transform: translateY(0);
+}
+
+
+/* HEADER */
+
+header {
+    background-color: white;
+    padding: 20px 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.contact-info {
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+}
+
+.social-buttons a {
+    text-decoration: none;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 50%;
+    margin-left: 5px;
+    transition: 0.3s;
+}
+
+.social-buttons a:hover {
+    transform: translateY(-3px);
+}
+
+.insta {
+    background: linear-gradient(45deg, #feda75, #d62976, #962fbf, #4f5bd5);
+}
+
+.fb {
+    background-color: #1877f2;
+}
+
+.twitter {
+    background-color: #1da1f2;
+}
+
+.linkedin {
+    background-color: #0077b5;
+}
+
+.youtube {
+    background-color: #e70707;
+}
+
+
+/* SECOND HEADER SECTION */
+
+.logo-header {
+    background-color: white;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.logo-header img {
+    height: 80px;
+}
+
+.logo-header b {
+    font-size: 28px;
+    color: black;
+}
+
+
+/* NAVBAR */
+
+.topnav {
+    background-color:#e5351e;
+    overflow: visible;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding-left: 20px;
+}
+
+.topnav a,
+.dropbtn {
+    color: white;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+    font-size: 17px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.topnav a:hover,
+.dropbtn:hover {
+    background-color: black;
+}
+
+
+/*
+Main dropdown */
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropbtn {
+    background-color:#e5351e;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    cursor: pointer;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #292424;
+    min-width: 220px;
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+    z-index: 1;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+
+/* Sub-dropdown */
+
+.sub-dropdown {
+    position: relative;
+}
+
+.sub-dropdown-content {
+    display: none;
+    position: absolute;
+    left: 100%;
+    /* moves to the right side */
+    top: 0;
+    background-color: #292424;
+    min-width: 200px;
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.sub-dropdown:hover .sub-dropdown-content {
+    display: block;
+}
+
+
+/* Styling links */
+
+.dropdown-content a,
+.sub-dropdown-content a {
+    color: white;
+    padding: 10px 16px;
+    text-decoration: none;
+    display: block;
+}
+
+.dropdown-content a:hover,
+.sub-dropdown-content a:hover {
+    background-color: skyblue;
+}
+
+
+/* Style the navigation menu */
+
+.navbar {
+    width: 100%;
+    background-color: #555;
+    overflow: auto;
+}
+
+
+/* Navigation links */
+
+.navbar a {
+    float: left;
+    padding: 12px;
+    color: white;
+    text-decoration: none;
+    font-size: 17px;
+    width: 25%;
+    /* Four equal-width links. If you have two links, use 50%, and 33.33% for three links, etc.. */
+    text-align: center;
+    /* If you want the text to be centered */
+}
+
+
+/* Add a background color on mouse-over */
+
+.navbar a:hover {
+    background-color: #000;
+}
+
+
+/* Style the current/active link */
+
+.navbar a.active {
+    background-color: #04AA6D;
+}
+
+    </style>
+</head>
+<body>
+        <header>
+            <div class="d-flex align-items-center gap-3 flex-wrap">
+                <div class="btn-group">
+                    <button type="button" class="red-btn dropdown-toggle"
+                        data-bs-toggle="dropdown">Language</button>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#">English</a></li>
+                        <li><a class="dropdown-item" href="#">Marathi</a></li>
+                    </ul>
+                </div>
+
+                <div class="contact-info">
+                    Call: +91 7083328154 | Mail: info@yraindia.org
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center">
+                <div class="social-buttons d-flex align-items-center">
+                    <a href="https://www.instagram.com/aniket__psk25/"
+                        class="insta"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/aniket.chahare.90"
+                        class="fb"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://github.com/AniketChahare47"
+                        class="youtube"><i class="fab fa-youtube"></i></a>
+                    <a href="https://x.com/Aniket__psk25" class="twitter"><i
+                            class="fab fa-twitter"></i></a>
+                    <a
+                        href="https://www.linkedin.com/in/contact-aniket-chahare/"
+                        class="linkedin"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+                <a href="#" class="ms-3">
+                    <button type="button" class="red-btn">Contact Us</button>
+                </a>
+            </div>
+        </header>
+        <header class="two">
+            <div class="container">
+                <img src="logo yraindia.webp">
+                <font size="10" color="black"><b>Helping People... To Help
+                        Themselves</b></font>
+            </div>
+        </header>
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+        <div class="topnav">
+            <a class="active" href="/index.html"><i class="fa fa-fw fa-home"></i> HOME</a>
+            <div class="dropdown">
+                <button class="dropbtn"><i class></i><a href="/WHO WE ARE/Who we are.html">WHO WE ARE</a></button>
+                <div class="dropdown-content">
+                    <a class="active" href="/WHO WE ARE/vision and mission.html">Vision and Mission</a>
+                    <a href="/WHO WE ARE/Startgic orientetion.html">Strategic Orientation</a>
+                    <a href="/WHO WE ARE/About Us/About us.html">About Us</a>
+                    <a href="/WHO WE ARE/Governing Council/Governing Council.html">Governing Council</a>
+                    <a href="/WHO WE ARE/Genral Counsil Member/Genral Counsil member.html">General Council Members</a>
+                    <a href="/WHO WE ARE/CEO and founder Member/Ceo and  founder.html">CEO & Founder Member</a>
+                    <a href="WHO WE ARE/Organogram/Oraganogram.html">Organogram</a>
+                    <a href="/WHO WE ARE/Managment Team/Managment Team.html">Management Team</a>
+                    <a href="/WHO WE ARE/Our Team/our team.html">Our Team</a>
+                </div>
+            </div>
+            <div class="dropdown">
+                <button class="dropbtn"><i class></i><a href="/WHAT WE DO/what we do.html">WHAT WE DO</a></button>
+                <div class="dropdown-content">
+                    <div class="sub-dropdown">
+                        <a href="/WHAT WE DO/Thematic Areas.html">Thematic Areas</a>
+                        <div class="sub-dropdown-content">
+                            <a href="/WHAT WE DO/Livelhood/livelhood.html">Livelihood</a>
+                            <a href="/WHAT WE DO/Energy/Energy.html">Energy</a>
+                            <a href="/WHAT WE DO/Climate change biodiversity.html/climate and biodiversity.html">Climate Change and Bio-Diversity</a>
+                            <a href="/WHAT WE DO/WOMEN and CHILD WELFARE/women and child welfare.html">Women and Child Welfare</a>
+                        </div>
+                    </div>
+                    <div class="sub-dropdown">
+                        <a href="/WHAT WE DO/OUR INTERVITATION/our interviation.html">Our Intervention</a>
+                        <div class="sub-dropdown-content">
+                            <a href="/WHAT WE DO/OUR INTERVITATION/SOIL AND WATER.HTML">Soil and Water Conservation </a>
+                            <a href="/WHAT WE DO/Sustiable page/Sustiable.html">Sustainable Agriculture</a>
+                            <a href="/WHAT WE DO/Wash/wash.html">Wash</a>
+                            <a href="/WHAT WE DO/CHILD A CHANGE MAKER/Child change maker.html">Child a Change Maker</a>
+                            <a href="/WHAT WE DO/MORAL VALUE EDUCATION  workshop/Moral value.html">Moral Value Education Workshops</a>
+                            <a href="/WHAT WE DO/Quality Education/Quality education.html">Quality Education</a>
+                        </div>
+                    </div>
+                    <a href="/WHAT WE DO/Farmner Procedure Company/Farmer Procedure company.html">Farmers Producer Company</a>
+                    <a href="/WHAT WE DO/Network and Collabration/Network and collabration.html">Networks & Collaborations</a>
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <button class="dropbtn"><i class></i><a href="/WHAT WE DO/Media/Story change/Media.html">MEDIA</a></button>
+                <div class="dropdown-content">
+                    <a href="/WHAT WE DO/Media/Story change/story change.html">Story of Change</a>
+                    <a href="/WHAT WE DO/Media/Story change/Publication.html">Publication</a>
+                    <a href="/WHAT WE DO/Media/Story change/Photos and videos/photos and video.html">Photos and Videos</a>
+                    <div class="sub-dropdown">
+                        <a href="#">Organizational Documents</a>
+                        <div class="sub-dropdown-content">
+                            <a href="/WHAT WE DO/Media/Story change/E News/E News letter.html">E News Letter</a>
+                            <a href="/WHAT WE DO/Media/Story change/Annual Report/pdf/Annual report.html">Annual Report</a>
+                            <a href="/WHAT WE DO/Media/Story change/Audit/pdf/Audit.html">Audit Report</a>
+                            <a href="/WHAT WE DO/Media/Story change/FCRA/Fcra.html">FCRA Return</a>
+                            <a href="/WHAT WE DO/Media/Story change/Policies/Policies.html">Policies</a>
+                            <a href="/WHAT WE DO/Media/Story change/Satutaroy/Satutatory.html">Statutory Documents</a>
+                        </div>
+                    </div>
+
+                    <a href="/WHAT WE DO/Media/Story change/News.html">News</a>
+                </div>
+            </div>
+
+                <div class="dropdown">
+                    <button class="dropbtn"><i class></i><a href="/Join Us/join us.html">JOIN US</a></button>
+                <div class="dropdown-content">
+                    <a class="active" href="/Join Us/Grow with us.html">Grow With Us</a>
+                    <a href="/Join Us/Vaccinece.html">Vacancies</a>
+                </div>
+            </div>
+            <div class="topnav">
+                <a class="active" href="/Appel/page1.html"> APPEAL</a>
+                <div class="topnav">
+                    <a class="active" href="/Donate/Donate.html">DONATE</a>
+                    <div class="topnav">
+                        <a class="active" href="/Blog/Blog.html">BLOG</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Header Code -->
+</body>
+</html>
+
